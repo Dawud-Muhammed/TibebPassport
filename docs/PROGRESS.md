@@ -1,7 +1,7 @@
 # Build progress
 
-- [ ] Phase 0. Orchestrator (read this first, then run everything) — `docs: add agent operating manual and phase plan`
-- [ ] Phase 1. Scaffold, tooling, CI, security baseline — `chore: scaffold foundation`
+- [x] Phase 0. Orchestrator (read this first, then run everything) — `docs: add agent operating manual and phase plan`
+- [x] Phase 1. Scaffold, tooling, CI, security baseline — `chore: scaffold foundation`
 - [ ] Phase 2. Design system, app shell, bilingual i18n — `feat: design system and shell`
 - [ ] Phase 3. Domain model, canonical hashing, store, seed data — `feat: domain model, store and seed`
 - [ ] Phase 4. Solana layer and Devnet provisioning — `feat: solana passport layer`
@@ -16,6 +16,10 @@
 - [ ] Phase 13. Final staff-engineer audit and rules reconciliation — `chore: final audit`
 
 ## Evidence
+
+- 2026-11-27 · Phase 0 · `a9b26b7` · Manual and plan committed, main pushed to the empty public repository.
+
+- 2026-11-27 · Phase 1 · commit «chore: scaffold foundation» · pnpm check passed (10 unit tests); four desktop/mobile production browser checks passed. Local dev home returned 200 and health reported Devnet RPC available.
 
 ## Transaction links
 

@@ -1,0 +1,37 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { GET } from "./route";
+
+vi.mock("server-only", () => ({}));
+
+afterEach(() => {
+  vi.unstubAllEnvs();
+  vi.unstubAllGlobals();
+});
+
+describe("health", () => {
+  it("checks the selected Devnet service and reports only public status", async () => {
+    vi.stubEnv("SOLANA_CLUSTER", "devnet");
+    vi.stubEnv("UPSTASH_REDIS_REST_TOKEN", "");
+    vi.stubEnv("UPSTASH_REDIS_REST_URL", "");
+    const fetch = vi
+      .fn()
+      .mockResolvedValue(
+        Response.json({ jsonrpc: "2.0", id: 1, result: "ok" }),
+      );
+    vi.stubGlobal("fetch", fetch);
+    const response = await GET();
+    expect(response.headers.get("cache-control")).toBe("no-store");
+    expect(await response.json()).toEqual({
+      version: expect.any(String),
+      cluster: "devnet",
+      storeDriver: "json",
+      rpcResponds: true,
+    });
+    expect(fetch).toHaveBeenCalledOnce();
+  });
+  it("reports network unavailability and still serves application status", async () => {
+    vi.stubEnv("SOLANA_CLUSTER", "devnet");
+    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("offline")));
+    expect(await (await GET()).json()).toMatchObject({ rpcResponds: false });
+  });
+});
