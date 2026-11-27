@@ -3,7 +3,7 @@
 - [x] Phase 0. Orchestrator (read this first, then run everything) — `docs: add agent operating manual and phase plan`
 - [x] Phase 1. Scaffold, tooling, CI, security baseline — `chore: scaffold foundation`
 - [x] Phase 2. Design system, app shell, bilingual i18n — `feat: design system and shell`
-- [ ] Phase 3. Domain model, canonical hashing, store, seed data — `feat: domain model, store and seed`
+- [x] Phase 3. Domain model, canonical hashing, store, seed data — `feat: domain model, store and seed`
 - [ ] Phase 4. Solana layer and Devnet provisioning — `feat: solana passport layer`
 - [ ] Phase 5. Verification engine, API, purchase flow, security — `feat: verification engine and api`
 - [ ] Phase 6. Public Passport page and QR scanner — `feat: passport page and scanner`
@@ -21,7 +21,9 @@
 
 - 2026-11-27 · Phase 1 · `e73d2f7` · pnpm check passed (10 unit tests); four desktop/mobile production browser checks passed. Local dev home returned 200 and health reported Devnet RPC available.
 
-- 2026-11-27 · Phase 2 · commit «feat: design system and shell» · 18 unit tests, pnpm check and 8 production browser checks passed. Dev kit rendered in both languages at 360px; production /kit returned 404.
+- 2026-11-27 · Phase 2 · `bce95bd` · 18 unit tests, pnpm check and 8 production browser checks passed. Dev kit rendered in both languages at 360px; production /kit returned 404.
+
+- 2026-11-27 · Phase 3 · commit «feat: domain model, store and seed» · pnpm check passed with 42 tests. Filesystem and HTTP store contracts passed, frozen stories contain 114 English and 101 Amharic words; the 9,256-byte scarf illustration rendered in Chromium.
 
 ## Transaction links
 
