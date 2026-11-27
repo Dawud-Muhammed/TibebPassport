@@ -24,7 +24,7 @@ export function Header({ locale }: { locale: Locale }) {
     <a className="skip-link" href="#main-content">{t("skip")}</a>
     <TibebBand seed="b23a2bd69a1f" size="hairline" />
     <div className="site-header-inner">
-      <Link href="/" aria-label={t("home")} className="brand-link">
+      <Link prefetch={false} href="/" aria-label={t("home")} className="brand-link">
         <WeaveMark />
         <span>Tibeb Passport</span><span className="brand-ethiopic" lang="am">ጥበብ</span>
       </Link>
@@ -44,8 +44,8 @@ export function Footer({ locale }: { locale: Locale }) {
       <div className="site-footer-inner">
         <div className="footer-claims"><p lang="en">{honestClaims.en}</p><p lang="am">{honestClaims.am}</p></div>
         <nav aria-label={t("footerNavigation")}>
-          <Link href="/coop">{t("cooperative")}</Link><Link href="/how-it-works">{t("how")}</Link>
-          <Link href="/about">{t("about")}</Link><Link href="/me">{t("passports")}</Link>
+          <Link prefetch={false} href="/coop">{t("cooperative")}</Link><Link prefetch={false} href="/how-it-works">{t("how")}</Link>
+          <Link prefetch={false} href="/about">{t("about")}</Link><Link prefetch={false} href="/me">{t("passports")}</Link>
         </nav>
       </div>
     </footer>

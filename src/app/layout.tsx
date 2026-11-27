@@ -1,3 +1,4 @@
+import { getServerEnv } from "@/lib/env";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Header, Footer } from "@/components/shell";
@@ -10,16 +11,30 @@ import "./shell.css";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getT();
-  return { title: "Tibeb Passport", description: t("description") };
+  return {
+    metadataBase: new URL(getServerEnv().NEXT_PUBLIC_APP_URL),
+    title: "Tibeb Passport",
+    description: t("description"),
+  };
 }
 
-export default async function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({
+  children,
+}: {
+  children: ReactNode;
+}) {
   const { locale } = await getT();
-  return <html lang={locale} className={fontVariables}><body>
-    <LocaleProvider locale={locale}>
-      <Header locale={locale} />
-      <div id="main-content" tabIndex={-1}>{children}</div>
-      <Footer locale={locale}/>
-    </LocaleProvider>
-  </body></html>;
+  return (
+    <html lang={locale} className={fontVariables}>
+      <body>
+        <LocaleProvider locale={locale}>
+          <Header locale={locale} />
+          <div id="main-content" tabIndex={-1}>
+            {children}
+          </div>
+          <Footer locale={locale} />
+        </LocaleProvider>
+      </body>
+    </html>
+  );
 }

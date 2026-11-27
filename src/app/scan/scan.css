@@ -1,0 +1,106 @@
+.scan-page {
+  max-width: 70rem;
+}
+.scan-page h1 {
+  color: var(--indigo);
+}
+.scan-lead {
+  font-size: var(--step-lead);
+  max-width: 46ch;
+  margin: 0.8rem 0 2rem;
+}
+.scan-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: start;
+  gap: clamp(1.2rem, 4vw, 3.5rem);
+}
+.scan-camera {
+  border: var(--rule);
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+.scan-viewfinder {
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  aspect-ratio: 3/2;
+  overflow: hidden;
+  background: var(--indigo);
+  color: var(--cotton);
+}
+.scan-corners {
+  z-index: 1;
+  position: absolute;
+  inset: 14% 22%;
+  pointer-events: none;
+}
+.scan-corners i {
+  position: absolute;
+  width: 17%;
+  height: 21%;
+  border: 0 solid var(--cotton);
+}
+.scan-corners i:first-child {
+  top: 0;
+  left: 0;
+  border-width: 3px 0 0 3px;
+}
+.scan-corners i:nth-child(2) {
+  top: 0;
+  right: 0;
+  border-width: 3px 3px 0 0;
+}
+.scan-corners i:nth-child(3) {
+  bottom: 0;
+  left: 0;
+  border-width: 0 0 3px 3px;
+}
+.scan-corners i:last-child {
+  bottom: 0;
+  right: 0;
+  border-width: 0 3px 3px 0;
+}
+.scan-glyph {
+  width: 19%;
+}
+.scan-video {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+.scan-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 1rem;
+  border-top: var(--rule);
+}
+.scan-notice {
+  margin: 0.25rem 1rem 1rem;
+}
+.scan-manual {
+  border-top: var(--rule);
+  padding: 1rem 0 0;
+}
+.scan-manual h2 {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+}
+.scan-manual .tp-button {
+  justify-self: start;
+}
+@media (max-width: 44rem) {
+  .scan-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .scan-lead {
+    margin-bottom: 1.25rem;
+  }
+  .scan-viewfinder {
+    aspect-ratio: 2/1;
+  }
+}

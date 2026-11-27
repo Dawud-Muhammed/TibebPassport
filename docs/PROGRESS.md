@@ -6,7 +6,7 @@
 - [x] Phase 3. Domain model, canonical hashing, store, seed data — `feat: domain model, store and seed`
 - [ ] Phase 4. Solana layer and Devnet provisioning — `feat: solana passport layer`
 - [ ] Phase 5. Verification engine, API, purchase flow, security — `feat: verification engine and api`
-- [ ] Phase 6. Public Passport page and QR scanner — `feat: passport page and scanner`
+- [x] Phase 6. Public Passport page and QR scanner — `feat: passport page and scanner`
 - [ ] Phase 7. Cooperative Console — `feat: cooperative console`
 - [ ] Phase 8. Shop, purchase, My Passports — `feat: shop, purchase and my passports`
 - [ ] Phase 9. Deploy to Vercel (get a live URL early) — `chore: production deployment`
@@ -27,7 +27,9 @@
 
 - 2026-11-27 · Phase 4 · `6bf2332` · pnpm check passed, including signing, retry, transaction, and network guard tests. Live Devnet reads succeeded. Seed, demo:flow and gated integration reached transaction simulation; issuer had zero lamports. No registration or sale signature confirmed. See BLOCKERS.md.
 
-- 2026-11-27 · Phase 5 · commit «feat: verification engine and api» · 82 unit tests, 10 production browser tests and 19 local HTTP contract checks passed. The chain rejected the unfunded lookalike mint. Issuer failure is verified in tests; a live forged asset is outstanding.
+- 2026-11-27 · Phase 5 · `dd7d7e2` · 82 unit tests, 10 production browser tests and 19 local HTTP contract checks passed. The chain rejected the unfunded lookalike mint. Issuer failure is verified in tests; a live forged asset is outstanding.
+
+- 2026-11-27 · Phase 6 · commit «feat: passport page and scanner» · 90 unit tests and 22 production browser checks passed on desktop/Pixel, including clipboard scan, software QR decoding, proof drawer, 360px layout and real OG PNG. Full staged sample and missing-record pages each met the 170,000-byte gzip JS budget.
 
 ## Transaction links
 

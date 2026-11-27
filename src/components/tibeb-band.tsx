@@ -1,6 +1,6 @@
 import { useId } from "react";
 
-const motifs = {
+export const motifPaths = {
   diamond: "M1 8 8 1l7 7-7 7z M5 8l3 3 3-3-3-3z",
   zigzag:
     "M0 5h2V3h2V1h2v2h2v2h2v2h2V5h2V3h2v6h-2v2h-2v2h-2v-2H8V9H6V7H4v2H2v2H0z",
@@ -63,7 +63,7 @@ export function TibebBand({
           {tiles.map(({ motif, dye }, i) => (
             <path
               key={i}
-              d={motifs[motif]}
+              d={motifPaths[motif]}
               fillRule="evenodd"
               fill={dye}
               transform={`translate(${16 * i} 2)`}
