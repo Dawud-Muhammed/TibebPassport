@@ -18,13 +18,13 @@
     "scan:secrets": "tsx scripts/check-secrets.ts",
     "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm scan:secrets && pnpm build",
     "prepare": "simple-git-hooks",
-    "keys": "tsx --env-file-if-exists=.env.local scripts/keys.ts",
-    "fund": "tsx --env-file-if-exists=.env.local scripts/fund.ts",
-    "seed": "tsx --env-file-if-exists=.env.local scripts/seed.ts",
-    "seed:forged": "tsx --env-file-if-exists=.env.local scripts/seed-forged.ts",
-    "demo:flow": "tsx --env-file-if-exists=.env.local scripts/demo-flow.ts",
-    "smoke": "tsx --env-file-if-exists=.env.local scripts/smoke.ts",
-    "test:devnet": "tsx --env-file-if-exists=.env.local scripts/test-devnet.ts"
+    "keys": "tsx --conditions=react-server --env-file-if-exists=.env.local scripts/keys.ts",
+    "fund": "tsx --conditions=react-server --env-file-if-exists=.env.local scripts/fund.ts",
+    "seed": "tsx --conditions=react-server --env-file-if-exists=.env.local scripts/seed.ts",
+    "seed:forged": "tsx --conditions=react-server --env-file-if-exists=.env.local scripts/seed-forged.ts",
+    "demo:flow": "tsx --conditions=react-server --env-file-if-exists=.env.local scripts/demo-flow.ts",
+    "smoke": "tsx --conditions=react-server --env-file-if-exists=.env.local scripts/smoke.ts",
+    "test:devnet": "tsx --conditions=react-server --env-file-if-exists=.env.local scripts/test-devnet.ts"
   },
   "dependencies": {
     "@metaplex-foundation/mpl-core": "1.10.0",

@@ -23,7 +23,9 @@
 
 - 2026-11-27 · Phase 2 · `bce95bd` · 18 unit tests, pnpm check and 8 production browser checks passed. Dev kit rendered in both languages at 360px; production /kit returned 404.
 
-- 2026-11-27 · Phase 3 · commit «feat: domain model, store and seed» · pnpm check passed with 42 tests. Filesystem and HTTP store contracts passed, frozen stories contain 114 English and 101 Amharic words; the 9,256-byte scarf illustration rendered in Chromium.
+- 2026-11-27 · Phase 3 · `4e4db46` · pnpm check passed with 42 tests. Filesystem and HTTP store contracts passed, frozen stories contain 114 English and 101 Amharic words; the 9,256-byte scarf illustration rendered in Chromium.
+
+- 2026-11-27 · Phase 4 · commit «feat: solana passport layer» · pnpm check passed, including signing, retry, transaction, and network guard tests. Live Devnet reads succeeded. Seed, demo:flow and gated integration reached transaction simulation; issuer had zero lamports. No registration or sale signature confirmed. See BLOCKERS.md.
 
 ## Transaction links
 
