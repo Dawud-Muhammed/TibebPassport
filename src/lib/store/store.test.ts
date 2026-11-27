@@ -137,6 +137,25 @@ describe.each(["json", "upstash"] as const)("%s RecordStore", (driver) => {
     );
   });
 
+  it("counts concurrent retries once and keeps login and mint quotas independent", async () => {
+    const now = Date.UTC(2027, 1, 10),
+      ticket = { reservation: "same-registration" };
+    const retries = await Promise.all(
+      Array.from({ length: 5 }, () =>
+        store.consumeMint("retry-ip", 1, 1, now, ticket),
+      ),
+    );
+    expect(retries.every(Boolean)).toBe(true);
+    expect(
+      await store.consumeMint("retry-ip", 1, 1, now, {
+        reservation: "another",
+      }),
+    ).toBe(false);
+    expect(
+      await store.consumeMint("retry-ip", 1, 1, now, { scope: "login" }),
+    ).toBe(true);
+  });
+
   it("rejects malformed media, invalid keys and undeclared fields before persistence", async () => {
     await expect(
       store.put("media", "image", { ...media, data: "bm90LWFuLWltYWdl" }),

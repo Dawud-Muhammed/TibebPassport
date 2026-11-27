@@ -7,6 +7,12 @@ const config: NextConfig = {
       ? ["dev.tsx", "tsx", "ts", "jsx", "js"]
       : ["tsx", "ts", "jsx", "js"],
   agentRules: false,
+  serverExternalPackages: [
+    "@metaplex-foundation/umi-bundle-defaults",
+    "@metaplex-foundation/mpl-core",
+    "@metaplex-foundation/mpl-toolbox",
+    "@solana/web3.js",
+  ],
   async headers() {
     return [
       {

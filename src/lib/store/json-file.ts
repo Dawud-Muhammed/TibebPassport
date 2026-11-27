@@ -11,7 +11,7 @@ import {
 import { dirname, join, resolve } from "node:path";
 import { z } from "zod";
 import { mintWindows, parseRow, recordId } from "./model";
-import type { RecordStore, Row, Table } from "./model";
+import type { LimitOptions, RecordStore, Row, Table } from "./model";
 
 function codeIs(error: unknown, code: string) {
   return error instanceof Error && "code" in error && error.code === code;
@@ -121,11 +121,19 @@ export class JsonFileStore implements RecordStore {
     hourlyLimit: number,
     dailyLimit: number,
     nowMs = Date.now(),
+    options: LimitOptions = {},
   ) {
     const windows = mintWindows(ip, hourlyLimit, dailyLimit, nowMs);
-    const path = join(this.directory, "mint-counters.json");
+    const path = join(
+      this.directory,
+      `${options.scope ?? "mint"}-counters.json`,
+    );
+    const marker = options.reservation
+      ? `reservation:${recordId(options.reservation)}`
+      : undefined;
     return withLock(path, async () => {
       const counters = counterSchema.parse((await readJson(path)) ?? {});
+      if (marker && (counters[marker]?.end ?? 0) > nowMs) return true;
       if (
         windows.some(({ key, limit }) => (counters[key]?.count ?? 0) >= limit)
       )
@@ -135,6 +143,7 @@ export class JsonFileStore implements RecordStore {
       }
       for (const { key, end } of windows)
         counters[key] = { count: (counters[key]?.count ?? 0) + 1, end };
+      if (marker) counters[marker] = { count: 1, end: windows[1].end };
       await publish(path, counters);
       return true;
     });

@@ -25,7 +25,9 @@
 
 - 2026-11-27 · Phase 3 · `4e4db46` · pnpm check passed with 42 tests. Filesystem and HTTP store contracts passed, frozen stories contain 114 English and 101 Amharic words; the 9,256-byte scarf illustration rendered in Chromium.
 
-- 2026-11-27 · Phase 4 · commit «feat: solana passport layer» · pnpm check passed, including signing, retry, transaction, and network guard tests. Live Devnet reads succeeded. Seed, demo:flow and gated integration reached transaction simulation; issuer had zero lamports. No registration or sale signature confirmed. See BLOCKERS.md.
+- 2026-11-27 · Phase 4 · `6bf2332` · pnpm check passed, including signing, retry, transaction, and network guard tests. Live Devnet reads succeeded. Seed, demo:flow and gated integration reached transaction simulation; issuer had zero lamports. No registration or sale signature confirmed. See BLOCKERS.md.
+
+- 2026-11-27 · Phase 5 · commit «feat: verification engine and api» · 82 unit tests, 10 production browser tests and 19 local HTTP contract checks passed. The chain rejected the unfunded lookalike mint. Issuer failure is verified in tests; a live forged asset is outstanding.
 
 ## Transaction links
 

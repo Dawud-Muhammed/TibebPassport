@@ -19,7 +19,7 @@ describe("health", () => {
         Response.json({ jsonrpc: "2.0", id: 1, result: "ok" }),
       );
     vi.stubGlobal("fetch", fetch);
-    const response = await GET();
+    const response = await GET(new Request("http://localhost:3000/api/health"));
     expect(response.headers.get("cache-control")).toBe("no-store");
     expect(await response.json()).toEqual({
       version: expect.any(String),
@@ -32,6 +32,8 @@ describe("health", () => {
   it("reports network unavailability and still serves application status", async () => {
     vi.stubEnv("SOLANA_CLUSTER", "devnet");
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("offline")));
-    expect(await (await GET()).json()).toMatchObject({ rpcResponds: false });
+    expect(
+      await (await GET(new Request("http://localhost:3000/api/health"))).json(),
+    ).toMatchObject({ rpcResponds: false });
   });
 });

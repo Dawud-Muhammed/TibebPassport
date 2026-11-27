@@ -1,8 +1,9 @@
 import { z } from "zod";
 import { mintWindows, parseRow, recordId } from "./model";
-import type { RecordStore, Row, Table } from "./model";
+import type { LimitOptions, RecordStore, Row, Table } from "./model";
 
 const consumeScript = `
+if #KEYS == 3 and redis.call("EXISTS", KEYS[3]) == 1 then return 1 end
 for i = 1, 2 do
   if tonumber(redis.call("GET", KEYS[i]) or "0") >= tonumber(ARGV[i]) then return 0 end
 end
@@ -10,6 +11,7 @@ for i = 1, 2 do
   redis.call("INCR", KEYS[i])
   redis.call("PEXPIRE", KEYS[i], ARGV[i + 2])
 end
+if #KEYS == 3 then redis.call("SET", KEYS[3], "1", "PX", ARGV[4]) end
 return 1`;
 
 export class UpstashRestStore implements RecordStore {
@@ -81,14 +83,18 @@ export class UpstashRestStore implements RecordStore {
     hourlyLimit: number,
     dailyLimit: number,
     nowMs = Date.now(),
+    options: LimitOptions = {},
   ) {
     const [hour, day] = mintWindows(ip, hourlyLimit, dailyLimit, nowMs);
+    const scope = options.scope ?? "mint";
+    const keys: string[] = [hour.key, day.key];
+    if (options.reservation)
+      keys.push(`reservation:${recordId(options.reservation)}`);
     const result = await this.command([
       "EVAL",
       consumeScript,
-      2,
-      this.key(hour.key),
-      this.key(day.key),
+      keys.length,
+      ...keys.map((key) => this.key(`${scope}:${key}`)),
       hour.limit,
       day.limit,
       hour.end - nowMs,

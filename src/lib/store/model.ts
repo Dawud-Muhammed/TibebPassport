@@ -8,7 +8,7 @@ import {
   saleReceiptSchema,
 } from "../domain/schemas";
 
-const mediaSchema = z
+export const mediaSchema = z
   .object({
     contentType: z.literal("image/webp"),
     data: z.base64().min(4).max(200_000),
@@ -30,6 +30,7 @@ export const schemas = {
   stories: storyDocumentSchema,
   receipts: saleReceiptSchema,
   media: mediaSchema,
+  registrations: z.strictObject({ digest: z.string().regex(/^[0-9a-f]{64}$/) }),
 };
 export type Table = keyof typeof schemas;
 export type Row<K extends Table> = z.output<(typeof schemas)[K]>;
@@ -43,6 +44,8 @@ export function parseRow<K extends Table>(table: K, value: unknown): Row<K> {
   return schemas[table].parse(value) as Row<K>;
 }
 
+export type LimitOptions = { scope?: "mint" | "login"; reservation?: string };
+
 export interface RecordStore {
   get<K extends Table>(table: K, id: string): Promise<Row<K> | null>;
   list<K extends Table>(table: K): Promise<Row<K>[]>;
@@ -53,6 +56,7 @@ export interface RecordStore {
     hourlyLimit: number,
     dailyLimit: number,
     nowMs?: number,
+    options?: LimitOptions,
   ): Promise<boolean>;
 }
 

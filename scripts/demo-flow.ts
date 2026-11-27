@@ -5,6 +5,7 @@ import { sampleItem } from "../seed/demo";
 import { readServerEnv } from "../src/lib/env-schema";
 import { hashStoryDocument } from "../src/lib/domain/canonical";
 import { verifyVouch, vouchMessage } from "../src/lib/domain/vouch";
+import { confirmPurchase } from "../src/lib/solana/checkout";
 import { explorerTx } from "../src/lib/solana/explorer";
 import { walletAddress } from "../src/lib/solana/keys";
 import { readPassportOnChain } from "../src/lib/solana/passport";
@@ -65,18 +66,12 @@ export async function runDemoFlow() {
   assert.equal(chain.owner, issuer.wallet);
   const sale = await purchaseAsDemoBuyer(item);
   assert.equal((await readPassportOnChain(assetAddress))?.owner, buyer);
-  await store.create("receipts", sale.signature, {
-    signature: sale.signature,
-    assetAddress,
+  const { receipt } = await confirmPurchase({
     itemId: id,
     buyer,
-    cooperativeWallet: sale.cooperativeWallet,
-    treasuryWallet: sale.treasuryWallet,
-    priceEtb: sale.priceEtb,
-    priceLamports: sale.priceLamports,
-    commissionLamports: sale.commissionLamports,
-    soldAt: new Date().toISOString(),
+    signature: sale.signature,
   });
+  assert.equal(receipt.assetAddress, assetAddress);
   console.log(
     "Confirmed purchase and buyer ownership",
     explorerTx(sale.signature),

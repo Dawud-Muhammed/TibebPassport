@@ -22,12 +22,16 @@ export async function fakeRest() {
         return exists ? 0 : 1;
       }
       case "EVAL": {
-        const [day = "", perIp = "", global = ""] = rest;
+        const [day = ""] = rest;
+        const reserved = Number(field) === 3 ? rest[1] : undefined;
+        const [perIp, global] = rest.slice(Number(field) - 1);
+        if (reserved && counters.has(reserved)) return 1;
         if (
           (counters.get(value) ?? 0) >= Number(perIp) ||
           (counters.get(day) ?? 0) >= Number(global)
         )
           return 0;
+        if (reserved) counters.set(reserved, 1);
         counters.set(value, (counters.get(value) ?? 0) + 1);
         counters.set(day, (counters.get(day) ?? 0) + 1);
         return 1;

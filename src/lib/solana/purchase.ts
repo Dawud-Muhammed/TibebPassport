@@ -1,22 +1,13 @@
 import "server-only";
-import { transferV1 } from "@metaplex-foundation/mpl-core";
-import { transferSol } from "@metaplex-foundation/mpl-toolbox";
-import {
-  createNoopSigner,
-  lamports,
-  publicKey,
-  transactionBuilder,
-} from "@metaplex-foundation/umi";
+import { createNoopSigner, publicKey } from "@metaplex-foundation/umi";
+import { saleBuilder } from "./sale-transaction";
+export { saleMemo } from "./sale-transaction";
 import bs58 from "bs58";
 import { getServerEnv } from "@/lib/env";
 import { priceBreakdown } from "@/lib/domain/pricing";
 import type { CraftItem } from "@/lib/domain/types";
 import { readPassportOnChain } from "./passport";
 import { getUmi } from "./umi";
-
-export function saleMemo(asset: string, total: number, commission: number) {
-  return `tibeb:sale:v1|${asset}|${total}|${commission}`;
-}
 
 export async function buildPurchaseTx(item: CraftItem, buyerAddress: string) {
   if (!item.listed || !item.assetAddress || !item.collectionAddress)
@@ -46,73 +37,50 @@ export async function buildPurchaseTx(item: CraftItem, buyerAddress: string) {
   const validity = await umi.rpc.getLatestBlockhash({
     commitment: "confirmed",
   });
-  const builder = transactionBuilder()
-    .useLegacyVersion()
-    .setFeePayer(buyer)
-    .setBlockhash(validity)
-    .add(
-      transferSol(umi, {
-        source: buyer,
-        destination: cooperative.publicKey,
-        amount: lamports(price.cooperativeLamports),
-      }),
-    )
-    .add(
-      transferSol(umi, {
-        source: buyer,
-        destination: treasury,
-        amount: lamports(price.commissionLamports),
-      }),
-    )
-    .add(
-      transferV1(umi, {
-        asset: publicKey(item.assetAddress),
-        collection: publicKey(item.collectionAddress),
-        payer: buyer,
-        authority: cooperative,
-        newOwner: buyer.publicKey,
-        systemProgram: publicKey("11111111111111111111111111111111"),
-      }),
-    )
-    .add({
-      instruction: {
-        programId: publicKey("MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr"),
-        keys: [],
-        data: new TextEncoder().encode(
-          saleMemo(
-            item.assetAddress,
-            price.priceLamports,
-            price.commissionLamports,
-          ),
-        ),
-      },
-      signers: [],
-      bytesCreatedOnChain: 0,
-    });
+  const terms = {
+    buyer: buyer.publicKey.toString(),
+    cooperativeWallet: cooperative.publicKey.toString(),
+    treasuryWallet: treasury.toString(),
+    assetAddress: item.assetAddress,
+    collectionAddress: item.collectionAddress,
+    ...price,
+  };
+  const builder = saleBuilder(umi, terms).setBlockhash(validity);
   const transaction = await cooperative.signTransaction(builder.build(umi));
   return {
     transaction: Buffer.from(umi.transactions.serialize(transaction)).toString(
       "base64",
     ),
     ...validity,
-    buyer: buyer.publicKey.toString(),
-    cooperativeWallet: cooperative.publicKey.toString(),
-    treasuryWallet: treasury.toString(),
-    assetAddress: item.assetAddress,
-    ...price,
+    ...terms,
   };
 }
 
 export type PreparedPurchase = Awaited<ReturnType<typeof buildPurchaseTx>>;
 
 /** Only sign a server-built sale of the supplied stored listing. */
-export async function purchaseAsDemoBuyer(item: CraftItem) {
+export async function prepareDemoPurchase(item: CraftItem) {
   const umi = await getUmi("buyer");
   const prepared = await buildPurchaseTx(item, umi.identity.publicKey);
   const transaction = umi.transactions.deserialize(
     Buffer.from(prepared.transaction, "base64"),
   );
   const signed = await umi.identity.signTransaction(transaction);
+  return {
+    ...prepared,
+    transaction: Buffer.from(umi.transactions.serialize(signed)).toString(
+      "base64",
+    ),
+    signature: bs58.encode(signed.signatures[0]!),
+  };
+}
+
+export async function purchaseAsDemoBuyer(item: CraftItem) {
+  const prepared = await prepareDemoPurchase(item);
+  const umi = await getUmi("buyer");
+  const signed = umi.transactions.deserialize(
+    Buffer.from(prepared.transaction, "base64"),
+  );
   const signature = await umi.rpc.sendTransaction(signed, {
     skipPreflight: false,
     preflightCommitment: "confirmed",
