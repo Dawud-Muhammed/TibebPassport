@@ -1,14 +1,25 @@
 import type { Metadata } from "next";
-import { connection } from "next/server";
 import type { ReactNode } from "react";
+import { Header, Footer } from "@/components/shell";
+import { LocaleProvider } from "@/lib/i18n/client";
+import { getT } from "@/lib/i18n/server";
+import { fontVariables } from "./fonts";
 import "./globals.css";
+import "@/components/controls.css";
+import "./shell.css";
 
-export const metadata: Metadata = {
-  title: "Tibeb Passport",
-  description: "Meet the makers of Ethiopian handmade crafts and check who vouched for their work.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getT();
+  return { title: "Tibeb Passport", description: t("description") };
+}
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
-  await connection();
-  return <html lang="en"><body>{children}</body></html>;
+  const { locale } = await getT();
+  return <html lang={locale} className={fontVariables}><body>
+    <LocaleProvider locale={locale}>
+      <Header locale={locale} />
+      <div id="main-content" tabIndex={-1}>{children}</div>
+      <Footer locale={locale}/>
+    </LocaleProvider>
+  </body></html>;
 }

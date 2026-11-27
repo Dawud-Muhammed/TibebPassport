@@ -2,7 +2,7 @@
 
 - [x] Phase 0. Orchestrator (read this first, then run everything) — `docs: add agent operating manual and phase plan`
 - [x] Phase 1. Scaffold, tooling, CI, security baseline — `chore: scaffold foundation`
-- [ ] Phase 2. Design system, app shell, bilingual i18n — `feat: design system and shell`
+- [x] Phase 2. Design system, app shell, bilingual i18n — `feat: design system and shell`
 - [ ] Phase 3. Domain model, canonical hashing, store, seed data — `feat: domain model, store and seed`
 - [ ] Phase 4. Solana layer and Devnet provisioning — `feat: solana passport layer`
 - [ ] Phase 5. Verification engine, API, purchase flow, security — `feat: verification engine and api`
@@ -19,7 +19,9 @@
 
 - 2026-11-27 · Phase 0 · `a9b26b7` · Manual and plan committed, main pushed to the empty public repository.
 
-- 2026-11-27 · Phase 1 · commit «chore: scaffold foundation» · pnpm check passed (10 unit tests); four desktop/mobile production browser checks passed. Local dev home returned 200 and health reported Devnet RPC available.
+- 2026-11-27 · Phase 1 · `e73d2f7` · pnpm check passed (10 unit tests); four desktop/mobile production browser checks passed. Local dev home returned 200 and health reported Devnet RPC available.
+
+- 2026-11-27 · Phase 2 · commit «feat: design system and shell» · 18 unit tests, pnpm check and 8 production browser checks passed. Dev kit rendered in both languages at 360px; production /kit returned 404.
 
 ## Transaction links
 
