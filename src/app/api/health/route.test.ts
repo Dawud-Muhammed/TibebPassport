@@ -11,6 +11,7 @@ afterEach(() => {
 describe("health", () => {
   it("checks the selected Devnet service and reports only public status", async () => {
     vi.stubEnv("SOLANA_CLUSTER", "devnet");
+    vi.stubEnv("VERCEL", "");
     vi.stubEnv("UPSTASH_REDIS_REST_TOKEN", "");
     vi.stubEnv("UPSTASH_REDIS_REST_URL", "");
     const fetch = vi
@@ -28,6 +29,14 @@ describe("health", () => {
       rpcResponds: true,
     });
     expect(fetch).toHaveBeenCalledOnce();
+  });
+  it("identifies the bundled catalog on Vercel without Upstash", async () => {
+    vi.stubEnv("VERCEL", "1");
+    vi.stubEnv("UPSTASH_REDIS_REST_TOKEN", "");
+    vi.stubEnv("UPSTASH_REDIS_REST_URL", "");
+    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("offline")));
+    const response = await GET(new Request("http://localhost:3000/api/health"));
+    expect(await response.json()).toMatchObject({ storeDriver: "snapshot" });
   });
   it("reports network unavailability and still serves application status", async () => {
     vi.stubEnv("SOLANA_CLUSTER", "devnet");

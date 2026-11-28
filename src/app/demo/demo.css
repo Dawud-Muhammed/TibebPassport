@@ -1,0 +1,86 @@
+.demo-guide {
+  max-width: 73rem;
+}
+.demo-intro,
+.demo-register {
+  display: grid;
+  align-items: center;
+  gap: clamp(1rem, 4vw, 3rem);
+}
+.demo-intro {
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  border-bottom: 3px solid var(--ink);
+  padding-bottom: 2rem;
+}
+.demo-intro img {
+  width: 100%;
+  height: auto;
+  border: var(--rule);
+}
+.demo-intro h1 {
+  max-width: 11ch;
+  margin: 1rem 0;
+}
+.demo-intro p {
+  font-size: var(--step-lead);
+  margin: 0;
+}
+.demo-steps {
+  list-style: decimal-leading-zero;
+  margin: 0;
+  padding-inline-start: 3ch;
+}
+.demo-steps li {
+  padding: 1.3rem 0.4rem;
+  border-bottom: var(--rule);
+}
+.demo-steps li::marker {
+  font-family: var(--font-jetbrains), monospace;
+  color: var(--indigo);
+  font-weight: 700;
+}
+.demo-steps h2,
+.demo-register h2 {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  margin: 0;
+}
+.demo-steps p,
+.demo-register p {
+  margin: 0.5rem 0;
+}
+.demo-steps a {
+  margin-top: 0.5rem;
+}
+.demo-register {
+  background: var(--cotton-deep);
+  border: var(--rule);
+  padding: 1.25rem;
+  margin-top: 2rem;
+}
+.demo-register a {
+  justify-self: start;
+}
+@media (min-width: 44rem) {
+  .demo-steps li > div {
+    display: inline-block;
+    width: 64%;
+    vertical-align: middle;
+    padding-right: 1.5rem;
+  }
+  .demo-steps li > a {
+    vertical-align: middle;
+  }
+  .demo-register {
+    grid-template-columns: 1fr auto;
+  }
+}
+@media (max-width: 38rem) {
+  .demo-intro {
+    grid-template-columns: 1fr;
+  }
+  .demo-intro img {
+    max-height: 13rem;
+    object-fit: cover;
+    object-position: center 46%;
+  }
+}

@@ -1,5 +1,6 @@
 import { api } from "@/lib/security/api";
 import { z } from "zod";
+import { getStoreDriver } from "@/lib/store";
 import { getServerEnv } from "@/lib/env";
 import packageInfo from "../../../../package.json";
 
@@ -32,7 +33,7 @@ export async function GET(request: Request) {
       {
         version: packageInfo.version,
         cluster: env.SOLANA_CLUSTER ?? "unconfigured",
-        storeDriver: env.UPSTASH_REDIS_REST_URL ? "upstash" : "json",
+        storeDriver: getStoreDriver(),
         rpcResponds,
       },
       { headers: { "Cache-Control": "no-store" } },

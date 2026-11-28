@@ -1,0 +1,12 @@
+.git
+.env*
+.keys
+.data
+*.keypair.json
+node_modules
+.next
+test-results
+playwright-report
+coverage
+docs/screens
+prompts,md

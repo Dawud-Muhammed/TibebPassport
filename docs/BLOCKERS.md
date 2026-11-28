@@ -24,3 +24,31 @@ RUN_DEVNET_TESTS=1 PLAYWRIGHT_BASE_URL=http://localhost:3000 pnpm exec playwrigh
 ```
 
 PowerShell users can set each variable with `$env:NAME='value'` before the same pnpm command.
+
+### Vercel and production storage
+
+On November 28, Vercel CLI 68.0.0 requested browser authorization for its device login. A second account check found no active session, and GitHub listed zero deployments for this repository. There is no confirmed preview, production domain, hosted Redis database, or production-origin passport.
+
+1. From the repository root, sign in and link the project. If Vercel prompts for a team, use the hackathon project’s own scope. In Project Settings → Domains, copy its assigned permanent HTTPS origin. Use that same origin for every release seed. The commands below use `PRODUCTION_ORIGIN` and `PREVIEW_URL` as placeholders for the actual HTTPS URLs.
+
+   ```sh
+   pnpm dlx vercel@68.0.0 login
+   pnpm dlx vercel@68.0.0 link --project tibeb-passport
+   pnpm dlx vercel@68.0.0 git connect https://github.com/Dawud-Muhammed/TibebPassport.git
+   ```
+
+2. For shared registrations and receipts, open the linked project's Storage tab, create an Upstash Redis database on the free plan, and connect it to the project. Set `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` in the private release environment used by the CLI seed as well. If the integration uses KV-prefixed aliases, map its REST URL and read/write token to those two names. Without Redis, use the bundled public catalog instructions below.
+
+3. Run `pnpm keys` locally and fund the Devnet wallets listed above. Set the chosen environment variables through the linked Vercel CLI. These commands send values on stdin and only print variable names. Omitted Upstash values preserve integration-managed settings. The preview uses the permanent origin for signed metadata, and its readiness check uses the actual preview URL. For a protected preview, set the project’s VERCEL_AUTOMATION_BYPASS_SECRET in the local shell.
+
+   ```sh
+   pnpm deploy:env --target preview --url PRODUCTION_ORIGIN
+   pnpm deploy:env --target production --url PRODUCTION_ORIGIN
+   pnpm dlx vercel@68.0.0 deploy
+   pnpm smoke --url PREVIEW_URL --canonical-url PRODUCTION_ORIGIN --preview --readiness
+   pnpm dlx vercel@68.0.0 deploy --prod
+   ```
+
+4. Set `NEXT_PUBLIC_APP_URL` to the permanent HTTPS origin and `TIBEB_DATA_DIR` to `.data/release` for the local seeding process. In a POSIX shell use `export NAME=value`. In PowerShell use `$env:NAME='value'`. Run `pnpm seed` and `pnpm seed:forged`. With Redis, the release store and the app must select the same database. With read-only hosting, leave the Upstash variables unset in the release shell, then run `pnpm catalog:export` and `pnpm catalog:check`. Commit `seed/catalog.json` after `pnpm check`, push it, and redeploy. Run `pnpm smoke --url PRODUCTION_ORIGIN` and record the two real addresses, mint signatures, sale signature and URL only after confirmation.
+
+See the [Vercel project link](https://vercel.com/docs/cli/link), [Git connection](https://vercel.com/docs/cli/git), [environment CLI](https://vercel.com/docs/cli/env) and [Upstash integration](https://upstash.com/docs/redis/howto/vercelintegration) documentation.

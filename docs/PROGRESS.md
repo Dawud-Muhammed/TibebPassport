@@ -33,7 +33,9 @@
 
 - 2026-11-28 · Phase 7 · `5e36c6f` · The production Playwright report persisted across the interruption: 24 passed, two funded-Devnet cases skipped. pnpm check passed with 98 unit tests. Retry identity, upload compression, QR decoding and physical PDF dimensions passed. Confirmed issuer, buyer and forger balances are still zero on November 28, so live registration remains open.
 
-- 2026-11-28 · Phase 8 · commit «feat: shop, purchase and my passports» · pnpm check passed with 117 unit tests. Desktop and Pixel ran 30 browser checks successfully, with four funded/project-gated skips. The full staged passport used 154,163 bytes gzip. Mocked signed-sale and isolated browser receipt checks passed. A separate real mobile run stopped at the unfunded cooperative; no sale signature exists.
+- 2026-11-28 · Phase 8 · `6a88a58` · pnpm check passed with 117 unit tests. Desktop and Pixel ran 30 browser checks successfully, with four funded/project-gated skips. The full staged passport used 154,163 bytes gzip. Mocked signed-sale and isolated browser receipt checks passed. A separate real mobile run stopped at the unfunded cooperative; no sale signature exists.
+
+- 2026-11-28 · Phase 9 · commit «chore: production deployment» · Vercel CLI 68.0.0 required browser sign-in. No deployment or production-origin assets confirmed. pnpm check passed; local snapshot mode passed readiness on five endpoints and correctly failed strict smoke on the two missing seeds. Strict smoke against locally staged documents also rejected both unrecorded assets. Catalog export and environment dry-runs were exercised. See BLOCKERS.md for publishing commands.
 
 ## Transaction links
 
