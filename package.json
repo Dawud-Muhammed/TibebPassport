@@ -16,7 +16,7 @@
     "test:e2e": "playwright test",
     "format": "prettier --write src scripts e2e",
     "scan:secrets": "tsx scripts/check-secrets.ts",
-    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm scan:secrets && pnpm build",
+    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm scan:secrets && pnpm build && pnpm scan:secrets --client-only",
     "prepare": "simple-git-hooks",
     "keys": "tsx --conditions=react-server --env-file-if-exists=.env.local scripts/keys.ts",
     "fund": "tsx --conditions=react-server --env-file-if-exists=.env.local scripts/fund.ts",

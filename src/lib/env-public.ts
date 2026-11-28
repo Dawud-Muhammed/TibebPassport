@@ -17,8 +17,9 @@ export const publicSchema = z.object({
     .default("http://localhost:3000"),
 });
 
-export function getPublicEnv() {
-  return publicSchema.parse({
-    NEXT_PUBLIC_APP_URL: process.env.NEXT_PUBLIC_APP_URL,
-  });
+// Server entry points may run at a different configured origin than the build.
+export function getPublicEnv(
+  source: Record<string, string | undefined> = process.env,
+) {
+  return publicSchema.parse(source);
 }

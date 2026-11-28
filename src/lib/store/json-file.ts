@@ -9,6 +9,7 @@ import {
   link,
 } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
+import { setTimeout as delay } from "node:timers/promises";
 import { z } from "zod";
 import { mintWindows, parseRow, recordId } from "./model";
 import type { LimitOptions, RecordStore, Row, Table } from "./model";
@@ -65,6 +66,38 @@ function withLock<T>(path: string, operation: () => Promise<T>): Promise<T> {
   return next.finally(() => {
     if (pending.get(path) === next) pending.delete(path);
   });
+}
+
+// Keep the existing JSON counters. SQLite owns only the per-scope OS lock:
+// a dead process releases it without another writer having to unlink a file.
+async function withCounterLock<T>(path: string, operation: () => Promise<T>) {
+  await mkdir(dirname(path), { recursive: true });
+  const { DatabaseSync } = await import("node:sqlite");
+  const lock = new DatabaseSync(path + ".lock.sqlite");
+  try {
+    const deadline = performance.now() + 5000;
+    for (;;) {
+      try {
+        lock.exec("BEGIN IMMEDIATE");
+        break;
+      } catch (error) {
+        // SQLITE_BUSY (5). Yield while the other writer publishes its JSON.
+        if (
+          !(
+            error instanceof Error &&
+            "errcode" in error &&
+            error.errcode === 5
+          ) ||
+          performance.now() >= deadline
+        )
+          throw error;
+        await delay(15);
+      }
+    }
+    return await operation();
+  } finally {
+    lock.close();
+  }
 }
 
 export class JsonFileStore implements RecordStore {
@@ -131,7 +164,7 @@ export class JsonFileStore implements RecordStore {
     const marker = options.reservation
       ? `reservation:${recordId(options.reservation)}`
       : undefined;
-    return withLock(path, async () => {
+    return withCounterLock(path, async () => {
       const counters = counterSchema.parse((await readJson(path)) ?? {});
       if (marker && (counters[marker]?.end ?? 0) > nowMs) return true;
       if (

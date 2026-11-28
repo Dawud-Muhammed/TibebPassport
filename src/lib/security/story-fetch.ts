@@ -46,6 +46,12 @@ function loopback(ip: string) {
   return ip === "127.0.0.1" || ip === "::1";
 }
 
+export function allowLocalStories(
+  source: Record<string, string | undefined> = process.env,
+) {
+  return !source.VERCEL && Boolean(source.NEXT_PUBLIC_APP_URL);
+}
+
 export function storyUrl(value: string, origin: string, allowLocal: boolean) {
   let url: URL;
   try {
@@ -77,7 +83,7 @@ export function storyUrl(value: string, origin: string, allowLocal: boolean) {
 export async function fetchStoryText(
   value: string,
   origin: string,
-  allowLocal = !process.env.VERCEL && Boolean(process.env.NEXT_PUBLIC_APP_URL),
+  allowLocal = allowLocalStories(),
 ) {
   const { url, local } = storyUrl(value, origin, allowLocal);
   const client = url.protocol === "https:" ? https : http;

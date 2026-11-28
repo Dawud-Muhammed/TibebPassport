@@ -94,6 +94,16 @@ it("passes all four checks with a matching registered issuer and signed original
   });
   expect(report.owner).toBe(coop.wallet);
 });
+it("rechecks the signature on successive views of the same story", async () => {
+  const check = vi.spyOn(nacl.sign.detached, "verify");
+  try {
+    expect((await verifyPassport(address)).verdict).toBe("verified");
+    expect((await verifyPassport(address)).verdict).toBe("verified");
+    expect(check).toHaveBeenCalledTimes(2);
+  } finally {
+    check.mockRestore();
+  }
+});
 it("detects changes that text normalization would otherwise conceal, even after a verified view", async () => {
   await verifyPassport(address);
   vi.mocked(fetchStoryText).mockResolvedValue(

@@ -69,9 +69,9 @@ function setup() {
 it("builds a single browser-signable sale with buyer fee payer and cooperative co-signature", async () => {
   const { umi, item, buyer, coop, asset, treasury, collection } = setup();
   const prepared = await buildPurchaseTx(item, buyer.publicKey);
-  const tx = umi.transactions.deserialize(
-    Buffer.from(prepared.transaction, "base64"),
-  );
+  const wire = Buffer.from(prepared.transaction, "base64");
+  expect(wire.byteLength).toBeLessThanOrEqual(1232);
+  const tx = umi.transactions.deserialize(wire);
   const { message } = tx;
   expect(message.version).toBe("legacy");
   expect(message.accounts.slice(0, 2)).toEqual([

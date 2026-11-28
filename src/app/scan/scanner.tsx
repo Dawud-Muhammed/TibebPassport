@@ -17,6 +17,7 @@ export function Scanner() {
   const [invalidQr, setInvalidQr] = useState(false);
   const [text, setText] = useState("");
   const [invalidInput, setInvalidInput] = useState(false);
+  const [offline, setOffline] = useState(false);
   const [pending, startTransition] = useTransition();
 
   const open = useCallback(
@@ -24,6 +25,12 @@ export function Scanner() {
       const address = passportAddress(value, window.location.origin);
       if (!address) return false;
       setRunning(false);
+      if (!window.navigator.onLine) {
+        setText(address);
+        setOffline(true);
+        return true;
+      }
+      setOffline(false);
       startTransition(() => router.push(`/p/${address}`));
       return true;
     },
@@ -169,9 +176,18 @@ export function Scanner() {
           onChange={(event) => {
             setText(event.target.value);
             setInvalidInput(false);
+            setOffline(false);
           }}
           error={invalidInput ? invalid : undefined}
         />
+        {offline && (
+          <p role="alert" className="scan-notice">
+            {t(
+              "You’re offline. Your address is saved here. Reconnect and open the passport again.",
+              "ከኢንተርኔት ተቋርጠዋል። አድራሻዎ እዚህ ተቀምጧል። እንደገና ተገናኝተው ፓስፖርቱን ይክፈቱ።",
+            )}
+          </p>
+        )}
         <Button type="submit" variant="secondary" disabled={pending}>
           {pending
             ? t("Opening passport…", "ፓስፖርቱን በመክፈት ላይ…")

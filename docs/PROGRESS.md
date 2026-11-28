@@ -37,7 +37,9 @@
 
 - 2026-11-28 · Phase 9 · `4cb4cbc` · Vercel CLI 68.0.0 required browser sign-in. No deployment or production-origin assets confirmed. pnpm check passed; local snapshot mode passed readiness on five endpoints and correctly failed strict smoke on the two missing seeds. Strict smoke against locally staged documents also rejected both unrecorded assets. Catalog export and environment dry-runs were exercised. See BLOCKERS.md for publishing commands.
 
-- 2026-11-28 · Phase 10 · commit «feat: home, polish and accessibility» · 133 unit tests and pnpm check passed. Axe passed across 22 routes and the keyboard-opened proof drawer in English and 360px Amharic. The staged passport used 154,099 bytes gzip. Three-run mobile Lighthouse performance medians were 89/90/83; accessibility, best practices and SEO were 100 throughout. The Vercel temporary project reported READY, while live smoke received HTTP 403. See PERFORMANCE.md and BLOCKERS.md.
+- 2026-11-28 · Phase 10 · `09a7e02` · 133 unit tests and pnpm check passed. Axe passed across 22 routes and the keyboard-opened proof drawer in English and 360px Amharic. The staged passport used 154,099 bytes gzip. Three-run mobile Lighthouse performance medians were 89/90/83; accessibility, best practices and SEO were 100 throughout. The Vercel temporary project reported READY, while live smoke received HTTP 403. See PERFORMANCE.md and BLOCKERS.md.
+
+- 2026-11-28 · Phase 11 · commit «test: qa and hardening» · pnpm check passed with 150 unit tests, including fresh signature verification on repeated views. The desktop and Pixel production suites passed 36 checks, plus separate fixture and Slow 4G runs. The public deployment returned 403 and the real Devnet rehearsal stopped at unfunded registration. See QA_REPORT.md.
 
 ## Transaction links
 

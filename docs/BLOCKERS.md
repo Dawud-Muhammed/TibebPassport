@@ -27,7 +27,7 @@ PowerShell users can set each variable with `$env:NAME='value'` before the same 
 
 ### Vercel and production storage
 
-On November 28, Vercel CLI 68.0.0 requested browser authorization for its device login. A second account check found no active session, and GitHub listed zero deployments for this repository. There is no confirmed preview, production domain, hosted Redis database, or production-origin passport.
+On November 28, Vercel CLI 68.0.0 requested browser authorization for its device login. A second account check found no active session, and GitHub listed zero deployments for this repository. At that check there was no deployment. The later temporary build is recorded below. The permanent domain, hosted Redis database and production-origin passports are still outstanding.
 
 1. From the repository root, sign in and link the project. If Vercel prompts for a team, use the hackathon project’s own scope. In Project Settings → Domains, copy its assigned permanent HTTPS origin. Use that same origin for every release seed. The commands below use `PRODUCTION_ORIGIN` and `PREVIEW_URL` as placeholders for the actual HTTPS URLs.
 
@@ -53,7 +53,7 @@ On November 28, Vercel CLI 68.0.0 requested browser authorization for its device
 
 See the [Vercel project link](https://vercel.com/docs/cli/link), [Git connection](https://vercel.com/docs/cli/git), [environment CLI](https://vercel.com/docs/cli/env) and [Upstash integration](https://upstash.com/docs/redis/howto/vercelintegration) documentation.
 
-The Vercel setup guide also supports a temporary deployment. The operator installed CLI 68.0.0 globally and connected the official Vercel MCP server. Its authenticated team lookup returned no accessible teams, and lookups for this repository returned HTTP 403. A permanent Git-connected project still requires CLI sign-in and a Vercel scope with project access. An accountless deployment, if confirmed in PROGRESS.md, expires unless claimed. Keep its claim link private. [Vercel agent setup guide](https://vercel.com/get-started.md)
+The Vercel setup guide also supports a temporary deployment. The operator installed CLI 68.0.0 globally and connected the official Vercel MCP server. Its authenticated team lookup returned no accessible teams, and lookups for this repository returned HTTP 403. A permanent Git-connected project still requires CLI sign-in and a Vercel scope with project access. The CLI reported READY for an accountless deployment at [the temporary URL](https://instant-lute-y0sozb0.tmp.now), expiring November 28 at 06:48:23 UTC unless claimed. Public health checks, browsers and a static asset all received HTTP 403 at the Vercel edge. The private claim link is stored locally under the ignored .vercel directory. [Vercel agent setup guide](https://vercel.com/get-started.md)
 
 ### Mobile performance
 

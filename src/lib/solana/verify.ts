@@ -19,6 +19,7 @@ import {
   fetchStoryText,
   isRawStory,
   storyUrl,
+  allowLocalStories,
   UnsafeStoryError,
 } from "../security/story-fetch";
 import { getStore } from "../store";
@@ -95,12 +96,30 @@ type CryptoResult = {
   itemId?: string;
   checks: CheckResult[];
 };
+function parseStory(text: string) {
+  const raw: unknown = JSON.parse(text);
+  if (!isRawStory(raw)) throw new UnsafeStoryError("Invalid story document.");
+  const parsed = storyDocumentSchema.safeParse(raw);
+  return { raw, tibeb: parsed.success ? parsed.data.tibeb : undefined };
+}
+
 const cache = new Map<
   string,
-  { key: string; text: string; expires: number; result: CryptoResult }
+  { text: string; expires: number; parsed: ReturnType<typeof parseStory> }
 >();
 export function invalidateVerification(address: string) {
   cache.delete(address);
+}
+
+function parsedStory(address: string, text: string) {
+  const existing = cache.get(address);
+  if (existing && existing.expires > Date.now() && existing.text === text)
+    return existing.parsed;
+  const parsed = parseStory(text);
+  cache.delete(address);
+  while (cache.size >= 32) cache.delete(cache.keys().next().value!);
+  cache.set(address, { text, expires: Date.now() + 5000, parsed });
+  return parsed;
 }
 
 function verifyDocument(asset: Asset, text: string): CryptoResult {
@@ -109,25 +128,8 @@ function verifyDocument(asset: Asset, text: string): CryptoResult {
     maker_id: makerId,
     cooperative_id: cooperativeId,
   } = asset.attributes;
-  const key = JSON.stringify([
-    asset.updateAuthority,
-    asset.collectionAddress,
-    asset.uri,
-    asset.attributes,
-  ]);
-  const existing = cache.get(asset.address);
-  if (
-    existing &&
-    existing.expires > Date.now() &&
-    existing.key === key &&
-    existing.text === text
-  )
-    return existing.result;
-  const raw: unknown = JSON.parse(text);
-  if (!isRawStory(raw)) throw new UnsafeStoryError("Invalid story document.");
+  const { raw, tibeb } = parsedStory(asset.address, text);
   const computedHash = hashStoryDocument(raw);
-  const parsed = storyDocumentSchema.safeParse(raw);
-  const tibeb = parsed.success ? parsed.data.tibeb : undefined;
   const digestMatches = computedHash === storedHash;
   // Bind the signature to all three on-chain identifiers and the actual collection authority.
   const signatureOk = Boolean(
@@ -144,7 +146,7 @@ function verifyDocument(asset: Asset, text: string): CryptoResult {
       asset.updateAuthority,
     ),
   );
-  const result: CryptoResult = {
+  return {
     ...(storedHash && /^[0-9a-f]{64}$/.test(storedHash) ? { storedHash } : {}),
     computedHash,
     ...(tibeb?.vouch ? { vouchSignature: tibeb.vouch.signature } : {}),
@@ -162,20 +164,12 @@ function verifyDocument(asset: Asset, text: string): CryptoResult {
       ),
     ],
   };
-  cache.delete(asset.address);
-  while (cache.size >= 32) cache.delete(cache.keys().next().value!);
-  cache.set(asset.address, { key, text, expires: Date.now() + 5000, result });
-  return result;
 }
 
 async function storyChecks(asset: Asset, proof: Proof) {
   try {
     const origin = getPublicEnv().NEXT_PUBLIC_APP_URL;
-    const { url } = storyUrl(
-      asset.uri,
-      origin,
-      !process.env.VERCEL && Boolean(process.env.NEXT_PUBLIC_APP_URL),
-    );
+    const { url } = storyUrl(asset.uri, origin, allowLocalStories());
     proof.metadataUri = url.href;
     const text = await fetchStoryText(url.href, origin);
     let results: CryptoResult;

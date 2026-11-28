@@ -1,0 +1,37 @@
+# Release QA
+
+Tested 28 November 2026. Live Devnet reads, fixture transactions and browser simulations are identified separately below. The four project wallets each held zero lamports at confirmed Devnet slot 527131251. The real gated CLI rehearsal reached registration and reported that the wallet needs test SOL.
+
+## Payment and verification
+
+The 21 focused chain, checkout and pricing tests passed. A purchase uses one legacy transaction with the buyer as fee payer. It includes two System Program transfers, a Metaplex Core transfer of the collection asset, and the sale memo. Both the buyer and cooperative sign the same message. The server reconstructs that message and checks its bytes, both signatures, the payees, amounts, execution status and current owner before storing a receipt. A failed instruction rolls back all instruction effects. Solana can still charge a network fee for a failed transaction. [Solana transactions](https://solana.com/docs/core/transactions) · [Metaplex Core transfer authority](https://www.metaplex.com/docs/smart-contracts/core/transfer) · [Core collections](https://www.metaplex.com/docs/smart-contracts/core/collections)
+
+Exact decimal conversion rounds to the nearest lamport with halves rounded up. Tibeb’s commission rounds down, and the cooperative receives the remainder. At the demo exchange rate, ETB 1,200 converts to 0.08 test SOL, of which 0.076 goes to the cooperative and 0.004 to Tibeb. The tests cover competing owners, replay against another item or wallet, changed amounts, read-only receipts, and a lost confirmation response.
+
+Asset ownership comes from the Core account. The verification tests independently cover the registry, canonical JSON digest, cooperative signature, missing asset and unavailable RPC. A repeat-view regression found that the five-second cache also retained the signature result. It now caches only the parsed story. Each view fetches the current bytes, recomputes the digest and runs Ed25519 verification again. The digest excludes the vouch field that contains its own signature. [RFC 8785](https://www.rfc-editor.org/rfc/rfc8785)
+
+## Reliability
+
+A transport regression exercises the actual Umi client with a test transport. A transient read failure gets a bounded retry. Each HTTP call receives a six-second deadline. A write failure produces exactly one transmission. The explicit cluster and RPC genesis checks run before loading the signer. Registration retries reuse the same request and asset identity. Purchase confirmation uses the signed transaction as an idempotency key.
+
+## Browser and release measurements
+
+The Phase 10 production build passed 32 desktop and Pixel browser tests, with four funding/project-gated cases skipped. A separate 22-route accessibility pass included populated receipt, holdings and QR tag fixtures, an actual 500 boundary, the proof drawer, English and 360px Amharic. See [mobile performance and payload results](PERFORMANCE.md).
+
+The combined local production browser suite passed 36 tests on desktop Chromium and Pixel 7. Ten checks were gated by funded accounts, fixture addresses or optional network measurements. The separate fixture and throttled runs below exercised those network cases.
+
+The temporary deployment reported READY. Public readiness requests reached Vercel’s edge and received HTTP 403. Local checks below do not establish public availability, a funded mint or a completed Devnet sale.
+
+## Security and dependency review
+
+Thirty-three targeted checks passed across seven files. The API matrix exercised all eleven routes with ordinary boundary cases, invalid inputs and disallowed request origins. Those requests made no outbound calls. The cookie tests checked signature, expiry, rotation, HttpOnly, SameSite and HTTPS Secure flags. The metadata reader pins DNS results to the outgoing socket, validates the origin and path, refuses redirects, and stops after 65,536 bytes. The rendering review found no raw user HTML sinks.
+
+The scanner examined 313 historical blobs across the first 11 commits and 76 client files, including 57 JavaScript files. It detected no configured secrets. The release gate now scans the newly built client assets after webpack finishes, as well as the working tree, staging area and historical blobs. Secret values are never printed.
+
+`pnpm audit` reported four moderate advisories and zero high or critical advisories. They come through the pinned Solana web3.js 1.99.0 dependency on Jayson 4.3.0. Its browser client uses uuid.v4 without a caller-supplied buffer and native JSON parsing. This project does not use the affected streaming assembler, JSONC parser or UUID buffer APIs. No compatible updated release in those dependency lines was available. Recheck the pinned SDK and Jayson when a compatible upgrade is released. [UUID advisory](https://github.com/advisories/GHSA-w5hq-g745-h8pq) · [stream-json](https://github.com/advisories/GHSA-528h-pc64-c93x) · [JSONC parser](https://github.com/advisories/GHSA-hqr4-qq8f-hg3x) · [stream assembler](https://github.com/advisories/GHSA-mjw6-4jj6-33hc)
+
+## Browser recovery
+
+Sixteen functional browser tests passed across desktop and Pixel. Stopping the fixture RPC changed all four checks to unknown. Reconnecting restored verification. Both profiles handled a sold scarf and retried the original signature after a lost checkout response. The isolated runtime-origin check found and corrected a build-time origin reference. Full results include the signed lookalike, rejected duplicate purchase, offline scanner recovery, language persistence, and six measured Slow 4G navigations. [Network and browser evidence](QA_NETWORK.md)
+
+Local rate limits now use an operating-system-backed SQLite writer lock around the existing JSON counter update. Three independent-process regression cases covered simultaneous reservations, reuse of existing counter data and recovery when a worker exits. The tests used local temporary stores. Upstash continues to reserve the per-IP and global allowances together in one Redis operation.

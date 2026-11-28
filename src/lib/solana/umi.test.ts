@@ -49,3 +49,40 @@ it("loads valid byte-array and base58 keys and rejects inconsistent ed25519 pair
   generated[63] = (generated[63] ?? 0) ^ 1;
   expect(() => decodeSecret(bs58.encode(generated))).toThrow("invalid");
 });
+
+it("retries a temporary read failure, time-bounds each call and sends a write only once", async () => {
+  vi.stubEnv("SOLANA_CLUSTER", "devnet");
+  const calls: string[] = [];
+  const timeout = vi.spyOn(AbortSignal, "timeout");
+  vi.stubGlobal(
+    "fetch",
+    vi.fn((_input: RequestInfo | URL, options: RequestInit) => {
+      const body = JSON.parse(String(options.body)) as {
+        method: string;
+        id: string | number;
+      };
+      calls.push(body.method);
+      expect(options.signal).toBeInstanceOf(AbortSignal);
+      if (body.method === "getGenesisHash" && calls.length === 2)
+        return Promise.resolve(
+          Response.json({ jsonrpc: "2.0", id: body.id, result: devnetGenesis }),
+        );
+      return Promise.resolve(new Response("Temporary outage", { status: 503 }));
+    }),
+  );
+  try {
+    const umi = await getUmi();
+    // This mock transport never reaches a network or requests funds.
+    await expect(
+      umi.rpc.call("requestAirdrop", ["11111111111111111111111111111111", 1]),
+    ).rejects.toThrow();
+    expect(calls).toEqual([
+      "getGenesisHash",
+      "getGenesisHash",
+      "requestAirdrop",
+    ]);
+    expect(timeout.mock.calls.filter(([ms]) => ms === 6000)).toHaveLength(3);
+  } finally {
+    timeout.mockRestore();
+  }
+});
