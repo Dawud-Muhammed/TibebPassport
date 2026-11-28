@@ -41,7 +41,9 @@
 
 - 2026-11-28 · Phase 11 · `c7a3e1a` · pnpm check passed with 150 unit tests, including fresh signature verification on repeated views. The desktop and Pixel production suites passed 36 checks, plus separate fixture and Slow 4G runs. The public deployment returned 403 and the real Devnet rehearsal stopped at unfunded registration. See QA_REPORT.md.
 
-- 2026-11-28 · Phase 12 · commit «docs: submission pack» · Published the pitch, timed demo, checklist, four actual Playwright screenshots and a 1200×630 preview. GitHub repo presentation updated; pnpm check passed with 150 tests. Hosted readiness passed; deep pages returned 500 and strict smoke found both passport documents missing. No confirmed Devnet transaction links.
+- 2026-11-28 · Phase 12 · `bd3ea8a` · Published the pitch, timed demo, checklist, four actual Playwright screenshots and a 1200×630 preview. GitHub repo presentation updated; pnpm check passed with 150 tests. Hosted readiness passed; deep pages returned 500 and strict smoke found both passport documents missing. No confirmed Devnet transaction links.
+
+- 2026-11-28 · Phase 13 · commit «chore: final audit» · Final audit performed. Clean public clone, 154 local tests, 36 default browser passes, 32 public bilingual views, repository and client secret scans. The permanent Git-connected Vercel deployment serves both signed stories using free Upstash and passed all 12 readiness probes. A real mobile registration stopped at INSUFFICIENT_FUNDS. Both Devnet transactions and the mobile Lighthouse 95 target remain outstanding. See FINAL_REPORT.md.
 
 ## Transaction links
 
@@ -52,3 +54,8 @@ No confirmed Devnet registration, purchase or delivery signature is available. S
 - 2026-11-28 · Vercel accepted a temporary accountless build at [Tibeb Passport](https://instant-lute-y0sozb0.tmp.now). The CLI reported a claim window of about 53 minutes. The first public health and demo requests returned HTTP 403 at Vercel’s edge, before the application responded. No permanent domain or production-origin Devnet URI has been confirmed.
 
 - 2026-11-28 06:16 UTC · [Hosted walkthrough](https://instant-lute-y0sozb0.tmp.now/demo) · Public readiness passed for home, shop, scanner, demo and health. Strict smoke found HTTP 404 for both unseeded metadata documents. The temporary claim window ends at 06:48:23 UTC on November 28.
+
+- 2026-11-28 06:32 UTC · [Permanent production site](https://tibeb-passport.vercel.app/demo) · [Vercel release](https://vercel.com/dawud4/tibeb-passport/DWm7ZTYMoJNY1n4ZnjSwAa9sP2KL) · Authenticated preview and public production readiness passed for health and 11 page routes. The signed [sample](https://tibeb-passport.vercel.app/p/79UvSYBjWr1x5SHsGwH7XwQTDZz8vsq4tFGTapK1EQbA) and [lookalike](https://tibeb-passport.vercel.app/p/29FhPo3vAcX6GdegrqdeWhfZfb46bJFaypfAUDuKFzgw) are served. Strict smoke failed only on the two missing Devnet accounts.
+
+- 2026-11-28 · Vercel confirmed the GitHub repository and production branch main. The free Upstash Redis resource connected to preview and production. Readback of the shared database returned two signed stories, two staged items, and one issuer. The production-origin registration calls again reported insufficient Devnet test SOL.
+- 2026-11-28 06:38 UTC · The [permanent production release with Redis](https://vercel.com/dawud4/tibeb-passport/7UhMa5fqGk1jMwjyPPYxd6zkFAHe) returned a healthy Devnet response with `storeDriver: upstash`. Both protected preview and unauthenticated production passed all twelve readiness probes and validated both staged public signatures. Strict checks still require the asset accounts and their owners.

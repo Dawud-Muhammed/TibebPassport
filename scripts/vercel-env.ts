@@ -69,8 +69,8 @@ async function main() {
         process.execPath,
         [
           manager,
-          "dlx",
-          "vercel@68.0.0",
+          "exec",
+          "vercel",
           "env",
           "add",
           name,

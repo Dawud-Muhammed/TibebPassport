@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { readFile, rename, rm, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { canonicalize } from "../src/lib/domain/canonical";
+import { addressSchema } from "../src/lib/domain/schemas";
 import { getPublicEnv } from "../src/lib/env-public";
 import { readPassportOnChain } from "../src/lib/solana/passport";
 import { JsonFileStore, type RecordStore } from "../src/lib/store";
@@ -9,6 +10,7 @@ import {
   publicPassport,
   seedIds,
   snapshotSchema,
+  type CatalogStatus,
   type Evidence,
   type SeedKind,
   type Snapshot,
@@ -57,7 +59,7 @@ export async function checkCatalog(
   readChain: ChainReader = readPassportOnChain,
 ) {
   const snapshot = snapshotSchema.parse(input);
-  if (!snapshot.catalog)
+  if (!snapshot.catalog || snapshot.catalog.status !== "confirmed")
     throw new Error("No confirmed seed catalog is bundled.");
   if (snapshot.catalog.origin !== origin)
     throw new Error("The catalog uses a different production origin.");
@@ -67,33 +69,63 @@ export async function checkCatalog(
   return snapshot;
 }
 
-async function readSeed(kind: SeedKind, origin: string, store: RecordStore) {
+async function readSeed(
+  kind: SeedKind,
+  origin: string,
+  store: RecordStore,
+  status: CatalogStatus,
+) {
   const id = seedIds[kind];
   const [item, document] = await Promise.all([
     store.get("items", id),
     store.get("stories", id),
   ]);
+  const missing =
+    status === "staged" ? "No complete signed draft" : "No recorded seed";
+  if (!item || !document?.tibeb.vouch) {
+    throw new Error(
+      `Run the production-origin seed commands first. ${missing} for ${id}.`,
+    );
+  }
   if (
-    !item?.assetAddress ||
-    !item.collectionAddress ||
-    !document?.tibeb.vouch
+    status === "staged" &&
+    (item.assetAddress || item.collectionAddress || item.mintSignature)
   ) {
     throw new Error(
-      `Run the production-origin seed commands first. No recorded seed for ${id}.`,
+      "Staging requires an unrecorded signed draft for each example. Use catalog:export for confirmed records.",
+    );
+  }
+  const storyUrl = new URL(document.external_url);
+  const address =
+    status === "staged"
+      ? storyUrl.pathname.match(/^\/p\/([^/]+)$/)?.[1]
+      : item.assetAddress;
+  const collection =
+    status === "staged"
+      ? document.tibeb.cooperative.collectionAddress
+      : item.collectionAddress;
+  if (!address || !collection) {
+    throw new Error(
+      `Run the production-origin seed commands first. ${missing} for ${id}.`,
     );
   }
   const record: Evidence = {
-    asset: item.assetAddress,
-    collection: item.collectionAddress,
+    asset: addressSchema.parse(address),
+    collection: addressSchema.parse(collection),
     issuer: document.tibeb.cooperative.wallet,
     vouch: document.tibeb.vouch.signature,
   };
-  const expected = publicPassport(kind, record, origin, item.listed);
+  const expected = publicPassport(kind, record, origin, item.listed, status);
   const sourceItem = { ...item };
   delete sourceItem.mintSignature;
+  // The genuine seed is submitted as listed. A draft stays unavailable in the public projection.
+  const expectedSource = {
+    ...expected.item,
+    listed: kind === "genuine" && item.listed,
+  };
   if (
     canonicalize(document) !== canonicalize(expected.document) ||
-    canonicalize(sourceItem) !== canonicalize(expected.item)
+    canonicalize(sourceItem) !== canonicalize(expectedSource)
   ) {
     throw new Error(
       "Only the canonical frozen sample and lookalike can be exported.",
@@ -117,26 +149,39 @@ async function readSeed(kind: SeedKind, origin: string, store: RecordStore) {
   return { record, listed: item.listed };
 }
 
+async function assembleCatalog(
+  origin: string,
+  store: RecordStore,
+  status: CatalogStatus,
+) {
+  if (new URL(origin).protocol !== "https:")
+    throw new Error("Use an HTTPS production origin.");
+  const [genuine, lookalike] = await Promise.all(
+    kinds.map((kind) => readSeed(kind, origin, store, status)),
+  );
+  return snapshotSchema.parse({
+    version: 1,
+    catalog: {
+      origin,
+      status,
+      genuine: genuine!.record,
+      lookalike: lookalike!.record,
+      listed: status === "confirmed" && genuine!.listed,
+    },
+  });
+}
+
+export function stageCatalog(origin: string, store: RecordStore) {
+  return assembleCatalog(origin, store, "staged");
+}
+
 export async function exportCatalog(
   origin: string,
   store: RecordStore,
   readChain: ChainReader = readPassportOnChain,
 ) {
-  if (new URL(origin).protocol !== "https:")
-    throw new Error("Use an HTTPS production origin.");
-  const [genuine, lookalike] = await Promise.all(
-    kinds.map((kind) => readSeed(kind, origin, store)),
-  );
   return checkCatalog(
-    {
-      version: 1,
-      catalog: {
-        origin,
-        genuine: genuine!.record,
-        lookalike: lookalike!.record,
-        listed: genuine!.listed,
-      },
-    },
+    await assembleCatalog(origin, store, "confirmed"),
     origin,
     readChain,
   );
@@ -145,8 +190,10 @@ export async function exportCatalog(
 if (invokedDirectly(import.meta.url)) {
   const run = async () => {
     const args = process.argv.slice(2);
-    if (args.length !== 1 || !["export", "check"].includes(args[0]!)) {
-      throw new Error("Use pnpm catalog:export or pnpm catalog:check.");
+    if (args.length !== 1 || !["export", "check", "stage"].includes(args[0]!)) {
+      throw new Error(
+        "Use pnpm catalog:stage, pnpm catalog:export or pnpm catalog:check.",
+      );
     }
     const origin = getPublicEnv().NEXT_PUBLIC_APP_URL;
     const destination = fileURLToPath(
@@ -158,10 +205,20 @@ if (invokedDirectly(import.meta.url)) {
         origin,
       );
     } else {
-      const snapshot = await exportCatalog(
-        origin,
-        new JsonFileStore(process.env.TIBEB_DATA_DIR),
-      );
+      const store = new JsonFileStore(process.env.TIBEB_DATA_DIR);
+      if (args[0] === "stage") {
+        const existing = snapshotSchema.parse(
+          JSON.parse(await readFile(destination, "utf8")) as unknown,
+        );
+        if (existing.catalog?.status === "confirmed")
+          throw new Error(
+            "A confirmed catalog cannot be replaced with staged stories.",
+          );
+      }
+      const snapshot =
+        args[0] === "stage"
+          ? await stageCatalog(origin, store)
+          : await exportCatalog(origin, store);
       const temp = destination + "." + randomUUID() + ".tmp";
       try {
         await writeFile(temp, canonicalize(snapshot) + "\n", { flag: "wx" });
@@ -171,7 +228,9 @@ if (invokedDirectly(import.meta.url)) {
       }
     }
     console.log(
-      "Both public seed passports matched their signed stories and confirmed Devnet accounts.",
+      args[0] === "stage"
+        ? "Both signed public draft stories matched the frozen templates. Recording on Solana is pending."
+        : "Both public seed passports matched their signed stories and confirmed Devnet accounts.",
     );
   };
   run().catch((err: unknown) => {
@@ -179,6 +238,8 @@ if (invokedDirectly(import.meta.url)) {
     const message = err instanceof Error ? err.message : "";
     const safe = [
       "Run the production-origin seed commands first.",
+      "Staging requires",
+      "A confirmed catalog",
       "No confirmed seed catalog",
       "Use pnpm catalog:",
       "Use an HTTPS production origin.",

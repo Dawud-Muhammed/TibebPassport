@@ -21,3 +21,14 @@ pnpm dlx lighthouse@13.6.0 PAGE_URL --only-categories=performance,accessibility,
 The performance score is hardware-sensitive. [Lighthouse scoring](https://developer.chrome.com/docs/lighthouse/performance/performance-scoring) · [CPU and network simulation](https://github.com/GoogleChrome/lighthouse/blob/main/docs/throttling.md)
 
 The production Pixel browser measured 154,099 bytes of initial JavaScript gzip, including inline data, on the full staged passport. The missing passport used 152,652 bytes. Both met the 170,000-byte limit. Neither page downloaded the browser wallet adapter.
+
+## Hosted measurements
+
+On 28 November 2026, Lighthouse 13.6.0 loaded the public home and shop pages over HTTPS using Chromium’s default simulated mobile settings. The table lists one successful HTTP 200 observation per route and deployment, separate from the three-run local medians above. Lighthouse flagged the measurement machine’s slower CPU. Chrome showed a network interstitial on the first permanent shop request. The repeat loaded the shop and produced the reported score.
+
+| Deployment and page | Performance | Accessibility | Best practices | SEO | FCP | LCP | Total blocking time | CLS |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Temporary home · 06:22 UTC | 73 | 100 | 100 | 100 | 1.2 s | 2.0 s | 1,410 ms | 0 |
+| Temporary shop · 06:22 UTC | 75 | 100 | 100 | 100 | 2.1 s | 2.5 s | 600 ms | 0 |
+| Permanent home · 06:36 UTC | 78 | 100 | 100 | 100 | 1.3 s | 1.9 s | 726 ms | 0 |
+| Permanent shop · 06:37 UTC | 85 | 100 | 100 | 100 | 1.5 s | 1.7 s | 548 ms | 0 |

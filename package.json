@@ -22,6 +22,7 @@
     "fund": "tsx --conditions=react-server --env-file-if-exists=.env.local scripts/fund.ts",
     "seed": "tsx --conditions=react-server --env-file-if-exists=.env.local scripts/seed.ts",
     "seed:forged": "tsx --conditions=react-server --env-file-if-exists=.env.local scripts/seed-forged.ts",
+    "catalog:stage": "tsx --conditions=react-server --env-file-if-exists=.env.local scripts/catalog.ts stage",
     "catalog:export": "tsx --conditions=react-server --env-file-if-exists=.env.local scripts/catalog.ts export",
     "catalog:check": "tsx --conditions=react-server --env-file-if-exists=.env.local scripts/catalog.ts check",
     "demo:flow": "tsx --conditions=react-server --env-file-if-exists=.env.local scripts/demo-flow.ts",
@@ -85,6 +86,9 @@
     ]
   },
   "pnpm": {
+    "overrides": {
+      "@solana/web3.js@1.99.0>rpc-websockets": "9.3.8"
+    },
     "onlyBuiltDependencies": [
       "esbuild",
       "sharp",

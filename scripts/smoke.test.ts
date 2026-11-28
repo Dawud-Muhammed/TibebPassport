@@ -1,13 +1,17 @@
 import bs58 from "bs58";
+import nacl from "tweetnacl";
 import { expect, it } from "vitest";
 import packageInfo from "../package.json";
 import { sampleCooperative, sampleItem, sampleMaker } from "../seed/demo";
+import { hashStoryDocument } from "../src/lib/domain/canonical";
 import { checkIds } from "../src/lib/domain/schemas";
 import { buildStoryDocument } from "../src/lib/domain/story";
+import { signVouch, vouchMessage } from "../src/lib/domain/vouch";
 import { smoke } from "./smoke";
 
 const origin = "https://qa.tibeb.test";
-const coop = sampleCooperative(bs58.encode(new Uint8Array(32).fill(8)));
+const testIssuer = nacl.sign.keyPair();
+const coop = sampleCooperative(bs58.encode(testIssuer.publicKey));
 const headers = {
   "Content-Security-Policy":
     "default-src 'self'; script-src 'self' 'nonce-eHl6' 'strict-dynamic'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
@@ -40,10 +44,19 @@ function fixture(canonical = origin) {
         rpcResponds: true,
       }),
     ],
-    ...["/", "/scan", "/shop", "/demo"].map((path): [string, Response] => [
-      path,
-      page(path),
-    ]),
+    ...Object.entries({
+      "/": "Know who made it.",
+      "/scan": "Scan a hang tag.",
+      "/shop": "Shop",
+      "/demo": "Follow one scarf’s passport",
+      "/shop/entoto-cotton-netela": "Entoto cotton netela",
+      "/me": "My Passports",
+      "/coop": "Cooperative Console",
+      "/coop/items": "Craft register",
+      "/coop/items/new": "Register a craft",
+      "/p/11111111111111111111111111111111": "Passport lookup",
+      "/receipt/invalid": "Receipt unavailable",
+    }).map(([path, heading]): [string, Response] => [path, page(heading)]),
   ]);
   const samples = [false, true].map((forged) => {
     const address = bs58.encode(new Uint8Array(32).fill(forged ? 42 : 21));
@@ -89,7 +102,7 @@ it("discovers two distinct assets from canonical metadata and checks both pages 
   const { request } = fixture(canonical);
   const result = await smoke({ url: origin, canonicalUrl: canonical, request });
   expect(result.failures).toEqual([]);
-  expect(result.passed).toHaveLength(7);
+  expect(result.passed).toHaveLength(14);
   expect(result.pending).toEqual([]);
 });
 
@@ -105,6 +118,58 @@ it("accepts only an explicit missing story in readiness and keeps strict release
   expect(
     (await smoke({ url: origin, request, readiness: true })).failures,
   ).toHaveLength(1);
+});
+
+it("recognizes signed staged metadata only when the connected chain reports that the account is missing", async () => {
+  const { samples, routes, request } = fixture();
+  const sample = samples[0]!;
+  const signed = structuredClone(sample.doc);
+  signed.tibeb.vouch = signVouch(
+    vouchMessage(
+      sample.report.address,
+      hashStoryDocument(signed),
+      signed.tibeb.maker.id,
+    ),
+    testIssuer.secretKey,
+  );
+  const absent = {
+    ...sample.report,
+    verdict: "unverified",
+    owner: null,
+    proof: {},
+    checks: sample.report.checks.map((row) => ({
+      ...row,
+      status: row.id === "asset_on_chain" ? "fail" : "unknown",
+    })),
+  };
+  routes.set(sample.metaPath, json(signed));
+  routes.set(sample.verifier, json(absent));
+  const staged = await smoke({ url: origin, request, readiness: true });
+  expect(staged.pending).toEqual([
+    { id: sampleItem.id, stage: "registration" },
+  ]);
+  expect(staged.failures).toEqual([]);
+  expect((await smoke({ url: origin, request })).failures).toHaveLength(1);
+
+  routes.set(
+    sample.verifier,
+    json({
+      ...absent,
+      verdict: "unavailable",
+      checks: absent.checks.map((row) => ({ ...row, status: "unknown" })),
+    }),
+  );
+  expect(
+    (await smoke({ url: origin, request, readiness: true })).failures,
+  ).toHaveLength(1);
+  routes.set(sample.verifier, json(absent));
+  routes.set(
+    sample.metaPath,
+    json({ ...signed, description: signed.description + " " }),
+  );
+  expect(
+    (await smoke({ url: origin, request, readiness: true })).failures.join(" "),
+  ).toContain("valid signature");
 });
 
 it("rejects a foreign metadata origin and an arbitrary missing or unverified forgery", async () => {
@@ -184,7 +249,7 @@ it("sends preview authentication only to the supplied HTTPS preview and redacts 
     bypassSecret: credential,
   });
   expect(new Set(seen)).toEqual(new Set([preview]));
-  expect(result.failures).toHaveLength(7);
+  expect(result.failures).toHaveLength(14);
   expect(result.failures.join(" ")).not.toContain(credential);
   seen.length = 0;
   const ordinary = await smoke({
@@ -193,5 +258,43 @@ it("sends preview authentication only to the supplied HTTPS preview and redacts 
     bypassSecret: credential,
   });
   expect(new Set(seen)).toEqual(new Set([origin]));
-  expect(ordinary.failures).toHaveLength(7);
+  expect(ordinary.failures).toHaveLength(14);
+});
+
+it("requires the actual app HTML on core routes before seeding and recognizes an authenticated console gate", async () => {
+  const { routes, request } = fixture();
+  routes.set(
+    "/shop/entoto-cotton-netela",
+    new Response("FUNCTION_INVOCATION_FAILED", { status: 500 }),
+  );
+  routes.set("/me", page("Shop"));
+  for (const path of ["/coop/items", "/coop/items/new"])
+    routes.set(
+      path,
+      new Response(null, {
+        status: 307,
+        headers: { ...headers, location: "/coop" },
+      }),
+    );
+  routes.set(
+    "/coop",
+    new Response(
+      '<title>Tibeb Passport</title><main><h1>Cooperative Console</h1><input type="password"></main>',
+      { headers: { ...headers, "content-type": "text/html" } },
+    ),
+  );
+  const result = await smoke({ url: origin, readiness: true, request });
+  expect(result.failures).toHaveLength(2);
+  expect(result.failures.join(" ")).toContain("HTTP 500");
+  expect(result.failures.join(" ")).toContain("My Passports");
+  routes.set(
+    "/coop/items",
+    new Response(null, {
+      status: 307,
+      headers: { ...headers, location: "https://wrong.example/" },
+    }),
+  );
+  expect(
+    (await smoke({ url: origin, readiness: true, request })).failures,
+  ).toHaveLength(3);
 });

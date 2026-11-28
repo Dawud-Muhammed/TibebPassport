@@ -18,6 +18,20 @@ Both browser profiles reached the temporary deployment without credentials. Home
 
 The five failed routes displayed Vercel’s “This page is unavailable” screen with `FUNCTION_INVOCATION_FAILED`. A buyer could reach the shop index but could not open the item or start checkout. Registration stopped before the cooperative form rendered. The walkthrough identified the missing passport records. [Hosted walkthrough](https://instant-lute-y0sozb0.tmp.now/demo)
 
+## Permanent deployment · 28 November 2026, 06:33 UTC
+
+Unauthenticated Chromium opened fifteen live routes in both English and Amharic at a 360px viewport. The shop detail, My Passports, console, registration page, genuine and lookalike passport pages, and invalid receipt returned HTTP 200. A missing route returned the app’s HTTP 404. Both languages showed the exact bilingual honest claim, the localized Devnet test-money badge and the sample label wherever the fictional craft appeared. Measured text weights were at least 500, headings 800 and controls at least 700. The viewport had no horizontal overflow. [Permanent walkthrough](https://tibeb-passport.vercel.app/demo)
+
+On an emulated Pixel 7, the manual scanner opened Alem’s scarf and its proof drawer. The shop displayed “Sample preview. This scarf has no confirmed registration yet.” The purchase control was absent. At 06:33:18 UTC both live verification APIs reported a failed asset check, three unknown checks, no owner and an unverified verdict. The first permanent release used the read-only snapshot, and the cooperative registration page explained its storage requirement. No purchase or transaction signature resulted. [Scarf](https://tibeb-passport.vercel.app/p/79UvSYBjWr1x5SHsGwH7XwQTDZz8vsq4tFGTapK1EQbA) · [Lookalike](https://tibeb-passport.vercel.app/p/29FhPo3vAcX6GdegrqdeWhfZfb46bJFaypfAUDuKFzgw)
+
+## Writable production deployment · 28 November 2026, 06:38 UTC
+
+The permanent deployment switched to Upstash. Its health endpoint reported Devnet and a responsive RPC. In desktop Chromium and a Pixel 7 browser profile, all twelve tested routes returned HTTP 200, including the shop detail, both signed passports, the cooperative console and form, My Passports, and the invalid-receipt recovery screen. The two metadata endpoints returned HTTP 200. The judge’s scarf still had no purchase action. [Production shop](https://tibeb-passport.vercel.app/shop/entoto-cotton-netela)
+
+At 06:38:38 UTC a Pixel 7 at 360px submitted the cooperative form once using the fictional maker Alem, the consented bilingual sample story and the sample scarf illustration. The registration stream reported signing, recording, then `INSUFFICIENT_FUNDS`. The visible form said “The cooperative wallet needs Devnet test SOL. Fund it, then retry this draft.” It returned no recorded event or transaction signature. The funded purchase and wallet-delivery steps remain unconfirmed. [Cooperative registration](https://tibeb-passport.vercel.app/coop/items/new)
+
+In English and Amharic at 360px, the fifteen application routes and the missing-route response all passed the automated contrast check. Each kept both exact footer claims, the network badge and the expected type weights. The final release also preserves full ink contrast throughout the verification stamp animation. Chromium measured opacity 1 at the start, midpoint and end while the four-pixel movement remained visible. On the preceding release the same first frame had 0.30 opacity and the four check rows temporarily failed the contrast audit. [Public proof page](https://tibeb-passport.vercel.app/p/79UvSYBjWr1x5SHsGwH7XwQTDZz8vsq4tFGTapK1EQbA)
+
 ## Local production build
 
 The local, read-only JSON-RPC endpoint served synthetic asset and collection accounts encoded with the Metaplex Core SDK. Each asset included its Attributes plugin. Each asset had a separately signed, fictional scarf story. The cooperative registry included the sample issuer and omitted the lookalike issuer. No fixture was published or submitted to Devnet.

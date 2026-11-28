@@ -10,13 +10,13 @@ The Ethiopian Tourist Trading Enterprise (ETTE) asks how to share artisans’ st
 
 ## Try it in 2 minutes
 
-Open the [hosted judges’ walkthrough](https://instant-lute-y0sozb0.tmp.now/demo) while the temporary release is live. You can read the fictional **Sample data** story and try the scanner without a wallet. For a durable copy, use the setup below and open the [local walkthrough](http://localhost:3000/demo).
+Open the [hosted judges’ walkthrough](https://tibeb-passport.vercel.app/demo). You can read the fictional **Sample data** story and try the scanner without a wallet. For a durable copy, use the setup below and open the [local walkthrough](http://localhost:3000/demo).
 
 1. Select **Read the sample story** or **Open sample passport**. The Entoto cotton netela is the single sample scarf. Open a verification row’s **Proof** to inspect the evidence when a passport is available. [Sample scarf](http://localhost:3000/shop/entoto-cotton-netela)
 2. Open **Scan**, paste a passport address into **Passport link or address**, and select **Open passport**. The local release workspace has a staged [sample passport](http://localhost:3000/p/J7ZwV2WoTCjjNJc4ihMN7itvM2wrNpfQcUxwVPKKHoJ9) and [lookalike passport](http://localhost:3000/p/CPvv5483EG1hUu5x1LtGE3zs338kPE9jtzdwjfFMzfbj). Both addresses are unrecorded. A fresh clone generates its own addresses. The walkthrough picks up that installation’s links when its stories have been staged. [Scanner](http://localhost:3000/scan)
 3. Select **አማ** to read the page in Amharic. In a funded run, the genuine scarf passes four checks. The lookalike has a correctly signed story, but its issuer fails the registry check. If Solana is unreachable the verdict reads **unavailable**. [Three-minute demo script and shot list](docs/DEMO_SCRIPT.md)
 
-Vercel served the public home, shop, scanner, walkthrough and healthy Devnet response on 28 November 2026 at 06:16 UTC. A follow-up browser run found HTTP 500 on the scarf detail, passport, wallet and cooperative pages. Use the local app for those steps. Strict release checks found both passport documents missing from the read-only public catalog. The temporary URL expires at 06:48 UTC that day unless claimed. A permanent domain remains outstanding. The screenshots below were captured from the running local app. [Temporary deployment](https://instant-lute-y0sozb0.tmp.now) · [Hosting and funding status](docs/BLOCKERS.md)
+The Vercel project is linked to GitHub and a free Upstash Redis database. A read-only catalog also ships with the source. The production-origin [sample passport](https://tibeb-passport.vercel.app/p/79UvSYBjWr1x5SHsGwH7XwQTDZz8vsq4tFGTapK1EQbA) and [lookalike passport](https://tibeb-passport.vercel.app/p/29FhPo3vAcX6GdegrqdeWhfZfb46bJFaypfAUDuKFzgw) carry actual signed stories. Each reports **unverified** while its Devnet account is missing. Checkout stays closed. The screenshots below show the running local app. [Final audit](docs/FINAL_REPORT.md) · [Hosting and funding status](docs/BLOCKERS.md)
 
 | Public passport · Sample data | Manual scanner on mobile | Cooperative review · Sample data |
 | --- | --- | --- |
@@ -97,7 +97,7 @@ The release gate runs lint, strict TypeScript, Vitest, a working-tree and Git-hi
 pnpm exec playwright test e2e/buyer.spec.ts --project=pixel --grep "register, scan"
 ```
 
-The local release check passed 150 unit tests. The ordinary browser run passed 36 checks. The isolated signed-account rehearsal exercised genuine and forged verification, changed ownership and RPC failure. The full staged passport measured roughly 154 KB initial JavaScript gzip against a 170 KB budget. Default mobile Lighthouse performance medians were 89 for home, 90 for shop and 83 for the passport against a target of 95. [QA report](docs/QA_REPORT.md) · [Network measurements](docs/QA_NETWORK.md) · [Performance results](docs/PERFORMANCE.md)
+The final local release check passed 154 tests. The ordinary browser run passed 36 checks. The isolated signed-account rehearsal exercised genuine and forged verification, changed ownership and RPC failure. The full staged passport measured roughly 154 KB initial JavaScript gzip against a 170 KB budget. Default mobile Lighthouse performance medians were 89 for home, 90 for shop and 83 for the passport against a target of 95. [QA report](docs/QA_REPORT.md) · [Network measurements](docs/QA_NETWORK.md) · [Performance results](docs/PERFORMANCE.md)
 
 ## Stack, scope and next steps
 

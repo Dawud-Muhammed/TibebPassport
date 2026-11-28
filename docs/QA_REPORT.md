@@ -35,3 +35,7 @@ The scanner examined 313 historical blobs across the first 11 commits and 76 cli
 Sixteen functional browser tests passed across desktop and Pixel. Stopping the fixture RPC changed all four checks to unknown. Reconnecting restored verification. Both profiles handled a sold scarf and retried the original signature after a lost checkout response. The isolated runtime-origin check found and corrected a build-time origin reference. Full results include the signed lookalike, rejected duplicate purchase, offline scanner recovery, language persistence, and six measured Slow 4G navigations. [Network and browser evidence](QA_NETWORK.md)
 
 Local rate limits now use an operating-system-backed SQLite writer lock around the existing JSON counter update. Three independent-process regression cases covered simultaneous reservations, reuse of existing counter data and recovery when a worker exits. The tests used local temporary stores. Upstash continues to reserve the per-IP and global allowances together in one Redis operation.
+
+The final hosted audit traced the deep-route failures to the Vercel runtime loading an ESM-only UUID package through a CommonJS dependency. A scoped compatible dependency pin passed a strict-loader regression. Preview and public production checks subsequently passed all eleven pages plus health. [Final release evidence](FINAL_REPORT.md)
+
+The final local gate passed 154 tests across 41 files, and 36 default production browser tests passed (ten gated skips). The final credential scan also included the real private Redis configuration.

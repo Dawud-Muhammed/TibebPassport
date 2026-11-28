@@ -21,7 +21,8 @@ import {
   SnapshotStore,
   snapshotSchema,
 } from "../src/lib/store/snapshot";
-import { checkCatalog, exportCatalog } from "./catalog";
+import { checkCatalog, exportCatalog, stageCatalog } from "./catalog";
+import { passportRecord } from "../src/lib/domain/catalog";
 
 const origin = "https://sample.example";
 const fixtureChain = new Map<
@@ -166,4 +167,50 @@ it("selects the local, writable hosted, and bundled read-only stores independent
     }),
   ).toBeInstanceOf(UpstashRestStore);
   expect(getStore({ VERCEL: "1" })).toBeInstanceOf(SnapshotStore);
+});
+
+it("publishes canonical signed drafts at their actual addresses without a recorded item, listing or chain confirmation", async () => {
+  const drafts = new JsonFileStore(join(directory, "drafts"));
+  const coop = await store.get("cooperatives", sampleItem.cooperativeId);
+  await drafts.put("cooperatives", sampleItem.cooperativeId, coop!);
+  for (const id of Object.values(seedIds)) {
+    const item = { ...(await store.get("items", id))! };
+    delete item.assetAddress;
+    delete item.collectionAddress;
+    await drafts.put("items", id, item);
+    await drafts.put("stories", id, (await store.get("stories", id))!);
+  }
+  const snapshot = await stageCatalog(origin, drafts);
+  expect(snapshot.catalog).toMatchObject({ status: "staged", listed: false });
+  const projected = new SnapshotStore(origin, snapshot);
+  for (const kind of ["genuine", "lookalike"] as const) {
+    const id = seedIds[kind],
+      address = snapshot.catalog![kind].asset;
+    const record = await passportRecord(address, projected);
+    expect(record?.document).toEqual(await drafts.get("stories", id));
+    expect(record?.item.listed).toBe(false);
+    expect(record?.item).not.toHaveProperty("assetAddress");
+    expect(record?.item).not.toHaveProperty("collectionAddress");
+    expect(record?.item).not.toHaveProperty("mintSignature");
+  }
+  const check = vi.fn<typeof readPassportOnChain>();
+  await expect(checkCatalog(snapshot, origin, check)).rejects.toThrow(
+    /No confirmed seed catalog/,
+  );
+  expect(check).not.toHaveBeenCalled();
+  await expect(exportCatalog(origin, drafts, check)).rejects.toThrow(
+    /No recorded seed/,
+  );
+  await expect(stageCatalog("https://other.example", drafts)).rejects.toThrow(
+    /vouch/,
+  );
+  await expect(stageCatalog(origin, store)).rejects.toThrow(
+    /unrecorded signed draft/,
+  );
+  const doc = (await drafts.get("stories", seedIds.genuine))!;
+  doc.description += " Edited.";
+  await drafts.put("stories", seedIds.genuine, doc);
+  await expect(stageCatalog(origin, drafts)).rejects.toThrow(
+    /canonical frozen sample/,
+  );
 });

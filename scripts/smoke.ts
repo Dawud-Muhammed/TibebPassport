@@ -2,12 +2,29 @@ import { parseArgs } from "node:util";
 import { z } from "zod";
 import packageInfo from "../package.json";
 import { sampleItemId } from "../seed/demo";
+import { hashStoryDocument } from "../src/lib/domain/canonical";
 import {
   addressSchema,
   storyDocumentSchema,
   verificationReportSchema,
 } from "../src/lib/domain/schemas";
+import { verifyVouch, vouchMessage } from "../src/lib/domain/vouch";
+import { isRawStory } from "../src/lib/security/story-fetch";
 import { invokedDirectly } from "./command";
+
+const smokePages: Record<string, string> = {
+  "/": "Know who made it.",
+  "/shop": "Shop",
+  ["/shop/" + sampleItemId]: "Entoto cotton netela",
+  "/scan": "Scan a hang tag.",
+  "/demo": "Follow one scarf’s passport",
+  "/me": "My Passports",
+  "/coop": "Cooperative Console",
+  "/coop/items": "Craft register",
+  "/coop/items/new": "Register a craft",
+  "/p/11111111111111111111111111111111": "Passport lookup",
+  "/receipt/invalid": "Receipt unavailable",
+};
 
 const healthSchema = z.strictObject({
   version: z.literal(packageInfo.version),
@@ -104,7 +121,7 @@ export async function smoke({
       : undefined;
   const failures: string[] = [];
   const passed: string[] = [];
-  const pending: string[] = [];
+  const pending: { id: string; stage: "seed" | "registration" }[] = [];
   const addresses = new Set<string>();
 
   async function check(name: string, test: () => Promise<void>) {
@@ -125,6 +142,7 @@ export async function smoke({
     path: string,
     type: "text/html" | "application/json",
     allowMissing = false,
+    allowCooperativeGate = false,
   ) {
     const response = await request(new URL(path, origin), {
       headers,
@@ -132,6 +150,15 @@ export async function smoke({
       signal: AbortSignal.timeout(30_000),
       cache: "no-store",
     });
+    if (allowCooperativeGate && response.status === 307) {
+      const location = response.headers.get("location");
+      requireCheck(
+        location && new URL(location, origin).href === origin + "/coop",
+        "Unexpected cooperative sign-in destination.",
+      );
+      securityHeaders(response.headers);
+      return response;
+    }
     requireCheck(
       response.status === 200 || (allowMissing && response.status === 404),
       "HTTP " + response.status + " on " + path,
@@ -148,7 +175,18 @@ export async function smoke({
     return response;
   }
   async function page(path: string, address?: string) {
-    const response = await get(path, "text/html");
+    const protectedPage = path === "/coop/items" || path === "/coop/items/new";
+    const response = await get(path, "text/html", false, protectedPage);
+    if (response.status === 307) {
+      const gate = await get("/coop", "text/html");
+      const html = await gate.text();
+      requireCheck(
+        /<h1[^>]*>Cooperative Console<\/h1>/i.test(html) &&
+          /type="password"/i.test(html),
+        "Expected the cooperative sign-in form.",
+      );
+      return;
+    }
     const html = await response.text();
     const title = /<title[^>]*>([^<]+)<\/title>/i.exec(html)?.[1] ?? "";
     requireCheck(
@@ -160,6 +198,16 @@ export async function smoke({
         !html.includes('id="__next_error__"'),
       "Expected the Tibeb page and a primary heading.",
     );
+    const heading = /<h1\b[^>]*>([\s\S]*?)<\/h1>/i
+      .exec(html)?.[1]
+      ?.replace(/<[^>]+>/g, "")
+      .trim();
+    const expected = smokePages[path];
+    if (expected)
+      requireCheck(
+        heading === expected,
+        "Expected this page's heading: " + expected,
+      );
     if (address)
       requireCheck(
         html.includes(address),
@@ -174,9 +222,7 @@ export async function smoke({
         "Expected this app version, Devnet, a known store, and responsive RPC.",
       );
     }),
-    ...["/", "/shop", "/scan", "/demo"].map((path) =>
-      check(path, () => page(path)),
-    ),
+    ...Object.keys(smokePages).map((path) => check(path, () => page(path))),
   ]);
   for (const [id, forged] of [
     [sampleItemId, false],
@@ -193,7 +239,7 @@ export async function smoke({
             .safeParse(json).success,
           "Unexpected missing-story response.",
         );
-        pending.push(id);
+        pending.push({ id, stage: "seed" });
         return;
       }
       const parsed = storyDocumentSchema.safeParse(json);
@@ -229,6 +275,30 @@ export async function smoke({
         "Invalid verification report for this passport.",
       );
       const report = parsedReport.data;
+      const missingAccount =
+        report.verdict === "unverified" &&
+        report.owner === null &&
+        Object.keys(report.proof).length === 0 &&
+        report.checks.every(({ id, status }) =>
+          id === "asset_on_chain" ? status === "fail" : status === "unknown",
+        );
+      if (readiness && missingAccount) {
+        requireCheck(
+          isRawStory(json) &&
+            verifyVouch(
+              doc.tibeb.vouch,
+              vouchMessage(
+                address,
+                hashStoryDocument(json),
+                doc.tibeb.maker.id,
+              ),
+              doc.tibeb.cooperative.wallet,
+            ),
+          "The staged story must have a valid signature covering its original contents.",
+        );
+        pending.push({ id, stage: "registration" });
+        return;
+      }
       requireCheck(
         report.proof.metadataUri === canonical + path && !!report.owner,
         "Expected the on-chain owner and canonical metadata URI.",
@@ -254,7 +324,7 @@ export async function smoke({
   return {
     origin,
     readiness,
-    passed: passed.filter((entry) => !pending.includes(entry)),
+    passed: passed.filter((entry) => !pending.some(({ id }) => id === entry)),
     pending,
     failures,
   };
@@ -286,7 +356,13 @@ async function main() {
       result.origin,
   );
   for (const entry of result.passed) console.log("PASS", entry);
-  for (const entry of result.pending) console.log("AWAITING SEED", entry);
+  for (const { id, stage } of result.pending)
+    console.log(
+      stage === "registration"
+        ? "AWAITING DEVNET REGISTRATION"
+        : "AWAITING SEED",
+      id,
+    );
   for (const entry of result.failures) console.error("FAIL", entry);
   if (result.failures.length) process.exitCode = 1;
   else

@@ -137,6 +137,15 @@ test("every screen has accessible controls, landmarks and responsive tap targets
         await expect(page.locator(".hang-tag-paper img")).toBeVisible();
       await audit(page, path, mobile);
       if (path === "/p/" + missing) {
+        if (locale === "am") {
+          const stamp = page.locator(".tp-stamp:lang(am)");
+          await expect(stamp).toBeVisible();
+          const lineHeight = await stamp.evaluate((element) => {
+            const style = getComputedStyle(element);
+            return parseFloat(style.lineHeight) / parseFloat(style.fontSize);
+          });
+          expect(Number(lineHeight.toFixed(2))).toBeGreaterThanOrEqual(1.7);
+        }
         const trigger = page
           .locator('main button[aria-haspopup="dialog"]')
           .first();

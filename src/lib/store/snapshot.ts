@@ -30,6 +30,7 @@ export const snapshotSchema = z.strictObject({
       origin: publicSchema.shape.NEXT_PUBLIC_APP_URL.pipe(
         z.string().startsWith("https://"),
       ),
+      status: z.enum(["staged", "confirmed"]).default("confirmed"),
       genuine: evidenceSchema,
       lookalike: evidenceSchema,
       listed: z.boolean(),
@@ -46,9 +47,14 @@ export const snapshotSchema = z.strictObject({
         ]).size === 6,
       "Each passport needs its own asset, collection and issuer.",
     )
+    .refine(
+      (catalog) => catalog.status !== "staged" || !catalog.listed,
+      "A staged catalog cannot be listed for sale.",
+    )
     .nullable(),
 });
 export type Snapshot = z.infer<typeof snapshotSchema>;
+export type CatalogStatus = NonNullable<Snapshot["catalog"]>["status"];
 export type SeedKind = "genuine" | "lookalike";
 export const seedIds = {
   genuine: sampleItem.id,
@@ -60,25 +66,28 @@ export function publicPassport(
   record: Evidence,
   origin: string,
   listed: boolean,
+  status: CatalogStatus = "confirmed",
 ) {
   const genuine = kind === "genuine";
   const cooperative = {
     ...sampleCooperative(record.issuer),
     ...(!genuine && { id: "lookalike-weavers", status: "pending" as const }),
-    collectionAddress: record.collection,
+    ...(status === "confirmed" && { collectionAddress: record.collection }),
   };
   const item = {
     ...sampleItem,
     id: seedIds[kind],
     cooperativeId: cooperative.id,
-    assetAddress: record.asset,
-    collectionAddress: record.collection,
-    listed: genuine && listed,
+    ...(status === "confirmed" && {
+      assetAddress: record.asset,
+      collectionAddress: record.collection,
+    }),
+    listed: status === "confirmed" && genuine && listed,
   };
   const document = buildStoryDocument({
     item,
     maker: sampleMaker,
-    cooperative,
+    cooperative: { ...cooperative, collectionAddress: record.collection },
     origin,
     assetAddress: record.asset,
   });
@@ -99,8 +108,20 @@ export class SnapshotStore implements RecordStore {
     if (!catalog || catalog.origin !== configuredOrigin) return;
     const { genuine, lookalike } = catalog;
     const passports = [
-      publicPassport("genuine", genuine, catalog.origin, catalog.listed),
-      publicPassport("lookalike", lookalike, catalog.origin, false),
+      publicPassport(
+        "genuine",
+        genuine,
+        catalog.origin,
+        catalog.listed,
+        catalog.status,
+      ),
+      publicPassport(
+        "lookalike",
+        lookalike,
+        catalog.origin,
+        false,
+        catalog.status,
+      ),
     ];
     this.rows.set("makers", new Map([[sampleMaker.id, sampleMaker]]));
     this.rows.set(

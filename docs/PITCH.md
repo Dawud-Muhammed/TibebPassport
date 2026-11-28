@@ -28,7 +28,9 @@ A cooperative already close to the maker can take responsibility for what it sig
 
 ## What the demonstration supports
 
-The local production build runs the console, scanner, verification page, shop and wallet views. The browser rehearsal passed all four checks for a signed test fixture. A lookalike with the same visual content failed the cooperative check. The real Devnet registration stopped because the wallets lacked test SOL. A confirmed public mint, forged passport and sale remain outstanding. The temporary hosted walkthrough now serves its pages and reports a healthy Devnet connection. Both seed metadata endpoints still return 404. Earlier public checks encountered a Vercel edge denial. [QA evidence](QA_REPORT.md) · [Verification comparison](QA_NETWORK.md) · [Release status](PROGRESS.md)
+The two signed sample stories are stored in the project’s shared Upstash database. A read-only copy ships with the app for deployments without database credentials. One belongs to the fictional registered cooperative, the other to a lookalike issuer. Both addresses are reserved. Devnet registration stopped when the wallets lacked test SOL, so neither address has a confirmed passport and checkout stays closed. A buyer can still read Alem’s words and inspect the checks. [Judges’ walkthrough](https://tibeb-passport.vercel.app/demo) · [Scarf passport](https://tibeb-passport.vercel.app/p/79UvSYBjWr1x5SHsGwH7XwQTDZz8vsq4tFGTapK1EQbA) · [Lookalike passport](https://tibeb-passport.vercel.app/p/29FhPo3vAcX6GdegrqdeWhfZfb46bJFaypfAUDuKFzgw)
+
+In a browser rehearsal using **local test fixtures**, the registered cooperative passed all four checks. The visually identical lookalike passed its signature check and failed the issuer check. A public mint, live sale and delivery still need confirmed Devnet transactions. [Fixture comparison](QA_NETWORK.md) · [Release evidence](PROGRESS.md)
 
 **This record proves who vouched for this scarf. It does not prove the physical item cannot be copied.**
 

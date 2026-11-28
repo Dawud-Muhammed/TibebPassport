@@ -27,33 +27,28 @@ PowerShell users can set each variable with `$env:NAME='value'` before the same 
 
 ### Vercel and production storage
 
-On November 28, Vercel CLI 68.0.0 requested browser authorization for its device login. A second account check found no active session, and GitHub listed zero deployments for this repository. At that check there was no deployment. The later temporary build is recorded below. The permanent domain, hosted Redis database and production-origin passports are still outstanding.
+The workspace is linked to the Vercel Hobby project `dawud4/tibeb-passport`. Its verified permanent origin is [tibeb-passport.vercel.app](https://tibeb-passport.vercel.app). The official global CLI, Codex plugin and OAuth MCP connection are installed. Preview and production each include the stable origin, Devnet configuration, signing keys and shared storage. Signing and session keys are stored as sensitive variables.
 
-1. From the repository root, sign in and link the project. If Vercel prompts for a team, use the hackathon project’s own scope. In Project Settings → Domains, copy its assigned permanent HTTPS origin. Use that same origin for every release seed. The commands below use `PRODUCTION_ORIGIN` and `PREVIEW_URL` as placeholders for the actual HTTPS URLs.
+**Git and storage.** Vercel confirmed the GitHub integration for `Dawud-Muhammed/TibebPassport`, production branch `main`. The free Upstash Redis resource named `tibeb-passport` was provisioned in `iad1` and connected to preview and production. Both environments have the canonical Upstash REST variables and the integration-managed variables. The shared database contained both signed stories, two staged items and the sample issuer after seeding. The read-only public snapshot remains available for deployments without Redis. [Vercel dashboard](https://vercel.com/dawud4/tibeb-passport)
 
-   ```sh
-   vercel login
-   vercel link --project tibeb-passport
-   vercel git connect https://github.com/Dawud-Muhammed/TibebPassport.git
-   ```
+**Funded release.** Use the generated Devnet wallets and permanent origin for subsequent releases. Set `NEXT_PUBLIC_APP_URL=https://tibeb-passport.vercel.app` and `TIBEB_DATA_DIR=.data/release` in the release shell. POSIX shells use `export NAME=value`, and PowerShell uses `$env:NAME='value'`. The local setup in the README keeps its own origin and store. For the shared database, load its private REST variables together with the release origin. This workspace has a mode-0600 `.vercel/release.env` containing only those three release settings. The November 28 production-origin seed calls staged both signed stories and stopped at the unfunded registration. A portable replay from this workspace follows.
 
-2. For shared registrations and receipts, open the linked project's Storage tab, create an Upstash Redis database on the free plan, and connect it to the project. Set `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` in the private release environment used by the CLI seed as well. If the integration uses KV-prefixed aliases, map its REST URL and read/write token to those two names. Without Redis, use the bundled public catalog instructions below.
+```sh
+pnpm fund
+node --env-file=.env.local --env-file=.vercel/release.env --conditions=react-server --import tsx scripts/seed.ts
+node --env-file=.env.local --env-file=.vercel/release.env --conditions=react-server --import tsx scripts/seed-forged.ts
+node --env-file=.env.local --env-file=.vercel/release.env --conditions=react-server --import tsx scripts/demo-flow.ts
+```
 
-3. Run `pnpm keys` locally and fund the Devnet wallets listed above. Set the chosen environment variables through the linked Vercel CLI. These commands send values on stdin and only print variable names. Omitted Upstash values preserve integration-managed settings. The preview uses the permanent origin for signed metadata, and its readiness check uses the actual preview URL. For a protected preview, set the project’s VERCEL_AUTOMATION_BYPASS_SECRET in the local shell.
+With the read-only fallback, run `pnpm catalog:export` and `pnpm catalog:check` after both registrations confirm. The explicit `pnpm catalog:stage` command packages the signed sample stories before funding and omits ownership, confirmed asset fields and checkout eligibility. Commit the updated public catalog after `pnpm check` and redeploy. The strict smoke command must pass before publishing confirmed asset and sale claims.
 
-   ```sh
-   pnpm deploy:env --target preview --url PRODUCTION_ORIGIN
-   pnpm deploy:env --target production --url PRODUCTION_ORIGIN
-   vercel deploy
-   pnpm smoke --url PREVIEW_URL --canonical-url PRODUCTION_ORIGIN --preview --readiness
-   vercel deploy --prod
-   ```
-
-4. Set `NEXT_PUBLIC_APP_URL` to the permanent HTTPS origin and `TIBEB_DATA_DIR` to `.data/release` for the local seeding process. In a POSIX shell use `export NAME=value`. In PowerShell use `$env:NAME='value'`. Run `pnpm seed` and `pnpm seed:forged`. With Redis, the release store and the app must select the same database. With read-only hosting, leave the Upstash variables unset in the release shell, then run `pnpm catalog:export` and `pnpm catalog:check`. Commit `seed/catalog.json` after `pnpm check`, push it, and redeploy. Run `pnpm smoke --url PRODUCTION_ORIGIN` and record the two real addresses, mint signatures, sale signature and URL only after confirmation.
-
-See the [Vercel project link](https://vercel.com/docs/cli/link), [Git connection](https://vercel.com/docs/cli/git), [environment CLI](https://vercel.com/docs/cli/env) and [Upstash integration](https://upstash.com/docs/redis/howto/vercelintegration) documentation.
-
-The Vercel setup guide also supports a temporary deployment. The operator installed CLI 68.0.0 globally and connected the official Vercel MCP server. Its authenticated team lookup returned no accessible teams, and lookups for this repository returned HTTP 403. A permanent Git-connected project still requires CLI sign-in and a Vercel scope with project access. The CLI reported READY for an accountless deployment at [the temporary URL](https://instant-lute-y0sozb0.tmp.now), expiring November 28 at 06:48:23 UTC unless claimed. The earliest probes received HTTP 403 at the edge. At 06:16 UTC health and the four public pages passed remote readiness. Strict smoke still returned 404 for both unseeded metadata records. A subsequent browser check found HTTP 500 on the hosted scarf detail, cooperative and wallet pages. Use those screens in the local app while deployment packaging is being investigated. The private claim link is stored locally under the ignored .vercel directory. [Vercel agent setup guide](https://vercel.com/get-started.md)
+```sh
+pnpm deploy:env --target preview --url https://tibeb-passport.vercel.app
+pnpm deploy:env --target production --url https://tibeb-passport.vercel.app
+vercel deploy --yes
+vercel deploy --prod --yes
+pnpm smoke --url https://tibeb-passport.vercel.app
+```
 
 ### Mobile performance
 
