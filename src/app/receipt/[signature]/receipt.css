@@ -37,6 +37,12 @@
   padding-block: 0.5rem;
   border-block-start: 1px solid var(--cotton-deep);
 }
+.receipt-details-toggle summary {
+  min-height: 48px;
+  padding-block: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
 .receipt-details a {
   min-height: 48px;
   display: inline-block;

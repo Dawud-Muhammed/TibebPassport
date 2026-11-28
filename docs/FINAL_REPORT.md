@@ -4,7 +4,9 @@ Tibeb Passport implements the journey from a cooperative’s signed maker story 
 
 **This record proves who vouched for this scarf. It does not prove the physical item cannot be copied.**
 
-## Evidence
+**Funding follow-up, 08:39 UTC.** The live site verified the original scarf, rejected the unregistered cooperative on the lookalike, and showed the practice buyer holding a separate purchased scarf. All fourteen checks in the deployed release’s strict smoke test passed. [Registration and payment records](PROGRESS.md#transaction-links) · [Purchase receipt](https://tibeb-passport.vercel.app/receipt/25Xk85738CwDKB1Hj3ZoqbgVqpiyEZz8TVDsZ52pcf8k9GJckUKS4Nbw3hj5APKuHmtC3kM3RqYD8ssDYRVpttui)
+
+## Earlier release audit
 
 | Question | What the audit established |
 | --- | --- |
@@ -17,7 +19,7 @@ Tibeb Passport implements the journey from a cooperative’s signed maker story 
 
 ## Demo runbook
 
-1. Open the [judges’ walkthrough](https://tibeb-passport.vercel.app/demo). Read the scarf story and change the language with **አማ**. All maker and cooperative identities shown are **Sample data**.
+1. Open the [scarf guide](https://tibeb-passport.vercel.app/demo). Read the scarf story and change the language with **አማ**. All maker and cooperative identities shown are **Sample data**.
 2. Choose **Scan**. Point the camera at a printed hang tag or paste a passport link and select **Open passport**. Read the actual four checks. In the local checkout, the sample and lookalike links are listed in the [README](../README.md#try-it-in-2-minutes).
 3. To reproduce the cooperative review, run the README’s clean setup, open the [local console](http://localhost:3000/coop), choose **Open dashboard** and start a scarf registration. Obtain consent before submitting a real maker’s story. The recorded walkthrough uses the fictional sample.
 4. For a funded rehearsal, keep the app running at its configured origin. In a separate terminal run `pnpm fund`, `pnpm seed`, `pnpm seed:forged` and `pnpm demo:flow`. The last command uses a separate rehearsal item and checks the buyer’s confirmed ownership. Save the actual Explorer transaction links from the command output. The browser route is **Shop** → **Buy this scarf** → **Use demo buyer wallet** → **Confirm purchase**. Inspect the receipt and **My Passports**. [Exact clicks and narration](DEMO_SCRIPT.md)
@@ -36,7 +38,7 @@ The first deployment returned a server error on the scarf detail, cooperative, w
 | Cooperative scarf | [Passport](https://tibeb-passport.vercel.app/p/79UvSYBjWr1x5SHsGwH7XwQTDZz8vsq4tFGTapK1EQbA) · [Signed metadata](https://tibeb-passport.vercel.app/api/metadata/entoto-cotton-netela) | Unverified, asset missing and no current owner |
 | Unregistered issuer’s lookalike | [Passport](https://tibeb-passport.vercel.app/p/29FhPo3vAcX6GdegrqdeWhfZfb46bJFaypfAUDuKFzgw) · [Signed metadata](https://tibeb-passport.vercel.app/api/metadata/entoto-cotton-netela-lookalike) | Unverified, asset missing and no current owner |
 
-The Vercel project is connected to the public GitHub repository with production branch `main`. The free Upstash Redis database in `iad1` is linked to preview and production. Its first readback found two signed stories, two staged items and one cooperative. The read-only catalog carries the same signed stories for installations without Redis. The production-grade end-to-end demonstration still needs Devnet funding, a confirmed sale and independent verification of its resulting owner. [Exact release recovery steps](BLOCKERS.md)
+The Vercel project is connected to the public GitHub repository with production branch `main`. The free Upstash Redis database in `iad1` is linked to preview and production. Its first readback found two signed stories, two staged items and one cooperative. The read-only catalog carries the same signed stories for installations without Redis. Funding and delivery were subsequently verified in the follow-up above. [Exact release recovery steps](BLOCKERS.md)
 
 The annotated `v1.0.0-hackathon` tag identifies the submission pack at `bd3ea8a`. The final audit fixes are on `main`. The tag remains at its original commit. [Submission CI](https://github.com/Dawud-Muhammed/TibebPassport/actions/runs/46116054805)
 

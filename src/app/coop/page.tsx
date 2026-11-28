@@ -12,17 +12,17 @@ export default async function CooperativePage() {
   return (
     <main className="coop-main">
       <div className="coop-entry">
-        {open && <DemoBanner locale={locale} />}
-        <h1>{t("Cooperative Console", "የማኅበሩ ገጽ")}</h1>
+        <h1>{t("For makers", "ለባለሙያዎች")}</h1>
         <p>
           {t(
-            "Register a craft, vouch for its maker and print a tag for the finished piece.",
-            "የእጅ ሥራን ይመዝግቡ፣ ለባለሙያው ምስክርነት ይስጡ፣ ለተጠናቀቀው ሥራም መለያ ያትሙ።",
+            "Give each craft a passport. Add the maker’s story and print a tag that shoppers can scan.",
+            "ለእያንዳንዱ የእጅ ሥራ ፓስፖርት ይፍጠሩ። የሠራውን ባለሙያ ታሪክ ያክሉና ገዢዎች በስልካቸው የሚቃኙትን መለያ ያትሙ።",
           )}
         </p>
+        {open && <DemoBanner locale={locale} />}
         {allowed ? (
           <LinkButton href="/coop/items">
-            {t("Open dashboard", "የሥራ ገጹን ክፈት")}
+            {t("View our crafts", "የማኅበሩን ሥራዎች ይመልከቱ")}
           </LinkButton>
         ) : (
           <CoopGate locale={locale} />

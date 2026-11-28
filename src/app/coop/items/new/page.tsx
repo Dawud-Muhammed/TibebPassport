@@ -13,16 +13,16 @@ export default async function RegisterPage() {
   if (getStoreDriver() === "snapshot") {
     return (
       <main className="registration-page stack">
-        <h1>{t("Register a craft", "የእጅ ሥራ ይመዝግቡ")}</h1>
+        <h1>{t("Create a passport", "ፓስፖርት ይፍጠሩ")}</h1>
         <p>
           {t(
-            "This site can display the published catalog. The cooperative needs a writable store to save a new registration.",
-            "ይህ ገጽ የታተመውን ካታሎግ ያሳያል። ማኅበሩ አዲስ ምዝገባ ለማስቀመጥ መጻፍ የሚቻልበት ማከማቻ ያስፈልገዋል።",
+            "New passports can’t be saved here right now. You can still browse the crafts in the shop.",
+            "አሁን አዲስ ፓስፖርት እዚህ ማስቀመጥ አይቻልም። በሱቁ ያሉትን ሥራዎች መመልከት ይችላሉ።",
           )}
         </p>
         <div>
-          <LinkButton href="/demo">
-            {t("Open the scarf walkthrough", "የሻርፑን መምሪያ ይክፈቱ")}
+          <LinkButton href="/shop">
+            {t("Browse the shop", "ሱቁን ይጎብኙ")}
           </LinkButton>
         </div>
       </main>
@@ -32,7 +32,7 @@ export default async function RegisterPage() {
   return (
     <main className="registration-page">
       <SampleDataBadge locale={locale} />
-      <h1>{t("Register a craft", "የእጅ ሥራ ይመዝግቡ")}</h1>
+      <h1>{t("Create a passport", "ፓስፖርት ይፍጠሩ")}</h1>
       <Wizard makers={makers} fallback={sampleMaker} />
     </main>
   );

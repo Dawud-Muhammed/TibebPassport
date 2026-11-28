@@ -164,7 +164,7 @@ export function Scanner() {
           setInvalidInput(!open(text));
         }}
       >
-        <h2>{t("Enter it by hand", "በእጅ ያስገቡ")}</h2>
+        <h2>{t("Paste a passport link", "የፓስፖርቱን አገናኝ ይለጥፉ")}</h2>
         <Input
           id="passport-link"
           label={t("Passport link or address", "የፓስፖርት አገናኝ ወይም አድራሻ")}

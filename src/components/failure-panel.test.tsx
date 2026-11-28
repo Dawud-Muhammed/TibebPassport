@@ -16,7 +16,7 @@ it("renders a full standalone error document on the server without exposing the 
     />,
   );
   expect(markup).toContain('<html lang="en">');
-  expect(markup).toContain("Tibeb Passport / 500");
+  expect(markup).toContain("This page couldn’t open.");
   expect(markup).toContain('name="robots" content="noindex"');
   expect(markup.match(/<main\b/g)).toHaveLength(1);
   expect(markup).not.toContain("sensitive diagnostic");

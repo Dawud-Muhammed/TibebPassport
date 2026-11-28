@@ -28,7 +28,7 @@ test("opens a pasted passport link at 360px and keeps other sites on the scanner
   await expect(page).toHaveURL(new RegExp(`/p/${address}$`), {
     timeout: 30000,
   });
-  await expect(page.getByRole("heading", { name:"Passport lookup" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Maker’s story unavailable" })).toBeVisible();
 });
 
 test("keeps manual entry available after camera permission is denied", async ({
@@ -88,5 +88,5 @@ test("decodes the video stream with the lazy software reader when native detecti
   await expect(page).toHaveURL(new RegExp(`/p/${address}$`), {
     timeout: 30000,
   });
-  await expect(page.getByRole("heading", { name:"Passport lookup" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Maker’s story unavailable" })).toBeVisible();
 });

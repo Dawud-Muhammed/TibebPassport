@@ -58,7 +58,7 @@ export function TagActions({
           href={source + "?download=1"}
           download={id + "-tag.svg"}
         >
-          {t("Download SVG", "SVG አውርድ")}
+          {t("Save print file", "ለሕትመት ያስቀምጡ")}
         </LinkButton>
         <Button
           variant="quiet"
@@ -67,14 +67,14 @@ export function TagActions({
             void png();
           }}
         >
-          {t("Download PNG", "PNG አውርድ")}
+          {t("Save tag as an image", "መለያውን በምስል ያስቀምጡ")}
         </Button>
       </div>
       {failed && (
         <p role="alert">
           {t(
-            "The PNG could not be saved. Try again or download the SVG.",
-            "PNG ማስቀመጥ አልተቻለም። እንደገና ይሞክሩ ወይም SVG ያውርዱ።",
+            "The image could not be saved. Try again or choose “Save print file”.",
+            "ምስሉን ማስቀመጥ አልተቻለም። እንደገና ይሞክሩ ወይም «ለሕትመት ያስቀምጡ» ይምረጡ።",
           )}
         </p>
       )}

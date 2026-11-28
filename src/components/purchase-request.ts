@@ -85,7 +85,7 @@ export function purchaseMessage(code: string, locale: Locale) {
       );
     case "INSUFFICIENT_FUNDS":
       return t(
-        "This buyer wallet needs more Devnet test SOL for the price and network fee. Fund it, then try again.",
+        "Your wallet needs more test money to cover the price and the payment fee. Add free test money, then try again.",
         "ለዋጋውና ለአውታረ መረቡ ክፍያ በገዢው ቦርሳ በቂ የሙከራ SOL የለም። የሙከራ SOL ጨምረው ይድገሙ።",
       );
     case "ITEM_NOT_FOUND":
@@ -98,8 +98,8 @@ export function purchaseMessage(code: string, locale: Locale) {
       );
     case "WRONG_NETWORK":
       return t(
-        "Switch your wallet network to Solana Devnet and try again.",
-        "የቦርሳዎን አውታረ መረብ ወደ Solana Devnet ቀይረው ይድገሙ።",
+        "In your wallet settings, choose Solana Devnet, the practice network. Then try again.",
+        "በቦርሳዎ ቅንብር ውስጥ የሙከራ አውታረ መረቡን Solana Devnet ይምረጡ። ከዚያ ደግመው ይሞክሩ።",
       );
     case "WALLET_CHANGED":
     case "INVALID_BUYER":
@@ -138,8 +138,8 @@ export function purchaseMessage(code: string, locale: Locale) {
       );
     case "RPC_UNAVAILABLE":
       return t(
-        "Solana Devnet is unreachable. Check your connection and try again.",
-        "ከSolana Devnet ጋር ግንኙነት የለም። ግንኙነትዎን ተመልክተው ይድገሙ።",
+        "We couldn’t reach the payment service. Check your connection and try again.",
+        "የክፍያ አገልግሎቱን ማግኘት አልተቻለም። የኢንተርኔት ግንኙነትዎን አይተው ይድገሙ።",
       );
     default:
       return t(

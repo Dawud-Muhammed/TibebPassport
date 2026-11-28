@@ -7,7 +7,7 @@ import { NetworkBadge } from "./ui";
 import { TibebBand } from "./tibeb-band";
 
 const primary = [
-  ["/scan", "scan"], ["/shop", "shop"], ["/coop", "cooperative"], ["/how-it-works", "how"],
+  ["/scan", "scan"], ["/shop", "shop"], ["/coop", "cooperative"], ["/me", "passports"],
 ] as const satisfies ReadonlyArray<readonly [string, MessageKey]>;
 
 function WeaveMark() {
@@ -42,9 +42,10 @@ export function Footer({ locale }: { locale: Locale }) {
     <footer className="site-footer">
       <TibebBand seed="16140fd69a1f" size="edge" />
       <div className="site-footer-inner">
-        <div className="footer-claims"><p lang="en">{honestClaims.en}</p><p lang="am">{honestClaims.am}</p></div>
+        <div className="footer-claims"><p lang={locale}>{honestClaims[locale]}</p></div>
         <nav aria-label={t("footerNavigation")}>
           <Link prefetch={false} href="/coop">{t("cooperative")}</Link><Link prefetch={false} href="/how-it-works">{t("how")}</Link>
+          <Link prefetch={false} href="/demo">{t("Getting started", "ለመጀመር")}</Link>
           <Link prefetch={false} href="/about">{t("about")}</Link><Link prefetch={false} href="/me">{t("passports")}</Link>
         </nav>
       </div>

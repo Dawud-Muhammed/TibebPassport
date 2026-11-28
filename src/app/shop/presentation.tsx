@@ -36,7 +36,7 @@ export function Price({ etb, locale }: { etb: number; locale: Locale }) {
   const { t } = translator(locale);
   return (
     <span className="shop-price">
-      {etb.toLocaleString(locale)} <small>{t("ETB", "ብር")}</small>
+      {etb.toLocaleString(locale)} <small>{t("birr", "ብር")}</small>
     </span>
   );
 }

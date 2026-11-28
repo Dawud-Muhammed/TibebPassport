@@ -14,7 +14,6 @@ const headlines = { en: "Know who made it.", am: "ማን እንደሠራው ይ�
 
 export default async function Home() {
   const { t, locale } = await getT();
-  const otherLocale = locale === "en" ? "am" : "en";
   const commission = getServerEnv().TIBEB_COMMISSION_BPS / 100;
   return (
     <main className="home-page">
@@ -23,17 +22,17 @@ export default async function Home() {
           <h1 id="home-headline" lang={locale}>
             {headlines[locale]}
           </h1>
-          <p className="home-translation" lang={otherLocale}>
-            {headlines[otherLocale]}
-          </p>
           <p className="home-lead">
             {t(
-              "Scan the tag on an Ethiopian scarf. Meet its maker, read their story and see which cooperative vouched for their work.",
-              "የኢትዮጵያ ሻርፕ መለያን ይቃኙ። ሠሪውን ይወቁ፣ ታሪኩን ያንብቡ፣ ለሥራውም ምስክርነት የሰጠውን ማኅበር ይመልከቱ።",
+              "A craft passport tells you who made a piece and which group of makers vouched for it. Start with the sample scarf. You can read its story without signing in.",
+              "የእጅ ሥራ ፓስፖርት ዕቃውን ማን እንደሠራውና የትኛው የባለሙያዎች ማኅበር ለሥራው እንደመሰከረ ይነግርዎታል። ከናሙናው ሻርፕ ይጀምሩ። ታሪኩን ያለ መግቢያ መለያ ማንበብ ይችላሉ።",
             )}
           </p>
           <div className="home-actions">
-            <LinkButton href="/scan">
+            <LinkButton href={scarfPath}>
+              {t("Explore the sample scarf", "የናሙናውን ሻርፕ ይመልከቱ")}
+            </LinkButton>
+            <LinkButton href="/scan" variant="secondary">
               <svg
                 width="20"
                 height="20"
@@ -47,12 +46,10 @@ export default async function Home() {
               </svg>
               {t("Scan a tag", "መለያ ይቃኙ")}
             </LinkButton>
-            <LinkButton href="/shop" variant="secondary">
-              {t("Browse the shop", "ገበያውን ይጎብኙ")}
-            </LinkButton>
           </div>
           <a href="/coop" className="home-text-link">
-            {t("For cooperatives", "ለማኅበራት")} <span aria-hidden="true">↗</span>
+            {t("Register a craft for your cooperative", "ለማኅበርዎ የእጅ ሥራ ይመዝግቡ")}{" "}
+            <span aria-hidden="true">→</span>
           </a>
         </div>
         <figure className="home-specimen">
@@ -102,24 +99,24 @@ export default async function Home() {
             </h3>
             <p>
               {t(
-                "With the maker’s consent, the cooperative signs their story and records the passport.",
-                "ማኅበሩ በሠሪው ፈቃድ ታሪኩን ፈርሞ ፓስፖርቱን ይመዘግባል።",
+                "With the maker’s permission, their cooperative adds a photo and story, then prints a tag for the scarf.",
+                "ማኅበሩ በሠሪው ፈቃድ ፎቶና ታሪክ ጨምሮ ለሻርፑ መለያ ያትማል።",
               )}
             </p>
             <div className="home-fragment home-register">
               <span>{t("Maker’s story", "የሠሪው ታሪክ")}</span>
-              <a href={scarfPath}>
+              <a href={scarfPath + "#maker-story"}>
                 {t("Read the sample story", "የናሙናውን ታሪክ ያንብቡ")}{" "}
                 <span aria-hidden="true">→</span>
               </a>
             </div>
           </li>
           <li>
-            <h3>{t("You scan the hang tag", "የዕቃውን መለያ ይቃኛሉ")}</h3>
+            <h3>{t("You scan the scarf’s tag", "የዕቃውን መለያ ይቃኛሉ")}</h3>
             <p>
               {t(
-                "Open the passport from the tag to read the story and check the cooperative’s signature.",
-                "ታሪኩን ለማንበብና የማኅበሩን ፊርማ ለማጣራት ፓስፖርቱን ከመለያው ይክፈቱ።",
+                "Point your phone camera at the tag. The passport shows who made the scarf and who vouched for the story.",
+                "የስልክዎን ካሜራ ወደ መለያው ያነጣጥሩ። ፓስፖርቱ ሻርፑን ማን እንደሠራውና ለታሪኩ ማን እንደመሰከረ ያሳያል።",
               )}
             </p>
             <div className="home-fragment">
@@ -127,8 +124,8 @@ export default async function Home() {
                 title={t("What the passport checks", "ፓስፖርቱ የሚያጣራቸው")}
               >
                 {t(
-                  "Registration on Solana, the cooperative’s identity, the original story and its signature.",
-                  "የሶላና ምዝገባ፣ የማኅበሩ ማንነት፣ ዋናው ታሪክ እና ፊርማው።",
+                  "It checks that the scarf was registered, the cooperative is known, the story is unchanged and the cooperative signed it.",
+                  "ሻርፑ መመዝገቡን፣ ማኅበሩ መታወቁን፣ ታሪኩ አለመቀየሩንና ማኅበሩ መፈረሙን ያጣራል።",
                 )}
               </Disclosure>
             </div>
@@ -139,8 +136,8 @@ export default async function Home() {
             </h3>
             <p>
               {t(
-                "Payment and delivery to the buyer’s wallet happen together. The demo uses Devnet test SOL.",
-                "ክፍያውና ወደ ገዢው ዋሌት የሚደረገው ዝውውር በአንድ ጊዜ ይፈጸማሉ። ሙከራው የዴቭኔት የሙከራ SOL ይጠቀማል።",
+                "Try a purchase with practice money. After payment, open the receipt to find the scarf in My Passports.",
+                "በሙከራ ገንዘብ ግዢን ይሞክሩ። ከክፍያ በኋላ ደረሰኙን ከፍተው ሻርፑን «ፓስፖርቶቼ» ውስጥ ያግኙ።",
               )}
             </p>
             <dl className="home-fragment home-split">
@@ -155,6 +152,10 @@ export default async function Home() {
             </dl>
           </li>
         </ol>
+        <a href="/demo" className="home-text-link">
+          {t("Try it step by step", "ደረጃ በደረጃ ይሞክሩ")}{" "}
+          <span aria-hidden="true">→</span>
+        </a>
       </section>
       <section className="home-claim" aria-labelledby="home-claim">
         <h2 id="home-claim">{t("What a passport proves", "ፓስፖርቱ የሚያረጋግጠው")}</h2>

@@ -14,6 +14,9 @@ test("a visitor can inspect the scarf and open My Passports", async ({
   ).toBeVisible();
   await page.goto("/me");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await page
+    .getByText("Look up a wallet by its address", { exact: true })
+    .click();
   await expect(page.locator("main input")).toBeVisible();
 });
 
@@ -49,7 +52,9 @@ test("register, scan, buy and find the passport in the demo buyer wallet", async
   expect(await api.json()).toMatchObject({ verdict: "verified" });
   await page.goto("/shop/" + itemId);
   await page.getByRole("button", { name: /buy this scarf/i }).click();
-  await page.getByRole("button", { name: /use demo buyer wallet/i }).click();
+  await page
+    .getByRole("button", { name: "Use the shared practice wallet" })
+    .click();
   await page.getByRole("button", { name: "Confirm purchase" }).click();
   await expect(
     page.getByRole("heading", { name: "Your digital passport" }),
@@ -114,11 +119,14 @@ test("discovers a wallet-standard wallet on demand and opens its Devnet holdings
   await expect(
     page.getByRole("button", { name: "QA Devnet Wallet" }),
   ).toHaveCount(0);
-  await page.getByRole("button", { name: "Connect wallet" }).click();
+  await page.getByRole("button", { name: "Connect my wallet" }).click();
   await page.getByRole("button", { name: "QA Devnet Wallet" }).click();
   await expect(page).toHaveURL(
     /\/me\?wallet=11111111111111111111111111111111$/,
   );
+  await page
+    .getByText("Look up a wallet by its address", { exact: true })
+    .click();
   await expect(page.getByLabel("Public wallet address")).toHaveValue(
     walletAddress,
   );

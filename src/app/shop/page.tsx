@@ -27,8 +27,8 @@ export default async function ShopPage() {
         <h1>{t("Shop", "ገበያ")}</h1>
         <p>
           {t(
-            "Handmade scarves from Ethiopian cooperatives. Read a maker’s story and check the passport before you buy.",
-            "በኢትዮጵያ ማኅበራት በእጅ የተሠሩ ሻርፖች። ከመግዛትዎ በፊት የሠሪውን ታሪክ ያንብቡና ፓስፖርቱን ያረጋግጡ።",
+            "Choose a scarf to meet its maker. You can try buying an available scarf with free test money.",
+            "ሠሪውን ለማወቅ ሻርፕ ይምረጡ። ለግዢ የቀረበን ሻርፕ በነፃ የሙከራ ገንዘብ መግዛት ይሞክሩ።",
           )}
         </p>
       </header>
@@ -63,8 +63,8 @@ export default async function ShopPage() {
       ))}
       <p className="shop-terms">
         {t(
-          `Cooperatives list for free. Tibeb takes a ${percentage}% commission only when a scarf sells here. Purchases use Devnet test SOL.`,
-          `ማኅበራት ዕቃቸውን በነጻ ያቀርባሉ። ጥበብ ${percentage}% ኮሚሽን የሚቀበለው ሻርፕ እዚህ ሲሸጥ ብቻ ነው። ግዢዎች በዴቭኔት የሙከራ SOL ይከፈላሉ።`,
+          `Cooperatives list for free. Tibeb receives ${percentage}% when a scarf sells here.`,
+          `ማኅበራት ዕቃቸውን በነጻ ያቀርባሉ። ሻርፕ እዚህ ሲሸጥ ጥበብ ${percentage}% ይቀበላል።`,
         )}
       </p>
     </main>

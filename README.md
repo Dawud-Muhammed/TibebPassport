@@ -10,13 +10,13 @@ The Ethiopian Tourist Trading Enterprise (ETTE) asks how to share artisans’ st
 
 ## Try it in 2 minutes
 
-Open the [hosted judges’ walkthrough](https://tibeb-passport.vercel.app/demo). You can read the fictional **Sample data** story and try the scanner without a wallet. For a durable copy, use the setup below and open the [local walkthrough](http://localhost:3000/demo).
+You can browse and read a maker’s story without an account. The maker, cooperative and scarf are **Sample data**. All purchases use free practice money.
 
-1. Select **Read the sample story** or **Open sample passport**. The Entoto cotton netela is the single sample scarf. Open a verification row’s **Proof** to inspect the evidence when a passport is available. [Sample scarf](http://localhost:3000/shop/entoto-cotton-netela)
-2. Open **Scan**, paste a passport address into **Passport link or address**, and select **Open passport**. The local release workspace has a staged [sample passport](http://localhost:3000/p/J7ZwV2WoTCjjNJc4ihMN7itvM2wrNpfQcUxwVPKKHoJ9) and [lookalike passport](http://localhost:3000/p/CPvv5483EG1hUu5x1LtGE3zs338kPE9jtzdwjfFMzfbj). Both addresses are unrecorded. A fresh clone generates its own addresses. The walkthrough picks up that installation’s links when its stories have been staged. [Scanner](http://localhost:3000/scan)
-3. Select **አማ** to read the page in Amharic. In a funded run, the genuine scarf passes four checks. The lookalike has a correctly signed story, but its issuer fails the registry check. If Solana is unreachable the verdict reads **unavailable**. [Three-minute demo script and shot list](docs/DEMO_SCRIPT.md)
+1. Open the scarf and read who made it. The cooperative’s scarf passed all four checks. [Scarf passport](https://tibeb-passport.vercel.app/p/79UvSYBjWr1x5SHsGwH7XwQTDZz8vsq4tFGTapK1EQbA)
+2. Compare the lookalike. Its story has a signature, but the group that signed it is outside Tibeb’s list of verified cooperatives. [Lookalike passport](https://tibeb-passport.vercel.app/p/29FhPo3vAcX6GdegrqdeWhfZfb46bJFaypfAUDuKFzgw)
+3. To try buying, open the scarf in the shop and select **Buy this scarf**. Choose the shared practice wallet and confirm. Your receipt links to the passport and shows how the payment was shared. [Shop for the scarf](https://tibeb-passport.vercel.app/shop/entoto-cotton-netela)
 
-The Vercel project is linked to GitHub and a free Upstash Redis database. A read-only catalog also ships with the source. The production-origin [sample passport](https://tibeb-passport.vercel.app/p/79UvSYBjWr1x5SHsGwH7XwQTDZz8vsq4tFGTapK1EQbA) and [lookalike passport](https://tibeb-passport.vercel.app/p/29FhPo3vAcX6GdegrqdeWhfZfb46bJFaypfAUDuKFzgw) carry actual signed stories. Each reports **unverified** while its Devnet account is missing. Checkout stays closed. The screenshots below show the running local app. [Final audit](docs/FINAL_REPORT.md) · [Hosting and funding status](docs/BLOCKERS.md)
+The original scarf was still for sale when checked on 28 November. A second scarf was used to confirm a purchase, so you can also inspect the result without buying. [Purchase receipt](https://tibeb-passport.vercel.app/receipt/25Xk85738CwDKB1Hj3ZoqbgVqpiyEZz8TVDsZ52pcf8k9GJckUKS4Nbw3hj5APKuHmtC3kM3RqYD8ssDYRVpttui) · [Practice buyer’s passports](https://tibeb-passport.vercel.app/me?wallet=5w4CQ2osRV2ZaohCXREHEi17MAUUpxUjP55CQKjHsRmb)
 
 | Public passport · Sample data | Manual scanner on mobile | Cooperative review · Sample data |
 | --- | --- | --- |
@@ -47,7 +47,7 @@ pnpm seed:forged
 pnpm demo:flow
 ```
 
-Check the balance lines from `pnpm fund`. If the faucet declines a request, follow its funding instructions for the addresses **in your clone** and retry. The seed commands register one listed scarf and an unlisted lookalike. The rehearsal uses a separate sample so it can prove delivery without selling the listed scarf. Successful commands print Solana Explorer transaction links. On 28 November the project wallets held zero test SOL and registration stopped. No registration or sale signature is confirmed. [Transaction evidence](docs/PROGRESS.md#transaction-links)
+Check the balance lines from `pnpm fund`. If the faucet declines a request, follow its funding instructions for the addresses **in your clone** and retry. The seed commands register one listed scarf and an unlisted lookalike. The rehearsal uses a separate sample so it can prove delivery without selling the listed scarf. Successful commands print Solana Explorer transaction links. On 28 November both production-origin registrations and a separate purchase were confirmed on Devnet. [Transaction evidence](docs/PROGRESS.md#transaction-links)
 
 ## How the passport works
 

@@ -46,15 +46,15 @@ function fixture(canonical = origin) {
     ],
     ...Object.entries({
       "/": "Know who made it.",
-      "/scan": "Scan a hang tag.",
+      "/scan": "Scan a craft tag",
       "/shop": "Shop",
-      "/demo": "Follow one scarf’s passport",
+      "/demo": "Try a scarf passport",
       "/shop/entoto-cotton-netela": "Entoto cotton netela",
       "/me": "My Passports",
-      "/coop": "Cooperative Console",
-      "/coop/items": "Craft register",
-      "/coop/items/new": "Register a craft",
-      "/p/11111111111111111111111111111111": "Passport lookup",
+      "/coop": "For makers",
+      "/coop/items": "Our crafts",
+      "/coop/items/new": "Create a passport",
+      "/p/11111111111111111111111111111111": "Maker’s story unavailable",
       "/receipt/invalid": "Receipt unavailable",
     }).map(([path, heading]): [string, Response] => [path, page(heading)]),
   ]);
@@ -279,7 +279,7 @@ it("requires the actual app HTML on core routes before seeding and recognizes an
   routes.set(
     "/coop",
     new Response(
-      '<title>Tibeb Passport</title><main><h1>Cooperative Console</h1><input type="password"></main>',
+      '<title>Tibeb Passport</title><main><h1>For makers</h1><input type="password"></main>',
       { headers: { ...headers, "content-type": "text/html" } },
     ),
   );

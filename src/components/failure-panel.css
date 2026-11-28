@@ -18,15 +18,10 @@ body:has(> .failure-panel) {
 .failure-panel :lang(am) {
   line-height: 1.7;
 }
-.failure-panel .failure-number {
-  color: #1e2a55;
-  font: 700 1rem/1.5 var(--font-jetbrains, monospace);
-  margin: 1.2rem 0 0.8rem;
-}
 .failure-panel h1 {
   font-size: clamp(2rem, 6vw, 4.5rem);
   font-weight: 800;
-  margin: 0;
+  margin: 1.2rem 0 0;
 }
 .failure-actions {
   display: flex;

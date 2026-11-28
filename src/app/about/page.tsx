@@ -10,8 +10,8 @@ export async function generateMetadata() {
   return {
     title: t("About Tibeb Passport", "ስለ ጥበብ ፓስፖርት"),
     description: t(
-      "Why Ethiopian crafts have a maker passport, who vouches for the story and what the sample demonstrates.",
-      "የኢትዮጵያ የእጅ ሥራዎች የሠሪ ፓስፖርት ለምን እንደሚፈልጉ፣ ለታሪኩ ማን እንደሚመሰክርና ናሙናው ምን እንደሚያሳይ ይወቁ።",
+      "Meet the people behind Ethiopian crafts and see how their cooperatives stand behind their work.",
+      "የኢትዮጵያ የእጅ ሥራ ሠሪዎችን ይወቁ። ማኅበሮቻቸው ለሥራቸው እንዴት እንደሚመሰክሩ ይመልከቱ።",
     ),
     alternates: { canonical: "/about" },
   };
@@ -43,25 +43,25 @@ export default async function AboutPage() {
         </div>
       </header>
       <section className="info-row">
-        <h2>{t("Whose word is on record?", "በመዝገቡ የማን ምስክርነት አለ?")}</h2>
+        <h2>{t("Who vouches for the maker?", "ለሠሪው ማን ይመሰክራል?")}</h2>
         <div>
           <p>
             {t(
-              "Tibeb Passport responds to a question from the Ethiopian Tourist Trading Enterprise about sharing artisans’ stories with buyers anywhere. A cooperative signs the maker’s story with consent. Tibeb keeps the registry of verified cooperatives. A buyer can see the signature and the current passport holder.",
-              "ጥበብ ፓስፖርት የእጅ ሥራ ባለሙያዎችን ታሪክ በየትኛውም ቦታ ለሚገኙ ገዢዎች ስለማድረስ የኢትዮጵያ ቱሪስት ንግድ ድርጅት ላነሳው ጥያቄ ምላሽ ነው። ማኅበሩ በሠሪው ፈቃድ ታሪኩን ይፈርማል። ጥበብ የተረጋገጡ ማኅበራትን መዝገብ ይይዛል። ገዢው ፊርማውንና የአሁኑን የፓስፖርት ባለቤት ማየት ይችላል።",
+              "A cooperative is a group of makers who work together. With the maker’s permission, the cooperative signs their story. The passport lets you read that story and check whether Tibeb recognizes the group that signed it.",
+              "ማኅበር በአንድነት የሚሠሩ ባለሙያዎች ቡድን ነው። ማኅበሩ በሠሪው ፈቃድ ታሪኩን ይፈርማል። ፓስፖርቱ ታሪኩን ለማንበብና ጥበብ የፈረመውን ማኅበር ማረጋገጡን ለማየት ያስችልዎታል።",
             )}
           </p>
           <p className="info-claim">{honestClaims[locale]}</p>
         </div>
       </section>
       <section className="info-row">
-        <h2>{t("Inside the demo", "ስለ ሙከራው")}</h2>
+        <h2>{t("About the sample scarf", "ስለ ናሙናው ሻርፕ")}</h2>
         <div>
           <SampleDataBadge locale={locale} />
           <p>
             {t(
-              "The scarf, maker, cooperative and story are fictional examples. Devnet SOL is test money. A shop purchase pays the cooperative and transfers the digital passport in the same transaction.",
-              "ሻርፑ፣ ሠሪው፣ ማኅበሩና ታሪኩ ለምሳሌ የተፈጠሩ ናቸው። የDevnet SOL የሙከራ ገንዘብ ነው። ግዢ ሲፈጸም ለማኅበሩ ክፍያ መላክና ዲጂታል ፓስፖርቱን ማስተላለፍ በአንድ ግብይት ይከናወናሉ።",
+              "The sample scarf, its maker and their cooperative are fictional. You can try a purchase with practice money. You receive a digital passport. No physical scarf is shipped.",
+              "የናሙናው ሻርፕ፣ ሠሪውና ማኅበሩ ለምሳሌ የተዘጋጁ ናቸው። በሙከራ ገንዘብ ግዢን መሞከር ይችላሉ። ዲጂታል ፓስፖርት ይቀበላሉ። ሻርፕ ወደ ቤትዎ አይላክም።",
             )}
           </p>
           <p>
@@ -72,31 +72,8 @@ export default async function AboutPage() {
           </p>
         </div>
       </section>
-      <section className="info-row">
-        <h2>{t("Future work", "የወደፊት ዕቅድ")}</h2>
-        <ul className="info-roadmap">
-          <li>
-            {t(
-              "Trial tamper-evident physical tags that show when someone removes or opens them.",
-              "ከዕቃው ላይ ሲነሱ ወይም ሲከፈቱ ምልክት የሚያሳዩ መለያዎችን መሞከር።",
-            )}
-          </li>
-          <li>
-            {t(
-              "Add mobile money payments for buyers.",
-              "ለገዢዎች የሞባይል ገንዘብ ክፍያን ማከል።",
-            )}
-          </li>
-          <li>
-            {t(
-              "Visit cooperatives in the field and verify them before adding them to the registry.",
-              "ማኅበራትን ወደ መዝገቡ ከማስገባት በፊት በሥራ ቦታቸው በመጎብኘት ማረጋገጥ።",
-            )}
-          </li>
-        </ul>
-      </section>
       <LinkButton href="/demo">
-        {t("Explore the sample scarf", "የናሙናውን ሻርፕ ይመልከቱ")}
+        {t("Try it step by step", "ደረጃ በደረጃ ይሞክሩ")}
       </LinkButton>
     </main>
   );

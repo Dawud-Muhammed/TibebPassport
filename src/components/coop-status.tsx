@@ -12,10 +12,10 @@ export function CoopStatus({
   const { t } = translator(locale);
   const labels: Record<ConsoleStatus, string> = {
     draft: t("Draft", "ረቂቅ"),
-    recorded: t("On Solana", "በሶላና ላይ"),
-    listed: t("Listed", "ለሽያጭ ቀርቧል"),
+    recorded: t("Passport ready", "ፓስፖርቱ ዝግጁ ነው"),
+    listed: t("In the shop", "በሱቁ ቀርቧል"),
     sold: t("Sold", "ተሽጧል"),
-    transferred: t("Held elsewhere", "ሌላ ባለቤት ይዞታል"),
+    transferred: t("Has a new owner", "አዲስ ባለቤት አለው"),
     unknown: t("Status unavailable", "ሁኔታው አልታወቀም"),
   };
   return (
@@ -36,8 +36,11 @@ export function DemoBanner({ locale }: { locale: Locale }) {
   const { t } = translator(locale);
   return (
     <p className="coop-demo">
-      <strong>{t("Demo mode", "የማሳያ ሁኔታ")}</strong> ·{" "}
-      {t("Registrations use Devnet test SOL.", "ምዝገባዎች የዴቭኔት የሙከራ ሶል ይጠቀማሉ።")}
+      <strong>{t("Practice cooperative", "የሙከራ ማኅበር")}</strong>{" "}
+      {t(
+        "Anyone can try this with sample details and free test money. No sign-in needed.",
+        "ማንኛውም ሰው በናሙና መረጃና በነጻ የሙከራ ገንዘብ ሊሞክር ይችላል። መግባት አያስፈልግም።",
+      )}
     </p>
   );
 }

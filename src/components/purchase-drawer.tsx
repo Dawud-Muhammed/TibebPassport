@@ -52,7 +52,7 @@ export default function PurchaseDrawer({
   const submitting = useRef(false);
   const [delivered, setDelivered] = useState<ConfirmedPurchase | null>(null);
   const steps = [
-    t("Reserving", "በማስያዝ ላይ"),
+    t("Checking availability", "ሻርፑ ለሽያጭ መኖሩን በማጣራት ላይ"),
     t("Waiting for your wallet", "የቦርሳዎን ማረጋገጫ በመጠበቅ ላይ"),
     t("Sending", "በመላክ ላይ"),
     t("Confirming", "በማረጋገጥ ላይ"),
@@ -128,12 +128,16 @@ export default function PurchaseDrawer({
           setStep(3),
         );
       } catch (error) {
-        if (errorCode(error) !== "CONFIRMATION_PENDING") throw error;
+        const failure = errorCode(error);
+        if (failure !== "CONFIRMATION_PENDING" && failure !== "RPC_UNAVAILABLE")
+          throw error;
         setStep(3);
         await new Promise((resolve) => window.setTimeout(resolve, 1200));
         result = await purchasePost(
           "confirm",
-          { itemId, buyer: payment.buyer, signature: payment.signature },
+          failure === "RPC_UNAVAILABLE"
+            ? payment
+            : { itemId, buyer: payment.buyer, signature: payment.signature },
           confirmedSchema,
         );
       }
@@ -162,8 +166,8 @@ export default function PurchaseDrawer({
         <h3>{t("Your digital passport", "የእርስዎ ዲጂታል ፓስፖርት")}</h3>
         <p>
           {t(
-            "Solana confirmed the payment and recorded this scarf’s passport in the buyer wallet.",
-            "Solana ክፍያውን አረጋግጦ የሻርፑን ፓስፖርት በገዢው ቦርሳ መዝግቧል።",
+            "Your practice payment went through. Open the scarf’s passport or keep the receipt.",
+            "የሙከራ ክፍያዎ ተፈጽሟል። የሻርፑን ፓስፖርት ይክፈቱ ወይም ደረሰኙን ያስቀምጡ።",
           )}
         </p>
         <LinkButton href={"/p/" + delivered.assetAddress}>
@@ -177,10 +181,10 @@ export default function PurchaseDrawer({
             {t("My Passports", "ፓስፖርቶቼ")}
           </a>
           <a href={explorerTx(delivered.signature)}>
-            {t("Transaction on Explorer", "ግብይቱን በExplorer ይመልከቱ")}
+            {t("View public payment record", "ይፋዊውን የክፍያ መዝገብ ይመልከቱ")}
           </a>
           <a href={explorerAddress(delivered.assetAddress)}>
-            {t("Passport on Explorer", "ፓስፖርቱን በExplorer ይመልከቱ")}
+            {t("View public passport record", "ይፋዊውን የፓስፖርት መዝገብ ይመልከቱ")}
           </a>
         </div>
       </section>
@@ -193,8 +197,11 @@ export default function PurchaseDrawer({
     <div className="purchase-drawer">
       <NetworkBadge locale={locale} />
       <div className="purchase-price">
-        <strong>{money.format(priceEtb)} {t("ETB", "ብር")}</strong>
-        <span>{testSol(split.priceLamports)}</span>
+        <strong>{testSol(split.priceLamports)}</strong>
+        <span>
+          {t("Scarf price", "የሻርፑ ዋጋ")} · {money.format(priceEtb)}{" "}
+          {t("birr", "ብር")}
+        </span>
       </div>
       <dl className="purchase-split">
         <div>
@@ -206,28 +213,25 @@ export default function PurchaseDrawer({
         </div>
         <div>
           <dt>
-            {t("Tibeb commission", "የጥበብ ኮሚሽን")} {money.format(bps / 100)}%
+            {t("Tibeb receives", "ጥበብ የሚቀበለው")} {money.format(bps / 100)}%
           </dt>
           <dd>{testSol(split.commissionLamports)}</dd>
         </div>
       </dl>
       <p>
         {t(
-          "The commission applies only when an item sells here. The same transaction pays the cooperative and moves the passport to the buyer’s wallet.",
-          "ኮሚሽኑ የሚከፈለው ዕቃው እዚህ ሲሸጥ ብቻ ነው። ለማኅበሩ ክፍያ መፈጸምና ፓስፖርቱን ወደ ገዢው ቦርሳ ማስተላለፍ በአንድ ግብይት ይከናወናሉ።",
+          "This practice purchase delivers a digital passport. No real money or scarf delivery is involved.",
+          "በዚህ የሙከራ ግዢ ዲጂታል ፓስፖርት ይቀበላሉ። እውነተኛ ገንዘብ አይከፍሉም፤ ሻርፕም አይላክም።",
         )}
       </p>
       <fieldset disabled={busy || Boolean(pending) || unavailable}>
-        <legend>{t("Buyer wallet", "የገዢ ቦርሳ")}</legend>
-        <WalletChooser
-          locale={locale}
-          onConnect={(address) => {
-            setBuyer(address);
-            setMode("wallet");
-            setCode("");
-          }}
-          onSession={setWallet}
-        />
+        <legend>{t("Where should the passport go?", "ፓስፖርቱ ወዴት ይላክ?")}</legend>
+        <p>
+          {t(
+            "A wallet holds your test money and passports. You can try the shared wallet without signing up.",
+            "ቦርሳዎ የሙከራ ገንዘብዎንና ፓስፖርቶችዎን ይይዛል። ሳይመዘገቡ የጋራውን ቦርሳ መሞከር ይችላሉ።",
+          )}
+        </p>
         <Button
           variant="secondary"
           aria-pressed={mode === "demo"}
@@ -237,8 +241,17 @@ export default function PurchaseDrawer({
             setCode("");
           }}
         >
-          {t("Use demo buyer wallet", "የሙከራ ገዢ ቦርሳ ተጠቀም")}
+          {t("Use the shared practice wallet", "የጋራውን የሙከራ ቦርሳ ይጠቀሙ")}
         </Button>
+        <WalletChooser
+          locale={locale}
+          onConnect={(address) => {
+            setBuyer(address);
+            setMode("wallet");
+            setCode("");
+          }}
+          onSession={setWallet}
+        />
         {mode === "wallet" && wallet && (
           <p role="status">
             {t("Connected", "ተገናኝቷል")} <code>{wallet.address}</code>
@@ -247,8 +260,8 @@ export default function PurchaseDrawer({
         {mode === "demo" && (
           <p role="status">
             {t(
-              "The demo buyer uses test SOL and signs for you.",
-              "የሙከራ ገዢው የሙከራ SOL ይጠቀማል፣ ለእርስዎም ይፈርማል።",
+              "Your passport will go into the shared wallet. Anyone trying Tibeb can view it there.",
+              "ፓስፖርቱ ወደ የጋራው ቦርሳ ይገባል። ጥበብን የሚሞክር ሁሉ እዚያ ሊያየው ይችላል።",
             )}
           </p>
         )}
@@ -260,15 +273,25 @@ export default function PurchaseDrawer({
       )}
       {code && (
         <div className="purchase-error" role="alert">
-          <p>{purchaseMessage(code, locale)}</p>
-          {code === "INSUFFICIENT_FUNDS" && (
+          <p>
+            {code === "INSUFFICIENT_FUNDS" && mode === "demo"
+              ? t(
+                  "The shared wallet has run out of test money. Try again later or use your own wallet.",
+                  "የጋራው ቦርሳ በቂ የሙከራ ገንዘብ የለውም። ቆይተው ይሞክሩ ወይም የራስዎን ቦርሳ ይጠቀሙ።",
+                )
+              : purchaseMessage(code, locale)}
+          </p>
+          {code === "INSUFFICIENT_FUNDS" && mode === "wallet" && (
             <>
               <a
-                href="https://faucet.solana.com/"
+                href={
+                  "https://faucet.solana.com/?cluster=devnet&walletAddress=" +
+                  encodeURIComponent(buyer)
+                }
                 target="_blank"
                 rel="noreferrer"
               >
-                {t("Get Devnet test SOL", "የDevnet ሙከራ SOL ያግኙ")}
+                {t("Get free test money", "ነፃ የሙከራ ገንዘብ ያግኙ")}
               </a>
               {buyer && (
                 <p>
@@ -301,7 +324,7 @@ export default function PurchaseDrawer({
       )}
       {pending && (
         <a href={explorerTx(pending.signature)}>
-          {t("Check transaction on Explorer", "በExplorer ግብይቱን ይመልከቱ")}
+          {t("View public payment record", "ይፋዊውን የክፍያ መዝገብ ይመልከቱ")}
         </a>
       )}
     </div>

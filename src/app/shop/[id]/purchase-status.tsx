@@ -35,13 +35,13 @@ export async function PurchaseStatus({
   let message;
   if (!item.assetAddress) {
     message = t(
-      "Sample preview. This scarf has no confirmed registration yet.",
-      "የናሙና ቅድመ እይታ። የዚህ ሻርፕ ምዝገባ ገና አልተረጋገጠም።",
+      "You can read this scarf’s story. Buying will open once its passport is registered and checked.",
+      "የዚህን ሻርፕ ታሪክ ማንበብ ይችላሉ። ፓስፖርቱ ሲመዘገብና ሲረጋገጥ ለግዢ ይቀርባል።",
     );
   } else if (!report || report.verdict === "unavailable") {
     message = t(
-      "Live verification is unavailable. Refresh this page to check again.",
-      "የቀጥታ ማረጋገጫ አልተገኘም። ለመሞከር ገጹን እንደገና ይጫኑ።",
+      "We can’t check this passport right now. Refresh the page to try again.",
+      "አሁን ይህን ፓስፖርት ማጣራት አልተቻለም። ለመሞከር ገጹን እንደገና ይጫኑ።",
     );
   } else if (!verified) {
     message = t(
@@ -50,8 +50,8 @@ export async function PurchaseStatus({
     );
   } else if (report.owner !== cooperative.wallet) {
     message = t(
-      "This passport is now held by another wallet.",
-      "ይህ ፓስፖርት አሁን በሌላ ዋሌት ይዞታ ሥር ነው።",
+      "Someone else now holds this passport. This scarf is no longer available here.",
+      "ፓስፖርቱን አሁን ሌላ ሰው ይዟል። ይህ ሻርፕ ከእንግዲህ እዚህ ለግዢ አይገኝም።",
     );
   } else if (!item.listed) {
     message = t(

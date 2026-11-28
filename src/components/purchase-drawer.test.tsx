@@ -3,6 +3,20 @@ import { afterEach, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import PurchaseDrawer from "./purchase-drawer";
 import { errorCode, purchaseMessage, readPending } from "./purchase-request";
+import type { WalletChooserProps } from "./wallet-chooser";
+
+vi.mock("./wallet-standard", () => ({
+  default: ({ onConnect, onSession }: WalletChooserProps) => (
+    <button
+      onClick={() => {
+        onConnect(address);
+        onSession?.({ address, sign: vi.fn() });
+      }}
+    >
+      Test wallet
+    </button>
+  ),
+}));
 
 const itemId = "demo-scarf";
 const address = "1".repeat(32);
@@ -39,7 +53,7 @@ const props = {
 function demoPurchase() {
   render(<PurchaseDrawer {...props} />);
   fireEvent.click(
-    screen.getByRole("button", { name: "Use demo buyer wallet" }),
+    screen.getByRole("button", { name: "Use the shared practice wallet" }),
   );
   fireEvent.click(screen.getByRole("button", { name: "Confirm purchase" }));
 }
@@ -98,7 +112,36 @@ it("recovers a lost response using the same signed transaction after reopening",
   expect(fetcher.mock.calls[2]![1].body).toBe(fetcher.mock.calls[1]![1].body);
 });
 
-it("offers the Devnet faucet on insufficient funds and keeps delivery unconfirmed", async () => {
+it("recovers from a brief payment service outage without asking the buyer to pay again", async () => {
+  const fetcher = vi
+    .fn()
+    .mockResolvedValueOnce(Response.json(prepared))
+    .mockResolvedValueOnce(
+      Response.json({ error: { code: "RPC_UNAVAILABLE" } }, { status: 503 }),
+    )
+    .mockResolvedValueOnce(Response.json({ receipt, stored: true }));
+  vi.stubGlobal("fetch", fetcher);
+  demoPurchase();
+  expect(
+    await screen.findByRole(
+      "heading",
+      { name: "Your digital passport" },
+      { timeout: 3500 },
+    ),
+  ).toBeDefined();
+  expect(fetcher.mock.calls.map(([url]) => url)).toEqual([
+    "/api/purchase/prepare",
+    "/api/purchase/confirm",
+    "/api/purchase/confirm",
+  ]);
+  expect(JSON.parse(fetcher.mock.calls[2]![1].body as string)).toEqual(
+    signedPayment,
+  );
+  expect(fetcher.mock.calls[2]![1].body).toBe(fetcher.mock.calls[1]![1].body);
+  expect(readPending(itemId)).toBeNull();
+});
+
+it("explains when the shared wallet is empty and keeps delivery unconfirmed", async () => {
   vi.stubGlobal(
     "fetch",
     vi
@@ -113,14 +156,40 @@ it("offers the Devnet faucet on insufficient funds and keeps delivery unconfirme
   );
   demoPurchase();
   expect(
-    (
-      await screen.findByRole("link", { name: "Get Devnet test SOL" })
-    ).getAttribute("href"),
-  ).toBe("https://faucet.solana.com/");
+    await screen.findByText(/shared wallet has run out of test money/),
+  ).toBeDefined();
+  expect(
+    screen.queryByRole("link", { name: "Get free test money" }),
+  ).toBeNull();
   expect(
     screen.queryByRole("heading", { name: "Your digital passport" }),
   ).toBeNull();
   expect(readPending(itemId)).toBeNull();
+});
+
+it("links a personal wallet short of funds to free test money for that address", async () => {
+  vi.stubGlobal(
+    "fetch",
+    vi
+      .fn()
+      .mockResolvedValueOnce(
+        Response.json(
+          { error: { code: "INSUFFICIENT_FUNDS" } },
+          { status: 402 },
+        ),
+      ),
+  );
+  render(<PurchaseDrawer {...props} />);
+  fireEvent.click(screen.getByRole("button", { name: "Connect my wallet" }));
+  fireEvent.click(await screen.findByRole("button", { name: "Test wallet" }));
+  fireEvent.click(screen.getByRole("button", { name: "Confirm purchase" }));
+  const link = await screen.findByRole("link", { name: "Get free test money" });
+  expect(link.getAttribute("href")).toBe(
+    "https://faucet.solana.com/?cluster=devnet&walletAddress=" + address,
+  );
+  expect(
+    screen.queryByRole("heading", { name: "Your digital passport" }),
+  ).toBeNull();
 });
 
 it("stops before signing or submission if the server price changed", async () => {

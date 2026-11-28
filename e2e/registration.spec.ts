@@ -26,12 +26,13 @@ test("keeps a retryable registration draft after an interrupted request", async 
   });
   await fillWizard(page, true);
   const submit = page.getByRole("button", {
-    name: /Vouch and record on Solana/i,
+    name: /Create passport/i,
   });
   await submit.click();
   await expect.poll(() => ids.length).toBe(1);
-  await expect(submit).toBeEnabled();
-  await submit.click();
+  const retry = page.getByRole("button", { name: "Try again", exact: true });
+  await expect(retry).toBeEnabled();
+  await retry.click();
   await expect.poll(() => ids.length).toBe(2);
   expect(ids[1]).toBe(ids[0]);
   const bytes = Buffer.from(photo, "base64");

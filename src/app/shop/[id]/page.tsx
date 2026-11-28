@@ -122,8 +122,8 @@ export default async function ShopDetail({ params }: Props) {
             <Price etb={item.priceEtb} locale={locale} />
             <p>
               {t(
-                `${sol} Devnet test SOL at the fixed demo rate`,
-                `በቋሚ የሙከራ ምንዛሬ ${sol} የዴቭኔት የሙከራ SOL`,
+                `To try buying this scarf, you pay ${sol} test SOL in free practice money.`,
+                `ይህን ሻርፕ መግዛት ለመሞከር በነፃ የሙከራ ገንዘብ ${sol} የሙከራ SOL ይከፍላሉ።`,
               )}
             </p>
           </div>
@@ -143,7 +143,7 @@ export default async function ShopDetail({ params }: Props) {
           </Suspense>
         </div>
       </article>
-      <section className="shop-story">
+      <section className="shop-story" id="maker-story">
         <h2>{t("The maker’s story", "የሠሪው ታሪክ")}</h2>
         <p>{localized(doc?.tibeb.story ?? item.story, locale)}</p>
       </section>

@@ -32,7 +32,7 @@ it("warns against relying on an unverified record", () => {
     />,
   );
   expect(
-    screen.getByText("Unverified: do not rely on this record"),
+    screen.getByText(/We couldn’t verify this passport/),
   ).toBeDefined();
 });
 it("shows a retry when Solana is unavailable", () => {

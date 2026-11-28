@@ -1,5 +1,5 @@
 import { DocumentImage } from "@/components/document-image";
-import { LinkButton, NetworkBadge, SampleDataBadge } from "@/components/ui";
+import { LinkButton, SampleDataBadge } from "@/components/ui";
 import { addressSchema } from "@/lib/domain/schemas";
 import { getPublicEnv } from "@/lib/env-public";
 import { getT } from "@/lib/i18n/server";
@@ -11,7 +11,7 @@ import "./demo.css";
 export async function generateMetadata() {
   const { t } = await getT();
   return {
-    title: t("Judges’ walkthrough · Tibeb Passport", "የዳኞች መምሪያ · ጥበብ ፓስፖርት"),
+    title: t("Getting started · Tibeb Passport", "ለመጀመር · ጥበብ ፓስፖርት"),
   };
 }
 
@@ -65,83 +65,52 @@ export default async function DemoPage() {
       title: t("Meet the maker", "ሠሪውን ይወቁ"),
       text: sample?.recorded
         ? t(
-            "Read the maker’s story and see who vouched for this scarf. Open the four checks for the live result.",
-            "የሠሪውን ታሪክ ያንብቡና ለሻርፑ ማን እንደመሰከረ ይመልከቱ። የአሁኑን ውጤት ለማየት አራቱን ማረጋገጫዎች ይክፈቱ።",
+            "Read the maker’s story. The checks below it tell you whether the cooperative vouched for the scarf.",
+            "የሠሪውን ታሪክ ያንብቡ። ከታሪኩ በታች ያሉት ማረጋገጫዎች ማኅበሩ ለሻርፑ መመስከሩን ያሳያሉ።",
           )
         : sample
           ? t(
-              "The signed story is ready. Recording on Devnet is pending, and the passport page shows the live checks.",
-              "የተፈረመው ታሪክ ዝግጁ ነው። የDevnet ምዝገባ በመጠበቅ ላይ ነው፤ የፓስፖርቱ ገጽ የአሁኑን ፍተሻ ያሳያል።",
+              "You can read the story now. The scarf’s registration has not been confirmed yet.",
+              "ታሪኩን አሁን ማንበብ ይችላሉ። የሻርፑ ምዝገባ ገና አልተረጋገጠም።",
             )
           : t(
-              "A passport link is unavailable. Open the sample scarf to read its maker’s story.",
-              "የፓስፖርቱ አገናኝ አልተገኘም። የሠሪውን ታሪክ ለማንበብ የናሙናውን ሻርፕ ይክፈቱ።",
+              "The passport is unavailable right now. You can still read the maker’s story in the shop.",
+              "ፓስፖርቱ አሁን አይገኝም። የሠሪውን ታሪክ በገበያው ማንበብ ይችላሉ።",
             ),
       action: sample
-        ? t("Open sample passport", "የናሙና ፓስፖርቱን ክፈት")
+        ? t("Open the scarf passport", "የሻርፑን ፓስፖርት ክፈት")
         : t("Read the sample story", "የናሙናውን ታሪክ አንብብ"),
       href: sample?.href ?? shop,
     },
     {
-      title: t("Compare a lookalike", "አስመሳዩን ያነጻጽሩ"),
-      text: forged?.recorded
-        ? t(
-            "This lookalike uses a different issuer. Open its passport and inspect the cooperative check.",
-            "አስመሳዩን ያወጣው ሌላ አካል ነው። ፓስፖርቱን ከፍተው የማኅበሩን ማረጋገጫ ይመልከቱ።",
-          )
-        : forged
-          ? t(
-              "The lookalike story is staged. Its issuer comparison needs a confirmed Devnet registration.",
-              "የአስመሳዩ ታሪክ ተዘጋጅቷል። የሰጪውን ማንነት ለማወዳደር የተረጋገጠ የDevnet ምዝገባ ያስፈልጋል።",
-            )
-          : t(
-              "A forged passport link is unavailable. Recheck this guide after the lookalike is registered on Devnet.",
-              "የአስመሳዩ ፓስፖርት አገናኝ አልተገኘም። አስመሳዩ በDevnet ሲመዘገብ ይህን መምሪያ እንደገና ይመልከቱ።",
-            ),
-      action: forged
-        ? t("Open forged passport", "የአስመሳዩን ፓስፖርት ክፈት")
-        : t("Recheck demo records", "የሙከራ መዛግብትን ዳግም ፈትሽ"),
-      href: forged?.href ?? "/demo",
-    },
-    {
-      title: t("Scan the hang tag", "የዕቃውን መለያ ይቃኙ"),
-      text: t(
-        "Use the camera on a printed tag, or paste the passport link into the scanner.",
-        "የታተመውን መለያ በካሜራ ይቃኙ፤ ወይም የፓስፖርቱን አገናኝ በቃኚው ውስጥ ይለጥፉ።",
-      ),
-      action: t("Open scanner", "ቃኚውን ክፈት"),
-      href: "/scan",
-    },
-    {
-      title: t("Buy with the demo wallet", "በሙከራ ቦርሳ ይግዙ"),
+      title: t("Try a purchase", "ግዢን ይሞክሩ"),
       text:
         sample?.recorded && sample.listed
           ? t(
-              "The shop checks the current owner. When the scarf is available, review the cooperative’s share and confirm with Devnet test SOL.",
-              "ገበያው የአሁኑን ባለቤት ያጣራል። ሻርፑ ካለ የማኅበሩን ድርሻ ተመልክተው በDevnet የሙከራ SOL ያረጋግጡ።",
+              "Open the scarf in the shop. If it is still for sale, you can pay with the practice wallet provided at checkout. A wallet is where the buyer keeps the passport.",
+              "ሻርፑን በገበያው ይክፈቱ። ገና ካልተሸጠ በክፍያ ገጹ ላይ በተዘጋጀው የሙከራ ቦርሳ መክፈል ይችላሉ። ቦርሳው ገዢው ፓስፖርቱን የሚያስቀምጥበት ነው።",
             )
           : t(
-              "Preview the scarf in the shop. Checkout opens once a recorded, verified scarf is listed and the cooperative owns it.",
-              "ሻርፑን በገበያው ይመልከቱ። ግዢ የሚቻለው ሻርፑ ሲመዘገብ፣ ሲረጋገጥና ማኅበሩ በባለቤትነት ለሽያጭ ሲያቀርበው ነው።",
+              "This scarf is not ready to buy. You can still see its price, materials and the time it took to make.",
+              "ሻርፑ ለግዢ ዝግጁ አይደለም። ዋጋውን፣ ጥሬ ዕቃዎቹንና ለመሥራት የወሰደውን ጊዜ ማየት ይችላሉ።",
             ),
-      action:
-        sample?.recorded && sample.listed
-          ? t("Open demo checkout", "የሙከራ ግዢውን ክፈት")
-          : t("Preview the scarf", "ሻርፑን ተመልከት"),
+      action: t("View scarf in shop", "ሻርፑን በገበያው ተመልከት"),
       href: shop + "?mode=demo",
     },
     {
-      title: t("Find the delivered passport", "የደረሰውን ፓስፖርት ያግኙ"),
+      title: t("Find the passport after a purchase", "ከግዢ በኋላ ፓስፖርቱን ያግኙ"),
       text: buyer
         ? t(
-            "Open the demo buyer’s wallet to see which passports it holds on Devnet.",
-            "በDevnet ያሉትን ፓስፖርቶች ለማየት የሙከራ ገዢውን ቦርሳ ይክፈቱ።",
+            "Follow the link on your receipt to see what you bought. You can also see which passports the shared practice buyer holds.",
+            "የገዙትን ለማየት በደረሰኝዎ ያለውን አገናኝ ይክፈቱ። የጋራ የሙከራ ገዢውን ፓስፖርቶችም ማየት ይችላሉ።",
           )
         : t(
-            "Connect a wallet or paste its public address to look up the passports it holds.",
-            "ቦርሳው የያዛቸውን ፓስፖርቶች ለማየት ያገናኙት ወይም ይፋዊ አድራሻውን ይለጥፉ።",
+            "Follow the link on your receipt. You can also open My Passports and connect the wallet you paid with.",
+            "በደረሰኝዎ ያለውን አገናኝ ይክፈቱ። «ፓስፖርቶቼ» የሚለውን ከፍተው የከፈሉበትን ቦርሳ ማገናኘትም ይችላሉ።",
           ),
-      action: t("View My Passports", "ፓስፖርቶቼን ተመልከት"),
+      action: buyer
+        ? t("See the practice buyer’s passports", "የሙከራ ገዢውን ፓስፖርቶች ተመልከት")
+        : t("passports"),
       href: buyer ? "/me?wallet=" + buyer : "/me",
     },
   ];
@@ -151,13 +120,12 @@ export default async function DemoPage() {
         <div>
           <div className="actions">
             <SampleDataBadge locale={locale} />
-            <NetworkBadge locale={locale} />
           </div>
-          <h1>{t("Follow one scarf’s passport", "የአንድ ሻርፕን ፓስፖርት ይከተሉ")}</h1>
+          <h1>{t("Try a scarf passport", "የሻርፕ ፓስፖርት ይሞክሩ")}</h1>
           <p>
             {t(
-              "A five-step walkthrough for judges, from the maker’s story to the buyer’s wallet.",
-              "ለዳኞች የተዘጋጀ አምስት ደረጃዎች ያሉት መምሪያ፣ ከሠሪው ታሪክ እስከ ገዢው ቦርሳ።",
+              "Start with a sample scarf. You can read its story without signing in. Purchases here use practice money.",
+              "ከናሙናው ሻርፕ ይጀምሩ። ታሪኩን ያለ መግቢያ መለያ ማንበብ ይችላሉ። እዚህ ለግዢ የሚውለው የሙከራ ገንዘብ ነው።",
             )}
           </p>
         </div>
@@ -190,21 +158,53 @@ export default async function DemoPage() {
       </ol>
       <section className="demo-register">
         <div>
-          <h2>{t("Try the cooperative console", "የማኅበሩን መቆጣጠሪያ ይሞክሩ")}</h2>
+          <h2>{t("Have a tag?", "መለያ አለዎት?")}</h2>
           <p>
-            {readOnly
-              ? sample
+            {t(
+              "Scan its square code with your camera to open that craft’s passport.",
+              "የዕቃውን ፓስፖርት ለመክፈት በመለያው ላይ ያለውን ካሬ ኮድ በካሜራዎ ይቃኙ።",
+            )}
+          </p>
+        </div>
+        <LinkButton href="/scan" variant="secondary">
+          {t("Scan a tag", "መለያ ቃኝ")}
+        </LinkButton>
+      </section>
+      {forged && (
+        <section className="demo-register">
+          <div>
+            <h2>{t("Compare a lookalike scarf", "ተመሳሳይ ሻርፕ ያነጻጽሩ")}</h2>
+            <p>
+              {forged.recorded
                 ? t(
-                    "The published catalog is read-only. Additional registrations require a writable shared store. You can explore the existing sample passport.",
-                    "የታተመው መዝገብ ለንባብ ብቻ ነው። አዲስ ምዝገባ መጻፍ የሚቻልበት የጋራ መዝገብ ይፈልጋል። ያለውን የናሙና ፓስፖርት ይመልከቱ።",
+                    "This example comes from a group Tibeb has not verified. Look at the cooperative check on its passport.",
+                    "ይህ ምሳሌ ጥበብ ካላረጋገጠው ቡድን የመጣ ነው። በፓስፖርቱ ላይ የማኅበሩን ማረጋገጫ ይመልከቱ።",
                   )
                 : t(
-                    "There is no published sample registry here yet. Additional registrations require a writable shared store. You can still read the sample scarf’s story.",
-                    "እዚህ የታተመ የናሙና መዝገብ እስካሁን የለም። አዲስ ምዝገባ መጻፍ የሚቻልበት የጋራ መዝገብ ይፈልጋል። የናሙና ሻርፑን ታሪክ ማንበብ ይችላሉ።",
-                  )
+                    "This second example is waiting for registration. Its passport shows what can be checked today.",
+                    "ይህ ሁለተኛ ምሳሌ ምዝገባውን ይጠብቃል። ዛሬ ምን መረጋገጥ እንደሚችል ፓስፖርቱ ያሳያል።",
+                  )}
+            </p>
+          </div>
+          <LinkButton href={forged.href} variant="secondary">
+            {t("See the lookalike passport", "የሚመሳሰለውን ፓስፖርት ተመልከት")}
+          </LinkButton>
+        </section>
+      )}
+      <section className="demo-register">
+        <div>
+          <h2>
+            {t("Register a craft for your cooperative", "ለማኅበርዎ የእጅ ሥራ ይመዝግቡ")}
+          </h2>
+          <p>
+            {readOnly
+              ? t(
+                  "New registrations are closed here. You can still explore the sample scarf.",
+                  "እዚህ አዲስ ምዝገባ ተዘግቷል። የናሙናውን ሻርፕ መመልከት ይችላሉ።",
+                )
               : t(
-                  "Start a new record with maker consent. The cooperative’s access rules and registration limits apply.",
-                  "በሠሪው ፈቃድ አዲስ መዝገብ ይጀምሩ። የማኅበሩ የመግቢያና የምዝገባ ገደቦች ይሠራሉ።",
+                  "With the maker’s permission, add their story and a photo. Once the craft is registered, you can print its tag.",
+                  "በሠሪው ፈቃድ ታሪኩንና ፎቶ ይጨምሩ። የእጅ ሥራው ሲመዘገብ መለያውን ማተም ይችላሉ።",
                 )}
           </p>
         </div>
@@ -214,7 +214,7 @@ export default async function DemoPage() {
           </LinkButton>
         ) : (
           <LinkButton href="/coop/items/new" variant="secondary">
-            {t("Register another sample scarf", "ሌላ የናሙና ሻርፕ መዝግብ")}
+            {t("Register a craft", "የእጅ ሥራ መዝግብ")}
           </LinkButton>
         )}
       </section>

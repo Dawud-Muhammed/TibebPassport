@@ -6,7 +6,7 @@ The English and Amharic navigation, metadata and disclosure text live in `src/li
 
 ## Interface review · 28 November 2026
 
-The navigation, purchase drawer, receipt, cooperative console, scanner and error screens use English and Amharic labels. The language controls include the visible abbreviations in their accessible names. The shared passport image identifies Devnet test money in both languages. Both versions of the disclosure appear in the footer. Wallet addresses, transaction signatures, currency codes and UTC timestamps retain their standard notation.
+The navigation, checkout, receipt, maker workspace, scanner and error screens use English and Amharic labels. The home page offers the sample scarf to visitors without a tag and links makers to registration. The getting-started guide follows a shopper from the maker’s story to a practice purchase and the buyer’s passports. The language controls include the visible abbreviations in their accessible names. The shared passport image identifies Devnet test money in both languages. The footer shows the disclosure in the selected language. The primary screens explain practice money and use everyday terms for checking a scarf, paying and finding a passport. Wallet addresses, transaction signatures, currency codes and UTC timestamps retain their standard notation.
 
 A review of production TSX, text attributes and styles found no prohibited marketing phrases, decorative emoji, gradients or text weights below 500. The illustrations are drawn for the demo. The verification stamp and sequential checks use short transitions. The skeleton appears once over 260 ms. The reduced-motion preference removes staggered delays and shortens animation and transition durations.
 

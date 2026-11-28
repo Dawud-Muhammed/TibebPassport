@@ -46,7 +46,6 @@
 .site-footer-inner { padding-block: 2rem; align-items: start; }
 .footer-claims { max-width: 62ch; }
 .footer-claims p { margin: 0; }
-.footer-claims p + p { margin-top: .5rem; }
 .site-footer nav { display: grid; grid-template-columns: repeat(2, auto); column-gap: 1.5rem; }
 .mobile-tabs { display: none; }
 @media (max-width: 68rem) {

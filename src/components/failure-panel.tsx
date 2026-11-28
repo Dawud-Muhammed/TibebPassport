@@ -13,7 +13,6 @@ export function FailurePanel({
   return (
     <main className="failure-panel" lang={locale}>
       <TibebBand seed="500" size="edge" />
-      <p className="failure-number">Tibeb Passport / 500</p>
       <h1>{t("This page couldn’t open.", "ይህን ገጽ መክፈት አልተቻለም።")}</h1>
       <p>
         {t(

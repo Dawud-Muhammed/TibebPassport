@@ -30,8 +30,8 @@ export default async function ReceiptPage({
         <p>
           {!valid
             ? t(
-                "This receipt link has an invalid transaction signature.",
-                "የዚህ ደረሰኝ አገናኝ የግብይት ፊርማ ልክ አይደለም።",
+                "This receipt link is incomplete or incorrect. Open the link you received after your purchase.",
+                "የደረሰኙ አገናኝ ያልተሟላ ወይም የተሳሳተ ነው። ከግዢዎ በኋላ ያገኙትን አገናኝ ይክፈቱ።",
               )
             : receipt === undefined
               ? t(
@@ -39,8 +39,8 @@ export default async function ReceiptPage({
                   "የግዢውን መዝገብ ማጣራት አልተቻለም። ትንሽ ቆይተው ደረሰኙን እንደገና ይክፈቱ።",
                 )
               : t(
-                  "A confirmed Tibeb purchase could not be found for this transaction. Recent sales can take a moment to appear.",
-                  "ለዚህ ግብይት የተረጋገጠ የጥበብ ግዢ አልተገኘም። አዲስ ግዢ ለመታየት ትንሽ ጊዜ ይፈልጋል።",
+                  "We couldn’t find a completed purchase for this receipt. If you just paid, check again in a moment.",
+                  "ለዚህ ደረሰኝ የተጠናቀቀ ግዢ አልተገኘም። አሁን ከከፈሉ ትንሽ ቆይተው ደግመው ያጣሩ።",
                 )}
         </p>
         <div className="actions">
@@ -54,7 +54,7 @@ export default async function ReceiptPage({
           </LinkButton>
           {valid && (
             <LinkButton href={explorerTx(signature)} variant="quiet">
-              {t("View transaction on Explorer", "ግብይቱን በኤክስፕሎረር ይመልከቱ")}
+              {t("View public payment record", "ይፋዊውን የክፍያ መዝገብ ይመልከቱ")}
             </LinkButton>
           )}
         </div>
@@ -64,7 +64,7 @@ export default async function ReceiptPage({
     new Intl.NumberFormat(locale, { maximumFractionDigits: 9 }).format(
       `${BigInt(lamports)}e-9` as `${number}`,
     );
-  const unit = t("Devnet test SOL", "የዴቭኔት ሙከራ SOL");
+  const unit = t("test SOL", "የሙከራ SOL");
   return (
     <main className="receipt-page">
       <article className="receipt-paper">
@@ -75,8 +75,8 @@ export default async function ReceiptPage({
             <h1>{t("Purchase receipt", "የግዢ ደረሰኝ")}</h1>
             <p>
               {t(
-                "The cooperative was paid and the passport was delivered to the buyer in this transaction.",
-                "ማኅበሩ ክፍያውን ተቀብሎ ፓስፖርቱ ለገዢው በዚህ ግብይት ተላልፏል።",
+                "The cooperative received the practice payment. The buyer received the scarf’s digital passport.",
+                "ማኅበሩ የሙከራ ክፍያውን ተቀብሏል። ገዢው የሻርፑን ዲጂታል ፓስፖርት ተቀብሏል።",
               )}
             </p>
             {receipt.soldAt && (
@@ -95,7 +95,7 @@ export default async function ReceiptPage({
             <dl className="receipt-split">
               {receipt.priceEtb !== null && (
                 <div>
-                  <dt>{t("Price in birr", "ዋጋ በብር")}</dt>
+                  <dt>{t("Listed price in birr", "የተጠቀሰው ዋጋ በብር")}</dt>
                   <dd>
                     {new Intl.NumberFormat(locale, {
                       style: "currency",
@@ -112,7 +112,7 @@ export default async function ReceiptPage({
                 </dd>
               </div>
               <div>
-                <dt>{t("Tibeb commission", "የጥበብ ኮሚሽን")}</dt>
+                <dt>{t("Tibeb received", "ጥበብ የተቀበለው")}</dt>
                 <dd>
                   {sol(receipt.commissionLamports)} {unit}
                 </dd>
@@ -125,11 +125,17 @@ export default async function ReceiptPage({
               </div>
             </dl>
           </section>
-          <section className="stack">
-            <h2>{t("Transaction details", "የግብይት ዝርዝሮች")}</h2>
+          <details className="receipt-details-toggle">
+            <summary>
+              {t("Show public payment details", "ይፋዊውን የክፍያ ዝርዝር አሳይ")}
+            </summary>
             <dl className="receipt-details">
               {[
-                [t("Transaction", "ግብይት"), signature, explorerTx(signature)],
+                [
+                  t("Payment reference", "የክፍያ መለያ"),
+                  signature,
+                  explorerTx(signature),
+                ],
                 [
                   t("Buyer wallet", "የገዢው ቦርሳ"),
                   receipt.buyer,
@@ -141,7 +147,7 @@ export default async function ReceiptPage({
                   explorerAddress(receipt.cooperativeWallet),
                 ],
                 [
-                  t("Tibeb treasury", "የጥበብ ግምጃ ቤት"),
+                  t("Tibeb’s wallet", "የጥበብ ቦርሳ"),
                   receipt.treasuryWallet,
                   explorerAddress(receipt.treasuryWallet),
                 ],
@@ -161,7 +167,7 @@ export default async function ReceiptPage({
                 </div>
               ))}
             </dl>
-          </section>
+          </details>
           <div className="actions">
             <LinkButton href={"/p/" + receipt.assetAddress}>
               {t("Open passport", "ፓስፖርቱን ይክፈቱ")}

@@ -81,7 +81,7 @@ export async function PassportProvenance({
         {report.proof.mintSignature && (
           <li>
             <a href={explorerTx(report.proof.mintSignature)}>
-              {t("Recorded on Solana", "በሶላና ተመዝግቧል")}
+              {t("Passport registered", "ፓስፖርቱ ተመዝግቧል")}
             </a>
           </li>
         )}
@@ -102,8 +102,8 @@ export async function PassportProvenance({
         <li>
           <strong>{t("Current holder", "የአሁኑ ባለቤት")}</strong>
           {report.owner ? (
-            <a className="mono" href={explorerAddress(report.owner)}>
-              {report.owner}
+            <a href={explorerAddress(report.owner)}>
+              {t("View the holder’s public account", "የባለቤቱን ይፋዊ መለያ ይመልከቱ")}
             </a>
           ) : (
             <p>

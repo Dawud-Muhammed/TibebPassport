@@ -133,13 +133,6 @@ async function Evidence({
           <LinkButton href={`/shop/${record.item.id}`}>
             {t("Buy this scarf", "ይህን ሻርፕ ይግዙ")}
           </LinkButton>
-        ) : report.owner ? (
-          <strong>
-            {t("Held by", "ባለቤቱ")}{" "}
-            <code>
-              {report.owner.slice(0, 6)}…{report.owner.slice(-5)}
-            </code>
-          </strong>
         ) : (
           !record && (
             <LinkButton href="/scan">
@@ -169,11 +162,11 @@ export default async function PassportPage({ params }: Props) {
       <main className="passport-main">
         <article className="passport-sheet">
           <div className="passport-section">
-            <h1>{t("Invalid passport address", "ልክ ያልሆነ የፓስፖርት አድራሻ")}</h1>
+            <h1>{t("This passport link is incorrect", "የዚህ ፓስፖርት አገናኝ ትክክል አይደለም")}</h1>
             <p>
               {t(
-                "Scan the hang tag again or paste the complete passport address.",
-                "የዕቃውን መለያ እንደገና ይቃኙ ወይም ሙሉውን የፓስፖርት አድራሻ ያስገቡ።",
+                "Scan the craft’s tag again or paste the full passport link on the scan page.",
+                "የዕቃውን መለያ እንደገና ይቃኙ ወይም ሙሉውን የፓስፖርት አገናኝ በመቃኛ ገጹ ላይ ይለጥፉ።",
               )}
             </p>
             <LinkButton href="/scan">{t("Scan a tag", "መለያ ቃኝ")}</LinkButton>
@@ -235,11 +228,11 @@ export default async function PassportPage({ params }: Props) {
           </>
         ) : (
           <div className="passport-section">
-            <h1>{t("Passport lookup", "የፓስፖርት ፍለጋ")}</h1>
+            <h1>{t("Maker’s story unavailable", "የሠሪው ታሪክ አልተገኘም")}</h1>
             <p>
               {t(
-                "No maker story is filed here for this address. Review the live checks or scan the hang tag again.",
-                "በዚህ አድራሻ የባለሙያ ታሪክ እዚህ አልተመዘገበም። የቀጥታ ማጣራቶቹን ይመልከቱ ወይም መለያውን እንደገና ይቃኙ።",
+                "We couldn’t find a maker’s story for this passport. Check the results below or scan the craft’s tag again.",
+                "ለዚህ ፓስፖርት የሠሪውን ታሪክ ማግኘት አልተቻለም። ከታች ያሉትን ውጤቶች ይመልከቱ ወይም የዕቃውን መለያ እንደገና ይቃኙ።",
               )}
             </p>
           </div>

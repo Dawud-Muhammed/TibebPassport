@@ -1,6 +1,9 @@
 .scan-page {
   max-width: 70rem;
 }
+.scan-page > .tp-button {
+  margin-top: 1rem;
+}
 .scan-page h1 {
   color: var(--indigo);
 }

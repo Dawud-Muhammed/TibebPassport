@@ -35,28 +35,28 @@ const explanations = {
     "በዚህ አድራሻ የጥበብ ፓስፖርት አልተገኘም።",
   ],
   unavailable: [
-    "Solana could not be reached. Try again shortly.",
-    "ሶላናን ማግኘት አልተቻለም። ትንሽ ቆይተው ይሞክሩ።",
+    "We couldn’t reach the public record. Try again shortly.",
+    "ይፋዊውን መዝገብ ማግኘት አልተቻለም። ትንሽ ቆይተው ይሞክሩ።",
   ],
   noRecord: [
     "A passport record is needed for this check.",
     "ለዚህ ማጣራት የፓስፖርት መዝገብ ያስፈልጋል።",
   ],
   issuer: [
-    "The collection belongs to a cooperative verified by Tibeb.",
-    "ስብስቡ በጥበብ የተረጋገጠ ማኅበር ነው።",
+    "This passport comes from a cooperative verified by Tibeb.",
+    "ይህን ፓስፖርት የሰጠው በጥበብ የተረጋገጠ ማኅበር ነው።",
   ],
   issuerFail: [
-    "The issuing wallet does not match a verified cooperative.",
-    "ሰጪው የኪስ ቦርሳ ከተረጋገጠ ማኅበር ጋር አይዛመድም።",
+    "The issuer does not match a cooperative verified by Tibeb.",
+    "ይህን ፓስፖርት የሰጠው አካል ጥበብ ካረጋገጠው ማኅበር ጋር አይዛመድም።",
   ],
   registryOffline: [
-    "The cooperative registry could not be reached.",
-    "የማኅበራትን መዝገብ ማግኘት አልተቻለም።",
+    "We couldn’t check Tibeb’s list of cooperatives.",
+    "የጥበብን የማኅበራት ዝርዝር ማጣራት አልተቻለም።",
   ],
   story: [
-    "The published story matches the record on Solana.",
-    "የታተመው ታሪክ ከሶላና መዝገብ ጋር ይዛመዳል።",
+    "The story you see matches the one originally recorded.",
+    "እዚህ የሚያነቡት ታሪክ በመጀመሪያ ከተመዘገበው ጋር ይዛመዳል።",
   ],
   changed: [
     "The published story does not match the recorded story.",

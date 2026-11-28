@@ -8,9 +8,9 @@ export async function fillWizard(page: Page, upload = false) {
   await page.getByRole("checkbox", { name: /maker agreed/i }).check();
   await page.getByRole("button", { name: "Continue", exact: true }).click();
   await page
-    .getByLabel("Craft title", { exact: true })
+    .getByLabel("Name of the craft", { exact: true })
     .fill("QA cotton netela");
-  const category = page.getByLabel("Category", { exact: true });
+  const category = page.getByLabel("Type of craft", { exact: true });
   if (await category.evaluate((field) => field.tagName === "SELECT")) {
     const value = await category
       .locator("option")
@@ -21,7 +21,7 @@ export async function fillWizard(page: Page, upload = false) {
   } else await category.fill("Handwoven scarf");
   await page.getByLabel("Materials", { exact: true }).fill("Cotton");
   await page.getByLabel("Hours to make").fill("12");
-  await page.getByLabel("Price in ETB").fill("600");
+  await page.getByLabel("Price in birr").fill("600");
   if (upload) {
     const image = await page.evaluate(() => {
       const canvas = document.createElement("canvas");
@@ -51,13 +51,15 @@ export async function fillWizard(page: Page, upload = false) {
       "I learned to count the cotton threads alongside my aunt. I worked the indigo border into each end by hand.",
     );
   await page.getByRole("button", { name: "Continue", exact: true }).click();
-  await page.getByRole("checkbox", { name: /I confirm this vouch/i }).check();
+  await page
+    .getByRole("checkbox", {
+      name: /I confirm this on behalf of our cooperative/i,
+    })
+    .check();
 }
 
 export async function recordCraft(page: Page) {
-  await page
-    .getByRole("button", { name: /Vouch and record on Solana/i })
-    .click();
+  await page.getByRole("button", { name: /Create passport/i }).click();
   await Promise.race([
     page.waitForURL(/\/coop\/items\/craft-[\w-]+$/, { timeout: 85000 }),
     page

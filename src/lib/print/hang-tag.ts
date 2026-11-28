@@ -120,12 +120,12 @@ export async function hangTagSvg(data: TagData) {
 ${line("Tibeb Passport · ጥበብ", 72, 30, "#1e2a55")}${titlePaths}
 ${qr(data.url)}
 ${line(data.address.slice(0, 7) + "…" + data.address.slice(-7), 588, 27)}
-${line(am ? "ፓስፖርቱን ይቃኙ" : "Scan to check the passport", 627, 26, "#1e2a55")}
+${line(am ? "ኮዱን ቃኝተው ታሪኩን ያንብቡ" : "Scan to meet the maker", 627, 26, "#1e2a55")}
 <path d="M34 656H466" stroke="#16140f" stroke-width="2"/>
 ${wrap(claim, 24, 432)
   .map((row, i) => line(row, 700 + i * 32, 24))
   .join("")}
-${data.sample ? line(am ? "ናሙና · የሙከራ መረብ" : "Sample data · Solana Devnet", 845, 22, "#873023") : line("Solana Devnet", 845, 22, "#1e2a55")}
+${data.sample ? line(am ? "ናሙና · የሙከራ ፓስፖርት" : "Sample data · Practice passport", 845, 22, "#873023") : line(am ? "የሙከራ ፓስፖርት" : "Practice passport", 845, 22, "#1e2a55")}
 <rect x="3" y="871" width="494" height="24" fill="url(#weave)"/>
 </svg>`;
 }

@@ -19,6 +19,12 @@
   gap: 1rem;
   align-items: end;
 }
+.holdings-tools summary {
+  cursor: pointer;
+  min-height: 48px;
+  padding-block: 0.75rem;
+  font-weight: 700;
+}
 .holdings-form .tp-field {
   min-width: 0;
 }

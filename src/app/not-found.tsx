@@ -7,7 +7,6 @@ export default async function NotFound() {
   return (
     <main className="stack">
       <TibebBand seed="404" size="hairline" />
-      <p className="mono">404</p>
       <h1>{t("This page couldn’t be found.", "ይህ ገጽ ሊገኝ አልቻለም።")}</h1>
       <p>
         {t(

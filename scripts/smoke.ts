@@ -16,13 +16,13 @@ const smokePages: Record<string, string> = {
   "/": "Know who made it.",
   "/shop": "Shop",
   ["/shop/" + sampleItemId]: "Entoto cotton netela",
-  "/scan": "Scan a hang tag.",
-  "/demo": "Follow one scarf’s passport",
+  "/scan": "Scan a craft tag",
+  "/demo": "Try a scarf passport",
   "/me": "My Passports",
-  "/coop": "Cooperative Console",
-  "/coop/items": "Craft register",
-  "/coop/items/new": "Register a craft",
-  "/p/11111111111111111111111111111111": "Passport lookup",
+  "/coop": "For makers",
+  "/coop/items": "Our crafts",
+  "/coop/items/new": "Create a passport",
+  "/p/11111111111111111111111111111111": "Maker’s story unavailable",
   "/receipt/invalid": "Receipt unavailable",
 };
 
@@ -181,7 +181,7 @@ export async function smoke({
       const gate = await get("/coop", "text/html");
       const html = await gate.text();
       requireCheck(
-        /<h1[^>]*>Cooperative Console<\/h1>/i.test(html) &&
+        /<h1[^>]*>For makers<\/h1>/i.test(html) &&
           /type="password"/i.test(html),
         "Expected the cooperative sign-in form.",
       );

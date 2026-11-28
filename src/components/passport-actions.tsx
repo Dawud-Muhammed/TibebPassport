@@ -29,7 +29,7 @@ export function PassportStory({
             aria-pressed={language === "en"}
             onClick={() => setLanguage("en")}
           >
-            EN
+            English
           </button>
           <button
             type="button"
@@ -37,7 +37,7 @@ export function PassportStory({
             aria-pressed={language === "am"}
             onClick={() => setLanguage("am")}
           >
-            አማ
+            አማርኛ
           </button>
         </div>
       )}

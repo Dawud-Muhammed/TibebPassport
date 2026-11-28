@@ -20,13 +20,13 @@ export default async function Tag({
   const src = `/coop/items/${id}/tag/file`;
   return (
     <main className="tag-screen stack">
-      <h1>{t("Print a hang tag", "የዕቃ መለያ አትም")}</h1>
+      <h1>{t("Print a craft tag", "የዕቃ መለያ ያትሙ")}</h1>
       {record.item.assetAddress && record.document ? (
         <>
           <p>
             {t(
-              "Print at actual size on 50 × 90 mm stock.",
-              "በ50 × 90 ሚሜ ወረቀት ላይ በትክክለኛው መጠን ያትሙ።",
+              "Attach this tag to the craft. Shoppers can scan it with their phone to read the maker’s story. Print at actual size on 50 × 90 mm paper.",
+              "መለያውን ከዕቃው ጋር ያያይዙ። ገዢዎች የባለሙያውን ታሪክ ለማንበብ በስልካቸው ሊቃኙት ይችላሉ። በ50 × 90 ሚሜ ወረቀት ላይ በትክክለኛው መጠን ያትሙ።",
             )}
           </p>
           <div className="hang-tag-paper">
@@ -34,7 +34,7 @@ export default async function Tag({
               eager
               src={src}
               alt={
-                t("Printable hang tag for ", "የሚታተም መለያ · ") +
+                t("Tag for ", "የሚታተም መለያ · ") +
                 (record.item.title[locale] ?? record.item.title.en)
               }
               width={500}
@@ -46,8 +46,8 @@ export default async function Tag({
       ) : (
         <p>
           {t(
-            "Finish recording this craft on Solana to create its hang tag.",
-            "የዕቃውን መለያ ለማዘጋጀት በሶላና ላይ ምዝገባውን ያጠናቅቁ።",
+            "The tag will be ready when this craft has a passport.",
+            "የዕቃው ፓስፖርት ሲዘጋጅ መለያውን ማተም ይችላሉ።",
           )}
         </p>
       )}

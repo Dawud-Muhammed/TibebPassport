@@ -51,39 +51,49 @@ afterEach(() => {
   vi.unstubAllEnvs();
 });
 
-it("links all five steps to the discoverable records and uses the gated registration page", async () => {
+it("links the three buying steps and optional activities to the right records and uses the gated registration page", async () => {
   fixtures(true);
   render(await DemoPage());
   const list = screen.getByRole("list");
-  expect(within(list).getAllByRole("listitem")).toHaveLength(5);
+  expect(within(list).getAllByRole("listitem")).toHaveLength(3);
   const links = within(list)
     .getAllByRole("link")
     .map((link) => link.getAttribute("href"));
   expect(links).toEqual([
     "/p/" + sample,
-    "/p/" + forged,
-    "/scan",
     "/shop/" + sampleItemId + "?mode=demo",
     "/me?wallet=" + buyer,
   ]);
   expect(
     screen
-      .getByRole("link", { name: "Register another sample scarf" })
+      .getByRole("link", { name: "See the lookalike passport" })
       .getAttribute("href"),
+  ).toBe("/p/" + forged);
+  expect(
+    screen.getByRole("link", { name: "Scan a tag" }).getAttribute("href"),
+  ).toBe("/scan");
+  expect(
+    screen.getByRole("link", { name: "Register a craft" }).getAttribute("href"),
   ).toBe("/coop/items/new");
 });
 
 it("links staged stories to their own page and accurately marks pending registrations and checkout", async () => {
   fixtures(false);
   render(await DemoPage());
-  expect(screen.getByText(/recording on Devnet is pending/i)).toBeDefined();
-  expect(screen.getByText(/lookalike story is staged/i)).toBeDefined();
+  expect(
+    screen.getByText(/registration has not been confirmed/i),
+  ).toBeDefined();
+  expect(
+    screen.getByText(/second example is waiting for registration/i),
+  ).toBeDefined();
   expect(
     screen
-      .getByRole("link", { name: "Open forged passport" })
+      .getByRole("link", { name: "See the lookalike passport" })
       .getAttribute("href"),
   ).toBe("/p/" + forged);
-  expect(screen.getByRole("link", { name: "Preview the scarf" })).toBeDefined();
+  expect(
+    screen.getByRole("link", { name: "View scarf in shop" }),
+  ).toBeDefined();
 });
 
 it("keeps the guide actionable for a different origin, missing keys or an unreachable store", async () => {
@@ -93,17 +103,13 @@ it("keeps the guide actionable for a different origin, missing keys or an unreac
   });
   render(await DemoPage());
   expect(
-    screen.queryByRole("link", { name: "Open sample passport" }),
+    screen.queryByRole("link", { name: "Open the scarf passport" }),
   ).toBeNull();
   expect(
-    screen
-      .getByRole("link", { name: "Recheck demo records" })
-      .getAttribute("href"),
-  ).toBe("/demo");
+    screen.queryByRole("link", { name: "See the lookalike passport" }),
+  ).toBeNull();
   expect(
-    screen
-      .getByRole("link", { name: "View My Passports" })
-      .getAttribute("href"),
+    screen.getByRole("link", { name: "My Passports" }).getAttribute("href"),
   ).toBe("/me");
   cleanup();
   state.get.mockRejectedValue(new Error("store unavailable"));
@@ -114,25 +120,21 @@ it("keeps the guide actionable for a different origin, missing keys or an unreac
   ).toBe("/shop/" + sampleItemId);
 });
 
-it("shows the read-only deployment's working alternative before a judge fills in a registration", async () => {
+it("shows the read-only deployment's working alternative before someone starts a registration", async () => {
   state.driver = "snapshot";
   state.get.mockResolvedValue(null);
   render(await DemoPage());
-  expect(
-    screen.getByText(/no published sample registry/i).textContent,
-  ).toContain("writable shared store");
+  expect(screen.getByText(/new registrations are closed here/i)).toBeDefined();
   expect(
     screen
       .getByRole("link", { name: "Explore the sample scarf" })
       .getAttribute("href"),
   ).toBe("/shop/" + sampleItemId);
-  expect(
-    screen.queryByRole("link", { name: "Register another sample scarf" }),
-  ).toBeNull();
+  expect(screen.queryByRole("link", { name: "Register a craft" })).toBeNull();
   cleanup();
   fixtures(true);
   render(await DemoPage());
-  expect(screen.getByText(/published catalog is read-only/i)).toBeDefined();
+  expect(screen.getByText(/new registrations are closed here/i)).toBeDefined();
   expect(
     screen
       .getByRole("link", { name: "Explore the sample scarf" })

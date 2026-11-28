@@ -14,6 +14,7 @@ import { addressSchema } from "@/lib/domain/schemas";
 import { translator, type Locale } from "@/lib/i18n";
 import { getT } from "@/lib/i18n/server";
 import { ownedPassports } from "@/lib/solana/holdings";
+import { walletAddress } from "@/lib/solana/keys";
 import { ConnectHoldingsWallet } from "./connect";
 import "./me.css";
 
@@ -50,8 +51,8 @@ async function Holdings({
       {source !== "chain" && (
         <p role="status" className="holdings-notice">
           {t(
-            "Solana’s full wallet lookup is unavailable. We checked individual passport records and saved purchase receipts.",
-            "የሶላና ሙሉ የቦርሳ ፍለጋ አሁን አይገኝም። የፓስፖርት መዛግብትንና የተቀመጡ የግዢ ደረሰኞችን አጣርተናል።",
+            "This list may be incomplete. We checked the passports and receipts available to Tibeb.",
+            "ይህ ዝርዝር ሙሉ ላይሆን ይችላል። ጥበብ ማግኘት የቻለውን ፓስፖርቶችና ደረሰኞች አጣርተናል።",
           )}
         </p>
       )}
@@ -59,12 +60,7 @@ async function Holdings({
         <ul className="holdings-list">
           {passports.map(({ address, item, verdict, ownershipSource }) => (
             <li key={address}>
-              <DocumentImage
-                src={item.image}
-                alt=""
-                width={140}
-                height={140}
-              />
+              <DocumentImage src={item.image} alt="" width={140} height={140} />
               <div className="stack">
                 {item.sampleData && <SampleDataBadge locale={locale} />}
                 <h2>
@@ -120,8 +116,8 @@ async function Holdings({
         >
           <p>
             {t(
-              "When you buy a craft through Tibeb, its digital passport travels with it.",
-              "በጥበብ በኩል የእጅ ሥራ ሲገዙ ዲጂታል ፓስፖርቱም አብሮ ይተላለፋል።",
+              "After a purchase, open My Passports from your receipt to see the passport.",
+              "ከግዢ በኋላ ፓስፖርቱን ለማየት ከደረሰኙ ላይ «ፓስፖርቶቼ»ን ይክፈቱ።",
             )}
           </p>
           <LinkButton href="/shop" variant="secondary">
@@ -141,54 +137,82 @@ export default async function MyPassportsPage({
   const [{ t, locale }, query] = await Promise.all([getT(), searchParams]);
   const wallet = typeof query.wallet === "string" ? query.wallet.trim() : "";
   const parsed = addressSchema.safeParse(wallet);
+  let sharedWallet: string | undefined;
+  try {
+    sharedWallet = walletAddress("buyer");
+  } catch {
+    // Personal wallets and manual lookup also work without a shared buyer.
+  }
   return (
     <main className="holdings-page stack">
       <header className="stack">
         <h1>{t("passports")}</h1>
         <p>
           {t(
-            "Connect your wallet or enter its public address to see the craft passports it holds.",
-            "በቦርሳዎ ያሉትን የእጅ ሥራ ፓስፖርቶች ለማየት ቦርሳዎን ያገናኙ ወይም ይፋዊ አድራሻውን ያስገቡ።",
+            "Your wallet holds the passports you buy. Choose the wallet you used at checkout.",
+            "የገዟቸው ዕቃዎች ፓስፖርቶች በቦርሳዎ ይገኛሉ። ለግዢ የተጠቀሙበትን ቦርሳ ይምረጡ።",
           )}
         </p>
       </header>
       <div className="holdings-tools stack">
-        <ConnectHoldingsWallet locale={locale} />
-        <form className="holdings-form" method="get" action="/me">
-          <Input
-            key={wallet}
-            id="wallet"
-            name="wallet"
-            label={t("Public wallet address", "የቦርሳው ይፋዊ አድራሻ")}
-            className="mono"
-            defaultValue={wallet.slice(0, 44)}
-            maxLength={44}
-            autoCapitalize="none"
-            spellCheck={false}
-            required
-            error={
-              query.wallet !== undefined && !parsed.success
-                ? t(
-                    "Enter a valid Solana wallet address.",
-                    "ትክክለኛ የሶላና ቦርሳ አድራሻ ያስገቡ።",
-                  )
-                : undefined
-            }
-          />
-          <Button type="submit" variant="secondary">
-            {t("Find passports", "ፓስፖርቶችን ፈልግ")}
-          </Button>
-        </form>
+        <div className="actions">
+          <ConnectHoldingsWallet locale={locale} />
+          {sharedWallet && (
+            <LinkButton variant="secondary" href={"/me?wallet=" + sharedWallet}>
+              {t("Open the shared practice wallet", "የጋራውን የሙከራ ቦርሳ ይክፈቱ")}
+            </LinkButton>
+          )}
+        </div>
+        <details open={query.wallet !== undefined && !parsed.success}>
+          <summary>
+            {t("Look up a wallet by its address", "ቦርሳውን በአድራሻው ይፈልጉ")}
+          </summary>
+          <form className="holdings-form" method="get" action="/me">
+            <Input
+              key={wallet}
+              id="wallet"
+              name="wallet"
+              label={t("Public wallet address", "የቦርሳው ይፋዊ አድራሻ")}
+              className="mono"
+              defaultValue={wallet.slice(0, 44)}
+              maxLength={44}
+              autoCapitalize="none"
+              spellCheck={false}
+              required
+              error={
+                query.wallet !== undefined && !parsed.success
+                  ? t(
+                      "Enter a valid Solana wallet address.",
+                      "ትክክለኛ የሶላና ቦርሳ አድራሻ ያስገቡ።",
+                    )
+                  : undefined
+              }
+            />
+            <Button type="submit" variant="secondary">
+              {t("Find passports", "ፓስፖርቶችን ፈልግ")}
+            </Button>
+          </form>
+        </details>
       </div>
       {parsed.success && (
-        <Suspense
-          key={parsed.data}
-          fallback={
-            <Skeleton label={t("Looking up passports", "ፓስፖርቶችን በመፈለግ ላይ")} />
-          }
-        >
-          <Holdings wallet={parsed.data} locale={locale} />
-        </Suspense>
+        <section className="stack">
+          <h2>
+            {parsed.data === sharedWallet
+              ? t(
+                  "Passports in the shared practice wallet",
+                  "በጋራው የሙከራ ቦርሳ ያሉ ፓስፖርቶች",
+                )
+              : t("Passports in this wallet", "በዚህ ቦርሳ ያሉ ፓስፖርቶች")}
+          </h2>
+          <Suspense
+            key={parsed.data}
+            fallback={
+              <Skeleton label={t("Looking up passports", "ፓስፖርቶችን በመፈለግ ላይ")} />
+            }
+          >
+            <Holdings wallet={parsed.data} locale={locale} />
+          </Suspense>
+        </section>
       )}
     </main>
   );

@@ -33,7 +33,7 @@ export function CoopGate({ locale }: { locale: Locale }) {
                   "ብዙ ሙከራዎች ተደርገዋል። ከአንድ ሰዓት በኋላ ይሞክሩ።",
                 )
               : t(
-                  "The console could not be opened. Try again.",
+                  "We couldn’t open your cooperative’s page. Try again.",
                   "የማኅበሩ ገጽ ሊከፈት አልቻለም። እንደገና ይሞክሩ።",
                 ),
         );
@@ -56,6 +56,12 @@ export function CoopGate({ locale }: { locale: Locale }) {
         void submit(event);
       }}
     >
+      <p>
+        {t(
+          "Enter the access code from your cooperative.",
+          "ከማኅበርዎ ያገኙትን የመግቢያ ኮድ ያስገቡ።",
+        )}
+      </p>
       <Input
         id="coop-code"
         name="code"
@@ -66,9 +72,7 @@ export function CoopGate({ locale }: { locale: Locale }) {
         label={t("Access code", "የመግቢያ ኮድ")}
       />
       <Button type="submit" disabled={pending}>
-        {pending
-          ? t("Checking code…", "ኮዱን እያጣራ…")
-          : t("Open console", "የማኅበሩን ገጽ ክፈት")}
+        {pending ? t("Checking code…", "ኮዱን እያጣራ…") : t("Sign in", "ይግቡ")}
       </Button>
       <p role="status">{message}</p>
     </form>

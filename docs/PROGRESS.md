@@ -4,12 +4,12 @@
 - [x] Phase 1. Scaffold, tooling, CI, security baseline — `chore: scaffold foundation`
 - [x] Phase 2. Design system, app shell, bilingual i18n — `feat: design system and shell`
 - [x] Phase 3. Domain model, canonical hashing, store, seed data — `feat: domain model, store and seed`
-- [ ] Phase 4. Solana layer and Devnet provisioning — `feat: solana passport layer`
-- [ ] Phase 5. Verification engine, API, purchase flow, security — `feat: verification engine and api`
+- [x] Phase 4. Solana layer and Devnet provisioning — `feat: solana passport layer`
+- [x] Phase 5. Verification engine, API, purchase flow, security — `feat: verification engine and api`
 - [x] Phase 6. Public Passport page and QR scanner — `feat: passport page and scanner`
-- [ ] Phase 7. Cooperative Console — `feat: cooperative console`
-- [ ] Phase 8. Shop, purchase, My Passports — `feat: shop, purchase and my passports`
-- [ ] Phase 9. Deploy to Vercel (get a live URL early) — `chore: production deployment`
+- [x] Phase 7. Cooperative Console — `feat: cooperative console`
+- [x] Phase 8. Shop, purchase, My Passports — `feat: shop, purchase and my passports`
+- [x] Phase 9. Deploy to Vercel (get a live URL early) — `chore: production deployment`
 - [ ] Phase 10. Polish, home page, accessibility, performance — `feat: home, polish and accessibility`
 - [ ] Phase 11. QA, hardening, security review — `test: qa and hardening`
 - [ ] Phase 12. Submission pack — `docs: submission pack`
@@ -45,9 +45,21 @@
 
 - 2026-11-28 · Phase 13 · `ebeedb5` · Final audit performed. Clean public clone, 154 local tests, 36 default browser passes, 32 public bilingual views, repository and client secret scans. The permanent Git-connected Vercel deployment serves both signed stories using free Upstash and passed all 12 readiness probes. A real mobile registration stopped at INSUFFICIENT_FUNDS. Both Devnet transactions and the mobile Lighthouse 95 target remain outstanding. See FINAL_REPORT.md.
 
+### Shopper and maker interface follow-up
+
+On 28 November the revised site passed the local production build, 156 unit tests and both secret scans. Desktop English and 360px Amharic passed the accessibility checks. The default browser run passed 34 checks, with ten opt-in cases skipped in that run. A separate funded Pixel run on the revised build registered a local practice craft, scanned it, bought it, opened its receipt and found the passport under My Passports. A temporary connection failure during checkout recovered with the same signed payment. The local test used a separate catalog and paid 0.04 test SOL. [Mobile test payment](https://explorer.solana.com/tx/4EW8mVfzoehu984biX86eq6RAB7rnWRJRFpZ9wNTnFiVgWDVdZn5wY2aH36Wsh31gB2Gj9SdggEiSjWUBhT49PKs?cluster=devnet)
+
+The revised local build using the public catalog also passed all fourteen strict smoke checks with the deployed site's permanent origin. Publishing these interface changes is pending the owner's Git push and deployment.
+
 ## Transaction links
 
-No confirmed Devnet registration, purchase or delivery signature is available. See [funding instructions](BLOCKERS.md#devnet-funding).
+Confirmed on 28 November 2026 against the permanent production origin.
+
+- The cooperative received [0.5 test SOL](https://explorer.solana.com/tx/XijguE4XaHj5idaH7SG9r74EbfTR3z5vEeRtMTwjDqF9KoEU3wNTfddc2DufkE3J5BavPqPPrdSnayLCAaqoD4K?cluster=devnet). It funded the practice buyer, the unregistered example issuer and the treasury. [Funding transfer](https://explorer.solana.com/tx/MKePkXR9JTUs5WifsoLM35j3qsPsZAZECTTwywzraYZ91zhmozoJTfRyqU2V39EPS2VEhr32utARFoMMXHi3dMH?cluster=devnet)
+- The cooperative registered the original sample scarf. The production verifier returned four passes and the cooperative as owner. [Registration](https://explorer.solana.com/tx/vSxkssXrSETpUhTfQDcBmws2bXUroLFPYkkBsiykLLQi9rQGFrWhUEKLLDpvM4e3VuVsPTfZubwYzU5nEooJver?cluster=devnet) · [Sample passport](https://tibeb-passport.vercel.app/p/79UvSYBjWr1x5SHsGwH7XwQTDZz8vsq4tFGTapK1EQbA)
+- The separately registered lookalike failed the verified-cooperative check. [Registration](https://explorer.solana.com/tx/2LfnTx8vm2u5ShYbk5mEGxMxvhkRQXtDwUJZ2biEsg7cKykdeAMEfYD5wssXWaoFCHx7ZCrf6SxgYcGx5Mw7tycX?cluster=devnet) · [Lookalike passport](https://tibeb-passport.vercel.app/p/29FhPo3vAcX6GdegrqdeWhfZfb46bJFaypfAUDuKFzgw)
+- A purchase of the separate practice scarf settled at 08:39 UTC. The cooperative received 0.076 test SOL and Tibeb received 0.004 test SOL. The live receipt and buyer’s holdings confirmed delivery. The original remained in the shop. [Payment and transfer](https://explorer.solana.com/tx/25Xk85738CwDKB1Hj3ZoqbgVqpiyEZz8TVDsZ52pcf8k9GJckUKS4Nbw3hj5APKuHmtC3kM3RqYD8ssDYRVpttui?cluster=devnet) · [Receipt](https://tibeb-passport.vercel.app/receipt/25Xk85738CwDKB1Hj3ZoqbgVqpiyEZz8TVDsZ52pcf8k9GJckUKS4Nbw3hj5APKuHmtC3kM3RqYD8ssDYRVpttui) · [Buyer’s passports](https://tibeb-passport.vercel.app/me?wallet=5w4CQ2osRV2ZaohCXREHEi17MAUUpxUjP55CQKjHsRmb)
+- The deployed version’s strict smoke test passed all fourteen checks, including the genuine and lookalike passports. The confirmed public catalog was exported from the shared store and checked against Devnet.
 
 ## Live URLs
 

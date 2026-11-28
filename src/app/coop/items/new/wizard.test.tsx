@@ -23,14 +23,14 @@ it("restores the saved step on reload and requires renewed consent after a maker
   );
   fireEvent.click(screen.getByRole("checkbox"));
   fireEvent.click(screen.getByRole("button", { name: "Continue" }));
-  expect(screen.getByLabelText("Craft title")).toBeTruthy();
+  expect(screen.getByLabelText("Name of the craft")).toBeTruthy();
   const saved = JSON.parse(localStorage.getItem(draftStorage) ?? "{}") as {
     step: number;
   };
   expect(saved.step).toBe(1);
   first.unmount();
   mount();
-  expect(screen.getByLabelText("Craft title")).toBeTruthy();
+  expect(screen.getByLabelText("Name of the craft")).toBeTruthy();
   fireEvent.click(screen.getByRole("button", { name: "Back" }));
   fireEvent.change(screen.getByLabelText("Maker", { selector: "select" }), {
     target: { value: "new" },

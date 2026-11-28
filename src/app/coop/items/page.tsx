@@ -37,12 +37,12 @@ export default async function ItemsDashboard() {
       <div className="coop-title">
         <div>
           <Link prefetch={false} className="coop-back" href="/coop">
-            {t("Cooperative Console", "የማኅበሩ ገጽ")}
+            {t("For makers", "ለባለሙያዎች")}
           </Link>
-          <h1>{t("Craft register", "የእጅ ሥራ መዝገብ")}</h1>
+          <h1>{t("Our crafts", "የማኅበሩ ሥራዎች")}</h1>
         </div>
         <LinkButton href="/coop/items/new">
-          {t("Register a craft", "የእጅ ሥራ መዝግብ")}
+          {t("Create a passport", "ፓስፖርት ይፍጠሩ")}
         </LinkButton>
       </div>
       {coop && (
@@ -67,7 +67,7 @@ export default async function ItemsDashboard() {
         </section>
       )}
       <section className="coop-register">
-        <h2>{t("Registered crafts", "የተመዘገቡ የእጅ ሥራዎች")}</h2>
+        <h2>{t("Crafts and drafts", "ሥራዎችና ረቂቆች")}</h2>
         {items.length && coop ? (
           <ul>
             {items.map((item) => (
@@ -103,8 +103,8 @@ export default async function ItemsDashboard() {
         ) : (
           <p>
             {t(
-              "Your first craft will appear here when you start a registration.",
-              "ምዝገባውን ሲጀምሩ የመጀመሪያ የእጅ ሥራዎ እዚህ ይታያል።",
+              "Choose “Create a passport” to add your first craft.",
+              "የመጀመሪያውን ሥራ ለማከል «ፓስፖርት ይፍጠሩ» ይምረጡ።",
             )}
           </p>
         )}

@@ -21,12 +21,12 @@ export default async function ConsoleItemPage({
         <h1>{t("Craft not found", "የእጅ ሥራው አልተገኘም")}</h1>
         <p>
           {t(
-            "Open your cooperative’s register to find the item.",
+            "Return to your cooperative’s list and choose the craft you want.",
             "ሥራውን ለማግኘት የማኅበርዎን መዝገብ ይክፈቱ።",
           )}
         </p>
         <LinkButton href="/coop/items">
-          {t("Open register", "መዝገቡን ክፈት")}
+          {t("View our crafts", "የማኅበሩን ሥራዎች ይመልከቱ")}
         </LinkButton>
       </main>
     );
@@ -36,7 +36,7 @@ export default async function ConsoleItemPage({
   return (
     <main className="coop-main">
       <Link prefetch={false} className="coop-back" href="/coop/items">
-        {t("Craft register", "የእጅ ሥራ መዝገብ")}
+        {t("Our crafts", "የማኅበሩ ሥራዎች")}
       </Link>
       <div className="coop-title">
         <h1>{item.title[locale] ?? item.title.en}</h1>
@@ -77,12 +77,12 @@ export default async function ConsoleItemPage({
         <p>{item.story[locale] ?? item.story.en}</p>
       </section>
       <section className="coop-details">
-        <h2>{t("Passport and hang tag", "ፓስፖርትና መለያ")}</h2>
+        <h2>{t("Passport and craft tag", "ፓስፖርትና የዕቃ መለያ")}</h2>
         {status === "draft" && (
           <p>
             {t(
-              "This draft has no confirmed Devnet registration. Reopen the saved form in the browser where you started it to retry.",
-              "ይህ ረቂቅ በዴቭኔት ላይ የተረጋገጠ ምዝገባ የለውም። የተቀመጠውን ቅጽ በጀመሩበት አሳሽ እንደገና ይክፈቱና ይሞክሩ።",
+              "This craft is still a draft. Its passport and printable tag are not ready yet.",
+              "ይህ የእጅ ሥራ ገና ረቂቅ ነው። ፓስፖርቱና የሚታተመው መለያ ገና አልተዘጋጁም።",
             )}
           </p>
         )}
@@ -102,22 +102,26 @@ export default async function ConsoleItemPage({
           )}
           {recorded && (
             <LinkButton href={`/coop/items/${item.id}/tag`} variant="secondary">
-              {t("Open hang tag", "መለያውን ክፈት")}
+              {t("View and print tag", "መለያውን ይመልከቱና ያትሙ")}
             </LinkButton>
           )}
           {status === "draft" && (
             <LinkButton href="/coop/items/new">
-              {t("Open registration form", "የምዝገባ ቅጽ ክፈት")}
+              {t("Open the passport form", "የፓስፖርት ቅጹን ይክፈቱ")}
             </LinkButton>
           )}
         </div>
-        {item.mintSignature && (
-          <a className="coop-back" href={explorerTx(item.mintSignature)}>
-            {t("View registration transaction", "የምዝገባውን ግብይት ተመልከት")}
-          </a>
-        )}
         {item.assetAddress && (
-          <AddressChip address={item.assetAddress} locale={locale} />
+          <details className="coop-record">
+            <summary>{t("Passport record", "የፓስፖርት መዝገብ")}</summary>
+            <p>{t("Passport number", "የፓስፖርት ቁጥር")}</p>
+            <AddressChip address={item.assetAddress} locale={locale} />
+            {item.mintSignature && (
+              <a className="coop-back" href={explorerTx(item.mintSignature)}>
+                {t("View the public record", "ይፋዊውን መዝገብ ይመልከቱ")}
+              </a>
+            )}
+          </details>
         )}
       </section>
       {(status === "recorded" || item.listed) &&

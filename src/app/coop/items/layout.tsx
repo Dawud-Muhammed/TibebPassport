@@ -17,7 +17,7 @@ export default async function ProtectedItems({
       {open && (
         <aside
           className="coop-notice"
-          aria-label={t("Console access", "የማኅበሩ መግቢያ")}
+          aria-label={t("Practice cooperative", "የሙከራ ማኅበር")}
         >
           <DemoBanner locale={locale} />
         </aside>

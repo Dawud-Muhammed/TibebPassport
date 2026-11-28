@@ -51,21 +51,33 @@ function DraftWizard({ makers, fallback }: Props) {
   const [storageIssue, setStorageIssue] = useState(false);
   const photoJob = useRef(0),
     sending = useRef(false);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const previousStep = useRef(d.step);
+  useEffect(() => {
+    if (previousStep.current !== d.step) heading.current?.focus();
+    previousStep.current = d.step;
+  }, [d.step]);
   const steps = [
     t("Maker", "ባለሙያ"),
     t("Craft", "የእጅ ሥራ"),
     t("Story", "ታሪክ"),
-    t("Review and vouch", "ይከልሱና ይመስክሩ"),
+    t("Review", "ይከልሱ"),
+  ];
+  const questions = [
+    t("Who made this craft?", "ይህን የእጅ ሥራ ማን ሠራው?"),
+    t("What did they make?", "ምን ሠሩ?"),
+    t("What’s the maker’s story?", "የባለሙያው ታሪክ ምንድን ነው?"),
+    t("Is everything correct?", "ያስገቡት መረጃ ትክክል ነው?"),
   ];
   const labels: Partial<Record<DraftField, string>> = {
     firstName: t("First name", "ስም"),
     years: t("Years of practice", "የሙያ ልምድ በዓመት"),
     region: t("Region", "ክልል"),
-    title: t("Craft title", "የዕቃው ስም"),
-    category: t("Category", "ዓይነት"),
+    title: t("Name of the craft", "የዕቃው ስም"),
+    category: t("Type of craft", "የእጅ ሥራው ዓይነት"),
     materials: t("Materials", "ግብዓቶች"),
     hours: t("Hours to make", "የሥራ ሰዓት"),
-    price: t("Price in ETB", "ዋጋ በብር"),
+    price: t("Price in birr", "ዋጋ በብር"),
     english: t("English story", "ታሪክ በእንግሊዝኛ"),
     amharic: t("Amharic story (optional)", "ታሪክ በአማርኛ (አማራጭ)"),
   };
@@ -85,9 +97,12 @@ function DraftWizard({ makers, fallback }: Props) {
     ...(d.amharic.trim() ? { am: d.amharic.trim() } : {}),
   };
   const progressLabels = {
-    signing: t("Signing as the cooperative", "ማኅበሩ በመፈረም ላይ"),
-    recording: t("Recording on Solana", "በሶላና ላይ በመመዝገብ ላይ"),
-    confirming: t("Confirming", "በማረጋገጥ ላይ"),
+    signing: t("Adding the cooperative’s approval", "የማኅበሩን ማረጋገጫ በማከል ላይ"),
+    recording: t("Creating the passport", "ፓስፖርቱን በመፍጠር ላይ"),
+    confirming: t(
+      "Checking that the passport is ready",
+      "ፓስፖርቱ መዘጋጀቱን በማረጋገጥ ላይ",
+    ),
   };
 
   useEffect(() => {
@@ -118,8 +133,8 @@ function DraftWizard({ makers, fallback }: Props) {
       );
     if (field === "vouch")
       return t(
-        "Confirm the cooperative’s statement before submitting.",
-        "ከመላክዎ በፊት የማኅበሩን ምስክርነት ያረጋግጡ።",
+        "Confirm who made this craft before creating its passport.",
+        "ፓስፖርቱን ከመፍጠርዎ በፊት ዕቃውን ማን እንደሠራው ያረጋግጡ።",
       );
     if (field === "photo")
       return t(
@@ -213,26 +228,26 @@ function DraftWizard({ makers, fallback }: Props) {
         cause instanceof RegistrationError ? cause.code : "SERVICE_UNAVAILABLE";
       const messages: Record<string, string> = {
         INSUFFICIENT_FUNDS: t(
-          "The cooperative wallet needs Devnet test SOL. Fund it, then retry this draft.",
-          "የማኅበሩ ቦርሳ የዴቭኔት ሙከራ SOL ያስፈልገዋል። ከሞሉት በኋላ ይህንን ረቂቅ እንደገና ይላኩ።",
+          "Your cooperative needs more test money to create this passport. Ask the person who manages the cooperative to add some, then try again.",
+          "ይህን ፓስፖርት ለመፍጠር ማኅበርዎ ተጨማሪ የሙከራ ገንዘብ ያስፈልገዋል። ኃላፊው እንዲጨምሩ ይጠይቁና እንደገና ይሞክሩ።",
         ),
         MINT_LIMIT: t(
-          "The registration limit has been reached. Keep this draft and retry after the limit resets.",
+          "Too many passports have been requested. Keep this draft and try again later.",
           "የምዝገባ ገደቡ ደርሷል። ረቂቁን አስቀምጠው ገደቡ ሲነሳ ይሞክሩ።",
         ),
         ACCESS_REQUIRED: t(
-          "Your cooperative session has expired. Open the console to sign in, then retry.",
+          "Sign in to your cooperative again, then return to this draft.",
           "የማኅበሩ መግቢያ ጊዜ አልቋል። ወደ ማኅበሩ ገጽ ይግቡና እንደገና ይሞክሩ።",
         ),
         REGISTRATION_CONFLICT: t(
-          "This ID already belongs to a different draft. Open the item dashboard before starting again.",
-          "ይህ መለያ ለሌላ ረቂቅ ተይዟል። እንደገና ከመጀመርዎ በፊት የዕቃዎችን ገጽ ይክፈቱ።",
+          "This craft has different saved details. Check “Our crafts” before starting again.",
+          "የተቀመጠው የዕቃው መረጃ የተለየ ነው። እንደገና ከመጀመርዎ በፊት «የማኅበሩ ሥራዎች»ን ይመልከቱ።",
         ),
       };
       setNotice(
         messages[code] ??
           t(
-            "Registration could not be confirmed. Retry this draft to check the same passport.",
+            "We couldn’t confirm the passport. Try this draft again to check whether it was created.",
             "ምዝገባው አልተረጋገጠም። ያንኑ ፓስፖርት ለማረጋገጥ ይህንኑ ረቂቅ እንደገና ይላኩ።",
           ),
       );
@@ -250,7 +265,9 @@ function DraftWizard({ makers, fallback }: Props) {
         }}
         className="registration-form stack"
       >
-        <h2>{steps[d.step]}</h2>
+        <h2 ref={heading} tabIndex={-1}>
+          {questions[d.step]}
+        </h2>
         {d.step === 0 && (
           <>
             <Select
@@ -326,8 +343,8 @@ function DraftWizard({ makers, fallback }: Props) {
               type="file"
               accept="image/jpeg,image/png,image/webp"
               hint={t(
-                "JPEG, PNG or WebP. We resize it for the passport.",
-                "JPEG፣ PNG ወይም WebP። ለፓስፖርቱ ሲባል መጠኑ ይቀነሳል።",
+                "Choose a photo under 20 MB, or use the sample picture below.",
+                "ከ20 ሜጋባይት ያነሰ ፎቶ ይምረጡ ወይም ከታች ያለውን የናሙና ስዕል ይጠቀሙ።",
               )}
               onChange={(e) => {
                 void photo(e.target.files?.[0]);
@@ -348,10 +365,7 @@ function DraftWizard({ makers, fallback }: Props) {
                   height={200}
                 />
                 <figcaption role="status">
-                  {t(
-                    `Photo ready · ${Math.ceil((d.photo.data.length * 0.75) / 1000)} KB`,
-                    `ፎቶው ዝግጁ ነው · ${Math.ceil((d.photo.data.length * 0.75) / 1000)} ኪሎባይት`,
-                  )}
+                  {t("Photo ready", "ፎቶው ዝግጁ ነው")}
                 </figcaption>
               </figure>
             )}
@@ -373,7 +387,10 @@ function DraftWizard({ makers, fallback }: Props) {
             <Textarea
               id="english"
               label={labels.english!}
-              hint={t("How did you learn this craft?", "ይህን ሙያ እንዴት ተማሩ?")}
+              hint={t(
+                "Tell shoppers how the maker learned this craft or how they made this piece.",
+                "ባለሙያው ይህን ሙያ እንዴት እንደተማሩ ወይም ይህን ዕቃ እንዴት እንደሠሩ ለገዢዎች ይጻፉ።",
+              )}
               maxLength={1200}
               value={d.english}
               onChange={(e) => update("english", e.target.value)}
@@ -412,6 +429,8 @@ function DraftWizard({ makers, fallback }: Props) {
                 [labels.materials, d.materials],
                 [labels.hours, d.hours],
                 [labels.price, d.price],
+                [labels.english, d.english],
+                ...(d.amharic ? [[labels.amharic, d.amharic]] : []),
               ].map(([label, value]) => (
                 <div key={label}>
                   <dt>{label}</dt>
@@ -433,7 +452,10 @@ function DraftWizard({ makers, fallback }: Props) {
                 disabled={d.locked}
                 onChange={(e) => update("vouch", e.target.checked)}
               />
-              {t("I confirm this vouch.", "ይህን ምስክርነት አረጋግጣለሁ።")}
+              {t(
+                "I confirm this on behalf of our cooperative.",
+                "ይህንን በማኅበራችን ስም አረጋግጣለሁ።",
+              )}
             </label>
             {error("vouch") && <p role="alert">{error("vouch")}</p>}
           </>
@@ -458,14 +480,16 @@ function DraftWizard({ makers, fallback }: Props) {
           )}
           <Button type="submit" disabled={!!phase || busyPhoto}>
             {d.step === 3
-              ? t("Vouch and record on Solana", "ይመስክሩና በሶላና ላይ ይመዝግቡ")
+              ? d.locked && !phase
+                ? t("Try again", "እንደገና ይሞክሩ")
+                : t("Create passport", "ፓስፖርት ይፍጠሩ")
               : t("Continue", "ቀጥል")}
           </Button>
         </div>
         {d.locked && !phase && (
           <div className="actions">
             <Link href="/coop/items" prefetch={false}>
-              {t("Open item dashboard", "የዕቃዎችን ገጽ ክፈት")}
+              {t("View our crafts", "የማኅበሩን ሥራዎች ይመልከቱ")}
             </Link>
             <Button
               variant="quiet"

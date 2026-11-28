@@ -17,9 +17,9 @@ it("prints a self-contained tag with the full claim and a deterministic woven bo
   expect(svg).toContain(honestClaims.en);
   expect(svg).toContain(data.url);
   expect(svg).toContain('aria-label="1111111…1111111"');
-  expect(svg).toContain('aria-label="Sample data · Solana Devnet"');
+  expect(svg).toContain('aria-label="Sample data · Practice passport"');
   expect(createHash("sha256").update(svg).digest("hex")).toMatchInlineSnapshot(
-    `"59eda965cc25bf6ebc4d22aef29828d1ff9d89173a3daed0530e86913c78dc3b"`,
+    `"33e36df62eebbbcab7064091bbef323beb090becaf902488ee5973ae70562e7b"`,
   );
   const am = await hangTagSvg({ ...data, locale: "am", title: 'ሻርፕ < & "' });
   expect(am).toContain(honestClaims.am);

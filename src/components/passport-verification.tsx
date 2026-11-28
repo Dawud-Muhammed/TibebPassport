@@ -12,7 +12,7 @@ export function PassportLoading({ locale }: { locale: Locale }) {
   const { t } = translator(locale);
   return (
     <div className="passport-loading">
-      <p>{t("Checking this passport on Solana…", "ይህ ፓስፖርት በሶላና እየተጣራ ነው…")}</p>
+      <p>{t("Checking this passport…", "ይህ ፓስፖርት እየተጣራ ነው…")}</p>
       <Skeleton label={t("Waiting for live checks", "የቀጥታ ማጣራትን በመጠበቅ ላይ")} />
     </div>
   );
@@ -36,10 +36,13 @@ export function PassportVerdict({
           `ምስክርነት የሰጠው፦ ${cooperative ?? report.proof.issuerWallet}`,
         )
       : verdict === "unavailable"
-        ? t("Can't reach Solana right now", "በአሁኑ ጊዜ ሶላናን ማግኘት አልተቻለም")
+        ? t(
+            "We can’t check this passport right now",
+            "አሁን ይህን ፓስፖርት ማጣራት አልተቻለም",
+          )
         : t(
-            "Unverified: do not rely on this record",
-            "አልተረጋገጠም፤ በዚህ መዝገብ አይተማመኑ",
+            "We couldn’t verify this passport. Read the checks below before relying on its story.",
+            "ይህን ፓስፖርት ማረጋገጥ አልተቻለም። በታሪኩ ከመታመንዎ በፊት ከታች ያሉትን ማጣራቶች ያንብቡ።",
           );
   return (
     <div className={`passport-verdict verdict-${verdict}`} role="status">
@@ -64,10 +67,16 @@ export function PassportVerdict({
 }
 
 const names = {
-  asset_on_chain: ["Passport record", "የፓስፖርት መዝገብ"],
-  issuer_verified: ["Cooperative identity", "የማኅበሩ ማንነት"],
-  story_untampered: ["Published story", "የታተመ ታሪክ"],
-  vouch_signature: ["Cooperative signature", "የማኅበሩ ፊርማ"],
+  asset_on_chain: ["Is the passport registered?", "ፓስፖርቱ ተመዝግቧል?"],
+  issuer_verified: ["Does Tibeb know this cooperative?", "ጥበብ ይህን ማኅበር ያውቀዋል?"],
+  story_untampered: [
+    "Does the story match the original?",
+    "ታሪኩ ከዋናው ጋር ይመሳሰላል?",
+  ],
+  vouch_signature: [
+    "Did the cooperative sign this story?",
+    "ማኅበሩ ይህን ታሪክ ፈርሟል?",
+  ],
 } as const;
 function Proof({
   id,
@@ -90,7 +99,7 @@ function Proof({
             <AddressChip address={report.address} locale={locale} />
             {proof.mintSignature && (
               <a href={explorerTx(proof.mintSignature)}>
-                {t("Registration transaction", "የምዝገባ ግብይት")}
+                {t("View the registration", "ምዝገባውን ይመልከቱ")}
               </a>
             )}
           </>
@@ -99,7 +108,10 @@ function Proof({
           <>
             {proof.collectionAddress && (
               <CopyField
-                label={t("Collection address", "የስብስብ አድራሻ")}
+                label={t(
+                  "Cooperative’s passport collection",
+                  "የማኅበሩ የፓስፖርት ስብስብ",
+                )}
                 value={proof.collectionAddress}
                 locale={locale}
               />
@@ -113,12 +125,18 @@ function Proof({
         )}
         {id === "story_untampered" && (
           <div className="passport-digests">
+            <p>
+              {t(
+                "The two codes match when the published story is the same as the original.",
+                "የታተመው ታሪክ ከዋናው ጋር አንድ ሲሆን ሁለቱ ኮዶች ይመሳሰላሉ።",
+              )}
+            </p>
             <div>
-              <strong>{t("Recorded digest", "የተመዘገበ የጽሑፍ አሻራ")}</strong>
+              <strong>{t("Original story code", "የዋናው ታሪክ ኮድ")}</strong>
               <code>{proof.storedHash ?? empty}</code>
             </div>
             <div>
-              <strong>{t("Recomputed digest", "ዳግመኛ የተሰላ አሻራ")}</strong>
+              <strong>{t("Published story code", "የታተመው ታሪክ ኮድ")}</strong>
               <code>{proof.computedHash ?? empty}</code>
             </div>
           </div>
@@ -135,21 +153,14 @@ function Proof({
           ))}
         {proof.metadataUri && (
           <a href={proof.metadataUri}>
-            {t("Open raw metadata", "ጥሬ መረጃውን ክፈት")}
+            {t("Open the original story file", "የመጀመሪያውን የታሪክ ፋይል ይክፈቱ")}
           </a>
         )}
-        <h3>{t("Verify it yourself", "እራስዎ ያረጋግጡ")}</h3>
-        <p>
-          {t(
-            "Open the asset on Devnet. Compare its owner, collection and story digest with the values here.",
-            "በዴቭኔት ላይ መዝገቡን ይክፈቱ። ባለቤቱን፣ ስብስቡንና የታሪኩን አሻራ እዚህ ከሚታዩት ጋር ያነጻጽሩ።",
-          )}
-        </p>
         <a href={explorerAddress(report.address)}>
-          {t("View in Solana Explorer", "በሶላና ኤክስፕሎረር ተመልከት")}
+          {t("View the public record on Solana", "ይፋዊውን መዝገብ በሶላና ይመልከቱ")}
         </a>
         <a href={coreExplorer(report.address)}>
-          {t("Inspect Core attributes", "የኮር ባሕሪያትን መርምር")}
+          {t("View passport details on Metaplex", "የፓስፖርቱን ዝርዝር በሜታፕሌክስ ይመልከቱ")}
         </a>
       </div>
     </ProofDrawer>

@@ -176,6 +176,9 @@
   font-size: 0.9rem;
   word-break: break-all;
 }
+.passport-digests > p {
+  grid-column: 1 / -1;
+}
 .passport-history {
   margin: 1rem 0 0;
   padding-inline-start: 1.2rem;

@@ -6,7 +6,7 @@ export const honestClaims = {
 } satisfies Record<Locale, string>;
 
 const en = {
-  scan: "Scan", shop: "Shop", cooperative: "Cooperative", how: "How it works",
+  scan: "Scan a tag", shop: "Shop", cooperative: "For makers", how: "How it works",
   passports: "My Passports", about: "About", home: "Tibeb Passport home",
   navigation: "Main navigation", quickNavigation: "Quick navigation", footerNavigation: "More pages",
   skip: "Skip to content", language: "Language", claim: honestClaims.en,
@@ -14,7 +14,7 @@ const en = {
 };
 export type MessageKey = keyof typeof en;
 const am: Record<MessageKey, string> = {
-  scan: "ቃኝ", shop: "ገበያ", cooperative: "ማኅበር", how: "አሠራሩ",
+  scan: "መለያ ቃኝ", shop: "ገበያ", cooperative: "ለእጅ ሥራ ባለሙያዎች", how: "አሠራሩ",
   passports: "ፓስፖርቶቼ", about: "ስለ ጥበብ", home: "የጥበብ ፓስፖርት መነሻ",
   navigation: "ዋና ዳሰሳ", quickNavigation: "ፈጣን ዳሰሳ", footerNavigation: "ተጨማሪ ገጾች",
   skip: "ወደ ይዘቱ ይሂዱ", language: "ቋንቋ", claim: honestClaims.am,

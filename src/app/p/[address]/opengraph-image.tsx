@@ -21,8 +21,8 @@ export default async function PassportImage({
   const record = await passportRecord(address).catch(() => null);
   const seed = record ? hashStoryDocument(record.document) : sha256Hex(address);
   const tiles = weave(seed);
-  const title = record?.item.title.en ?? "Passport lookup";
-  const subtitle = record?.item.title.am ?? "የፓስፖርት ፍለጋ";
+  const title = record?.item.title.en ?? "Craft passport";
+  const subtitle = record?.item.title.am ?? "የእጅ ሥራ ፓስፖርት";
   const validAddress = addressSchema.safeParse(address).success;
   const [display, ethiopic] = await Promise.all([
     readFile(join(process.cwd(), "src/app/fonts/bricolage-og.woff")),
@@ -53,7 +53,7 @@ export default async function PassportImage({
         }}
       >
         <span>Tibeb Passport · ጥበብ</span>
-        <span style={{ fontSize: 22 }}>Solana Devnet · test money · የሙከራ ገንዘብ</span>
+        <span style={{ fontSize: 22 }}>Test money only · የሙከራ ገንዘብ ብቻ</span>
       </div>
       <div
         style={{

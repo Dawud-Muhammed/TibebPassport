@@ -121,8 +121,8 @@ export default function WalletList({
       ) {
         setMessage(
           t(
-            "Switch your wallet to Solana Devnet, then connect again.",
-            "በቦርሳዎ Solana Devnet ይምረጡና እንደገና ያገናኙ።",
+            "In your wallet settings, choose Solana Devnet, the practice network. Then connect again.",
+            "በቦርሳዎ ቅንብር ውስጥ የሙከራ አውታረ መረቡን Solana Devnet ይምረጡ። ከዚያም እንደገና ያገናኙ።",
           ),
         );
         return;
@@ -145,8 +145,8 @@ export default function WalletList({
       {wallets.length === 0 && (
         <p>
           {t(
-            "No wallet found. Open this page in a Solana wallet browser or enable its extension.",
-            "የገንዘብ ቦርሳ አልተገኘም። ገጹን በSolana ቦርሳ አሳሽ ይክፈቱ ወይም የአሳሹን ተጨማሪ ያብሩ።",
+            "We couldn’t find a wallet. On a phone, open this page inside your Solana wallet app. On a computer, turn on your wallet’s browser extension.",
+            "ቦርሳ አልተገኘም። በስልክዎ ይህን ገጽ በሶላና ቦርሳ መተግበሪያዎ ውስጥ ይክፈቱ። በኮምፒውተር የቦርሳዎን የአሳሽ ቅጥያ ያብሩ።",
           )}
         </p>
       )}

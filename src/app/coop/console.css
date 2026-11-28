@@ -101,6 +101,17 @@
   gap: 1rem;
   justify-items: start;
 }
+.coop-record summary {
+  min-height: 48px;
+  align-content: center;
+  color: var(--indigo);
+  cursor: pointer;
+  font-weight: 700;
+}
+.coop-record[open] {
+  display: grid;
+  gap: 0.5rem;
+}
 .coop-details dl {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

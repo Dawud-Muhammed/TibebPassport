@@ -63,7 +63,7 @@ it("shows the purchase action and links to the verified passport held by its iss
 });
 
 it.each([
-  ["transferred", { owner: asset }, true, "now held by another wallet"],
+  ["transferred", { owner: asset }, true, "Someone else now holds this passport"],
   ["unlisted", {}, false, "has not listed this scarf"],
   ["unverified", { verdict: "unverified" }, true, "could not be verified"],
   [
@@ -82,7 +82,7 @@ it.each([
     "offline",
     { verdict: "unavailable", owner: null },
     true,
-    "verification is unavailable",
+    "can’t check this passport",
   ],
 ] as const)(
   "hides checkout when %s",
@@ -101,7 +101,7 @@ it("keeps checkout closed when the verification service throws", async () => {
   vi.mocked(verifyPassport).mockRejectedValueOnce(new Error("offline"));
   await panel();
   expect(screen.queryByRole("button", { name: "Buy this scarf" })).toBeNull();
-  expect(screen.getByText(/verification is unavailable/)).toBeDefined();
+  expect(screen.getByText(/can’t check this passport/)).toBeDefined();
 });
 
 it("lets the buyer recheck a pending payment after ownership changes", async () => {

@@ -32,7 +32,7 @@ export function WalletChooser(props: WalletChooserProps) {
     </Suspense>
   ) : (
     <Button variant="secondary" onClick={() => setOpen(true)}>
-      {t("Connect wallet", "የገንዘብ ቦርሳ አገናኝ")}
+      {t("Connect my wallet", "ቦርሳዬን አገናኝ")}
     </Button>
   );
 }
