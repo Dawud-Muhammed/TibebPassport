@@ -19,6 +19,8 @@
     "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm scan:secrets && pnpm build && pnpm scan:secrets --client-only",
     "prepare": "simple-git-hooks",
     "admin:setup": "tsx scripts/demo-admin.ts",
+    "demo:fresh": "tsx --conditions=react-server --env-file-if-exists=.env.local scripts/fresh-demo.ts",
+    "demo:reset-live": "tsx scripts/reset-demo-store.ts",
     "keys": "tsx --conditions=react-server --env-file-if-exists=.env.local scripts/keys.ts",
     "fund": "tsx --conditions=react-server --env-file-if-exists=.env.local scripts/fund.ts",
     "seed": "tsx --conditions=react-server --env-file-if-exists=.env.local scripts/seed.ts",

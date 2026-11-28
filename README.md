@@ -18,19 +18,19 @@ On the home page, open **Explore in 3D** to turn a clay coffee pot, or **Watch t
 
 ## Birr marketplace trial
 
-The new storefront includes cooperative applications, reviewed craft listings with individual photos, a multi-cooperative cart, Chapa test checkout and delivery tracking. Existing Devnet sample passports are still available. The marketplace trial needs additional provider credentials. [Try the marketplace and connect the services](docs/MARKETPLACE.md) · [Set up the first administrator](docs/ADMIN_ACCESS.md).
+The new storefront includes cooperative applications, reviewed craft listings with individual photos, a multi-cooperative cart, Chapa test checkout and delivery tracking. The marketplace trial needs additional provider credentials. [Try the marketplace and connect the services](docs/MARKETPLACE.md) · [Set up the first administrator](docs/ADMIN_ACCESS.md).
 
 ## Try it in 2 minutes
 
-You can browse and read a maker’s story without an account. The maker, cooperative and scarf are **Sample data**. All purchases use free practice money.
+The public site’s database was reset on 28 November 2026 for a fresh recording. The home page and sample scarf page still show the built-in weaver’s story. The previous registrations, story documents and saved receipts were cleared from the live database. [Public site](https://tibeb-passport.vercel.app)
 
-1. Open the scarf and read who made it. The cooperative’s scarf passed all four checks. [Scarf passport](https://tibeb-passport.vercel.app/p/79UvSYBjWr1x5SHsGwH7XwQTDZz8vsq4tFGTapK1EQbA)
-2. Compare the lookalike. Its story has a signature, but the group that signed it is outside Tibeb’s list of verified cooperatives. [Lookalike passport](https://tibeb-passport.vercel.app/p/29FhPo3vAcX6GdegrqdeWhfZfb46bJFaypfAUDuKFzgw)
-3. To try buying, open the scarf in the shop and select **Buy this scarf**. Choose the shared practice wallet and confirm. Your receipt links to the passport and shows how the payment was shared. [Shop for the scarf](https://tibeb-passport.vercel.app/shop/entoto-cotton-netela)
+1. As a guest, open **Watch the film** or read the built-in scarf story. [Craft film](https://tibeb-passport.vercel.app/film) · [Sample scarf story](https://tibeb-passport.vercel.app/shop/entoto-cotton-netela)
+2. To record a new scarf, open **For makers → Try the practice workshop → View our crafts → Create a passport**. Select **Add a maker**. Once the passport is confirmed, choose **View and print tag**. [One-minute script and exact steps](docs/DEMO_SCRIPT.md)
+3. A shopper can scan that new tag without an account. To film a practice sale, list the new scarf, buy it with the shared practice wallet, and capture its receipt and **My Passports**.
 
-The original scarf was still for sale when checked on 28 November. A second scarf was used to confirm a purchase, so you can also inspect the result without buying. [Purchase receipt](https://tibeb-passport.vercel.app/receipt/25Xk85738CwDKB1Hj3ZoqbgVqpiyEZz8TVDsZ52pcf8k9GJckUKS4Nbw3hj5APKuHmtC3kM3RqYD8ssDYRVpttui) · [Practice buyer’s passports](https://tibeb-passport.vercel.app/me?wallet=5w4CQ2osRV2ZaohCXREHEi17MAUUpxUjP55CQKjHsRmb)
+The earlier rehearsal registered two samples and sold a separate scarf with test money. Its transactions remain public on Solana’s practice network. [Historical registration and payment evidence](docs/PROGRESS.md#transaction-links)
 
-| Public passport · Sample data | Manual scanner on mobile | Cooperative review · Sample data |
+| Earlier passport screenshot · Sample data | Manual scanner on mobile | Cooperative review · Sample data |
 | --- | --- | --- |
 | ![Staged sample passport with the actual verification status](docs/screens/maker-passport.webp) | ![Mobile scanner with a manual address field](docs/screens/scan-mobile.webp) | ![Cooperative reviewing a scarf before recording it](docs/screens/cooperative-review.webp) |
 

@@ -86,3 +86,9 @@ The local release includes the animated craft storefront, shared wood palette, d
 ## Workshop storefront and password-only demo · 28 November 2026
 
 The local release adds a workshop cover, an interactive jebena coffee pot and a three-chapter bilingual craft film. The new demo administrator signed in with a generated password and reached the review desk on a phone-sized screen while all Twilio settings were empty. The release passed 190 unit and integration tests, 54 desktop and phone browser cases and both secret scans. Ten opt-in browser cases were skipped. The presenter can publish this version after adding the generated credential to the production project. [Admin setup](ADMIN_ACCESS.md) · [Browser checks and previews](QA_REPORT.md#workshop-storefront-and-password-only-demo--28-november-2026)
+
+## Fresh submission recording · 28 November 2026
+
+At the operator’s request, the shared Production and Preview Upstash database was reset. The existing demo administrator profile was read back and compared with its pre-reset record. Exactly one user remained. Applications, sessions, audit entries and all public record groups were empty. Before the reset the database held one cooperative, two makers, six crafts, six stories and one receipt. The live health and admin login pages responded. The old metadata returned 404, the old receipt page reported an unavailable receipt, and the earlier buyer lookup returned zero passports. Historical Solana Explorer transactions remain available in the transaction log above.
+
+The isolated local recording site also opened with the exact admin profile and zero public records. The one-minute script now opens with the original Ethiopian Tourist Trading Enterprise question and follows a newly registered scarf. [Recording script](DEMO_SCRIPT.md) · [Repeat a reset](ADMIN_ACCESS.md#find-or-reset-the-live-demo-database)
