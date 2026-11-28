@@ -24,9 +24,9 @@ export function Header({ locale }: { locale: Locale }) {
     <a className="skip-link" href="#main-content">{t("skip")}</a>
     <TibebBand seed="b23a2bd69a1f" size="hairline" />
     <div className="site-header-inner">
-      <Link prefetch={false} href="/" aria-label={t("home")} className="brand-link">
+      <Link prefetch={false} href="/" className="brand-link">
         <WeaveMark />
-        <span>Tibeb Passport</span><span className="brand-ethiopic" lang="am">ጥበብ</span>
+        <span>Tibeb Passport</span><span className="brand-ethiopic" lang="am">ጥበብ</span><span className="tp-sr">{t("Home", "መነሻ")}</span>
       </Link>
       <nav aria-label={t("navigation")} className="desktop-nav">
         {primary.map(([href, key]) => <NavLink key={href} href={href}>{t(key)}</NavLink>)}

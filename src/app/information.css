@@ -1,0 +1,98 @@
+.info-page {
+  max-width: 72rem;
+}
+.info-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 2rem;
+}
+.info-intro,
+.info-lead {
+  padding-bottom: clamp(1.2rem, 4vw, 3rem);
+  border-bottom: 3px solid var(--ink);
+}
+.info-page h1,
+.info-page h2 {
+  margin: 0;
+}
+.info-intro p,
+.info-lead p {
+  font-size: var(--step-lead);
+  max-width: 44ch;
+  margin: 1rem 0 0;
+}
+.info-wordmark {
+  border-inline: var(--rule);
+  text-align: center;
+  background: var(--paper);
+}
+.info-wordmark strong {
+  display: block;
+  font:
+    800 clamp(3rem, 8vw, 6rem)/1.7 var(--font-ethiopic),
+    sans-serif;
+  color: var(--indigo);
+}
+.info-wordmark span {
+  display: block;
+  padding: 0 0.75rem 1rem;
+}
+.info-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+  gap: clamp(1rem, 4vw, 3.5rem);
+  padding: 1.7rem 0;
+  border-bottom: var(--rule);
+}
+.info-row h2,
+.info-journey h2 {
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+}
+.info-row p,
+.info-journey p {
+  margin: 0.6rem 0;
+}
+.info-row p:first-child,
+.info-roadmap {
+  margin: 0;
+}
+.info-page .info-claim {
+  border-left: 4px solid var(--madder);
+  color: var(--indigo);
+  padding: 0.5rem 0 0.5rem 1rem;
+  margin-top: 1rem;
+  font-weight: 700;
+}
+.info-roadmap li + li {
+  margin-top: 0.7rem;
+}
+.info-page > .tp-button {
+  margin-top: 1.5rem;
+}
+.info-journey {
+  padding-inline-start: 3ch;
+  list-style: decimal-leading-zero;
+  margin: 0;
+}
+.info-journey li {
+  border-bottom: var(--rule);
+  padding: 1.5rem 0.6rem;
+}
+.info-journey li::marker {
+  font-family: var(--font-jetbrains), monospace;
+  color: var(--indigo);
+  font-weight: 700;
+}
+.info-sample {
+  margin-top: 1.5rem;
+}
+@media (max-width: 38rem) {
+  .info-intro,
+  .info-row {
+    grid-template-columns: 1fr;
+  }
+  .info-wordmark {
+    max-width: 24rem;
+  }
+}

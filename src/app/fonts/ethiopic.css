@@ -1,0 +1,4 @@
+/* The English shell uses a small subset. A full Amharic page needs the complete face immediately. */
+html[lang="am"] {
+  --font-ethiopic: var(--font-ethiopic-full);
+}

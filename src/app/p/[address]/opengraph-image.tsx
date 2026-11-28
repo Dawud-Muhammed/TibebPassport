@@ -7,7 +7,7 @@ import { passportRecord } from "@/lib/domain/catalog";
 import { addressSchema } from "@/lib/domain/schemas";
 
 export const alt =
-  "Tibeb Passport · ጥበብ — open the passport to check its maker record";
+  "Tibeb Passport · ጥበብ · Open the passport to check the maker record. የሠሪውን መዝገብ ለማጣራት ፓስፖርቱን ይክፈቱ።";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export const dynamic = "force-dynamic";
@@ -53,7 +53,7 @@ export default async function PassportImage({
         }}
       >
         <span>Tibeb Passport · ጥበብ</span>
-        <span style={{ fontSize: 22 }}>Solana Devnet · test money</span>
+        <span style={{ fontSize: 22 }}>Solana Devnet · test money · የሙከራ ገንዘብ</span>
       </div>
       <div
         style={{

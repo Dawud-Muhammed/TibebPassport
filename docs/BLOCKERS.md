@@ -52,3 +52,9 @@ On November 28, Vercel CLI 68.0.0 requested browser authorization for its device
 4. Set `NEXT_PUBLIC_APP_URL` to the permanent HTTPS origin and `TIBEB_DATA_DIR` to `.data/release` for the local seeding process. In a POSIX shell use `export NAME=value`. In PowerShell use `$env:NAME='value'`. Run `pnpm seed` and `pnpm seed:forged`. With Redis, the release store and the app must select the same database. With read-only hosting, leave the Upstash variables unset in the release shell, then run `pnpm catalog:export` and `pnpm catalog:check`. Commit `seed/catalog.json` after `pnpm check`, push it, and redeploy. Run `pnpm smoke --url PRODUCTION_ORIGIN` and record the two real addresses, mint signatures, sale signature and URL only after confirmation.
 
 See the [Vercel project link](https://vercel.com/docs/cli/link), [Git connection](https://vercel.com/docs/cli/git), [environment CLI](https://vercel.com/docs/cli/env) and [Upstash integration](https://upstash.com/docs/redis/howto/vercelintegration) documentation.
+
+The Vercel setup guide also supports a temporary deployment. The operator installed CLI 68.0.0 globally and connected the official Vercel MCP server. Its authenticated team lookup returned no accessible teams, and lookups for this repository returned HTTP 403. A permanent Git-connected project still requires CLI sign-in and a Vercel scope with project access. An accountless deployment, if confirmed in PROGRESS.md, expires unless claimed. Keep its claim link private. [Vercel agent setup guide](https://vercel.com/get-started.md)
+
+### Mobile performance
+
+The default mobile Lighthouse performance medians were 89 on home, 90 on shop and 83 on the staged passport. All other requested Lighthouse categories scored 100. Reproduce the three measurements using the production-build commands in [PERFORMANCE.md](PERFORMANCE.md). The 95 performance target remains open.

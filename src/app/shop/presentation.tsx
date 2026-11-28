@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { DocumentImage } from "@/components/document-image";
 import { translator, type Locale } from "@/lib/i18n";
 import type { BilingualText, CraftItem } from "@/lib/domain/types";
 
@@ -18,11 +18,11 @@ export function CraftImage({
   return (
     <figure className="shop-image">
       {/^\/(?:demo|api\/media)\/[\w.-]+$/.test(path) ? (
-        <Image
+        <DocumentImage
+          eager
           src={path}
           width={900}
           height={650}
-          unoptimized
           alt={localized(item.title, locale)}
         />
       ) : (

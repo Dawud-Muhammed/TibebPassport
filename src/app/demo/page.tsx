@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { DocumentImage } from "@/components/document-image";
 import { LinkButton, NetworkBadge, SampleDataBadge } from "@/components/ui";
 import { addressSchema } from "@/lib/domain/schemas";
 import { getPublicEnv } from "@/lib/env-public";
@@ -161,7 +161,8 @@ export default async function DemoPage() {
             )}
           </p>
         </div>
-        <Image
+        <DocumentImage
+          eager
           alt={t(
             "Illustration of the sample handwoven scarf",
             "የናሙናው በእጅ የተሸመነ ሻርፕ ስዕል",
@@ -169,7 +170,6 @@ export default async function DemoPage() {
           src="/demo/scarf.svg"
           width={360}
           height={270}
-          unoptimized
         />
       </header>
       <ol className="demo-steps">

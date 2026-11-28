@@ -29,8 +29,8 @@ export function LanguageToggle() {
   }
 
   return <div className="language-toggle" role="group" aria-label={t("language")} aria-busy={pending}>
-    <button type="button" lang="en" aria-label="English" aria-pressed={locale === "en"} onClick={() => select("en")}>EN</button>
+    <button type="button" lang="en" aria-label="EN · English" aria-pressed={locale === "en"} onClick={() => select("en")}>EN</button>
     <span aria-hidden="true">|</span>
-    <button type="button" lang="am" aria-label="አማርኛ" aria-pressed={locale === "am"} onClick={() => select("am")}>አማ</button>
+    <button type="button" lang="am" aria-label="አማ · አማርኛ" aria-pressed={locale === "am"} onClick={() => select("am")}>አማ</button>
   </div>;
 }

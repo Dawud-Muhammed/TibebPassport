@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { DocumentImage } from "@/components/document-image";
 import { Suspense } from "react";
 import {
   Button,
@@ -59,12 +59,11 @@ async function Holdings({
         <ul className="holdings-list">
           {passports.map(({ address, item, verdict, ownershipSource }) => (
             <li key={address}>
-              <Image
+              <DocumentImage
                 src={item.image}
                 alt=""
                 width={140}
                 height={140}
-                unoptimized
               />
               <div className="stack">
                 {item.sampleData && <SampleDataBadge locale={locale} />}

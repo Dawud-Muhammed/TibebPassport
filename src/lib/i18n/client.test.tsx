@@ -15,15 +15,15 @@ afterEach(() => {
 
 it("persists the new language and requests a fresh server render", () => {
   render(<LocaleProvider locale="en"><LanguageToggle /></LocaleProvider>);
-  expect(screen.getByRole("button", { name: "English", pressed: true })).toBeTruthy();
-  fireEvent.click(screen.getByRole("button", { name: "አማርኛ", pressed: false }));
+  expect(screen.getByRole("button", { name: "EN · English", pressed: true })).toBeTruthy();
+  fireEvent.click(screen.getByRole("button", { name: "አማ · አማርኛ", pressed: false }));
   expect(document.cookie).toContain("tibeb-locale=am");
   expect(refresh).toHaveBeenCalledOnce();
 });
 
 it("shows the saved Amharic preference and keeps the active choice stable", () => {
   render(<LocaleProvider locale="am"><LanguageToggle /></LocaleProvider>);
-  fireEvent.click(screen.getByRole("button", { name: "አማርኛ", pressed: true }));
+  fireEvent.click(screen.getByRole("button", { name: "አማ · አማርኛ", pressed: true }));
   expect(refresh).not.toHaveBeenCalled();
   expect(screen.getByRole("group", { name: "ቋንቋ" })).toBeTruthy();
 });

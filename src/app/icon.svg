@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <path id="diamond" d="M1 8 8 1l7 7-7 7z M5 8l3 3 3-3-3-3z" fill-rule="evenodd"/>
+    <pattern id="band" width="16" height="8" patternUnits="userSpaceOnUse">
+      <use href="#diamond" transform="scale(.5)" fill="#B23A2B"/>
+      <use href="#diamond" transform="translate(8) scale(.5)" fill="#D69A1F"/>
+    </pattern>
+  </defs>
+  <path fill="#F4EEE2" d="M0 0h64v64H0z"/>
+  <path fill="#1E2A55" d="M0 0h64v4H0zM0 60h64v4H0z"/>
+  <path fill="url(#band)" d="M0 4h64v8H0zM0 52h64v8H0z"/>
+  <use href="#diamond" transform="translate(9.6 9.6) scale(2.8)" fill="#1E2A55"/>
+  <use href="#diamond" transform="translate(22 22) scale(1.25)" fill="#B23A2B"/>
+</svg>

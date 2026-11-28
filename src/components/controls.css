@@ -189,10 +189,10 @@
   max-width: 34rem;
   background: var(--cotton-deep);
   border-left: 3px solid #948874;
-  animation: tp-pulse 1.2s ease-in-out infinite alternate;
+  animation: tp-skeleton-in 260ms ease-out;
 }
-@keyframes tp-pulse {
-  to {
+@keyframes tp-skeleton-in {
+  from {
     opacity: 0.55;
   }
 }
@@ -262,6 +262,15 @@
 .tp-address {
   max-width: 100%;
   min-width: 0;
+}
+.tp-copy-row .tp-button {
+  min-width: 48px;
+}
+.tp-drawer-content a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  min-width: 48px;
 }
 .tp-copy-label {
   display: block;

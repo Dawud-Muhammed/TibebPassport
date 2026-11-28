@@ -1,5 +1,5 @@
-import { getServerEnv } from "@/lib/env";
-import type { Metadata } from "next";
+import { getPublicEnv } from "@/lib/env-public";
+import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Header, Footer } from "@/components/shell";
 import { LocaleProvider } from "@/lib/i18n/client";
@@ -10,13 +10,28 @@ import "@/components/controls.css";
 import "./shell.css";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { t } = await getT();
+  const { t, locale } = await getT();
   return {
-    metadataBase: new URL(getServerEnv().NEXT_PUBLIC_APP_URL),
-    title: "Tibeb Passport",
+    metadataBase: new URL(getPublicEnv().NEXT_PUBLIC_APP_URL),
+    title: t(
+      "Tibeb Passport · Ethiopian craft passports",
+      "ጥበብ ፓስፖርት · የኢትዮጵያ የእጅ ሥራ ፓስፖርቶች",
+    ),
+    applicationName: "Tibeb Passport",
+    openGraph: {
+      siteName: "Tibeb Passport",
+      type: "website",
+      locale: locale === "am" ? "am_ET" : "en_US",
+    },
+    formatDetection: { telephone: false },
     description: t("description"),
   };
 }
+
+export const viewport: Viewport = {
+  colorScheme: "light",
+  themeColor: "#F4EEE2",
+};
 
 export default async function RootLayout({
   children,

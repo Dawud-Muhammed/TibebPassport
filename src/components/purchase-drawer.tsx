@@ -193,7 +193,7 @@ export default function PurchaseDrawer({
     <div className="purchase-drawer">
       <NetworkBadge locale={locale} />
       <div className="purchase-price">
-        <strong>{money.format(priceEtb)} ETB</strong>
+        <strong>{money.format(priceEtb)} {t("ETB", "ብር")}</strong>
         <span>{testSol(split.priceLamports)}</span>
       </div>
       <dl className="purchase-split">

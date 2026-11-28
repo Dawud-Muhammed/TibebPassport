@@ -4,6 +4,14 @@ The app reads the `tibeb-locale` preference on the server for every page. The de
 
 The English and Amharic navigation, metadata and disclosure text live in `src/lib/i18n/index.ts`. Component-specific bilingual strings can use the same translator with an explicit English and Amharic pair.
 
+## Interface review · 28 November 2026
+
+The navigation, purchase drawer, receipt, cooperative console, scanner and error screens use English and Amharic labels. The language controls include the visible abbreviations in their accessible names. The shared passport image identifies Devnet test money in both languages. Both versions of the disclosure appear in the footer. Wallet addresses, transaction signatures, currency codes and UTC timestamps retain their standard notation.
+
+A review of production TSX, text attributes and styles found no prohibited marketing phrases, decorative emoji, gradients or text weights below 500. The illustrations are drawn for the demo. The verification stamp and sequential checks use short transitions. The skeleton appears once over 260 ms. The reduced-motion preference removes staggered delays and shortens animation and transition durations.
+
+The Playwright accessibility suite checks rendered routes in desktop English and 360px Amharic. It also exercises keyboard opening and dismissal of a proof drawer, checks accessible names and landmarks, and measures mobile tap targets and horizontal overflow. A label counts toward the clickable area of its associated checkbox. The November 28 run passed across 22 routes and the open proof dialog in each language, using an isolated sample for the recorded passport, tag, receipt and buyer holdings. The 360px run also confirmed 48px hit areas in the proof drawer after its copy button and Explorer links were enlarged.
+
 ## Native-speaker review
 
 All Amharic text is a draft pending review by an Amharic-speaking craft cooperative. Review the meaning of “vouched for”, the distinction between a digital record and the physical scarf, consent language, and the description of Devnet test money. Check names, materials, weaving terms and line breaks on the printed hang tag. Keep any revised registered story as a new record.

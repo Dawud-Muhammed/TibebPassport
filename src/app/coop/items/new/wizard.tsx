@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef, useSyncExternalStore } from "react";
 import type { FormEvent } from "react";
-import Image from "next/image";
+import { DocumentImage } from "@/components/document-image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Button, Input, Select, Stepper, Textarea } from "@/components/ui";
@@ -341,8 +341,7 @@ function DraftWizard({ makers, fallback }: Props) {
             )}
             {d.photo && d.photo !== "sample" && (
               <figure className="registration-photo">
-                <Image
-                  unoptimized
+                <DocumentImage
                   src={`data:image/webp;base64,${d.photo.data}`}
                   alt={d.title || t("Uploaded craft", "የተጫነ የእጅ ሥራ")}
                   width={320}

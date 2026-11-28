@@ -35,8 +35,12 @@
 
 - 2026-11-28 · Phase 8 · `6a88a58` · pnpm check passed with 117 unit tests. Desktop and Pixel ran 30 browser checks successfully, with four funded/project-gated skips. The full staged passport used 154,163 bytes gzip. Mocked signed-sale and isolated browser receipt checks passed. A separate real mobile run stopped at the unfunded cooperative; no sale signature exists.
 
-- 2026-11-28 · Phase 9 · commit «chore: production deployment» · Vercel CLI 68.0.0 required browser sign-in. No deployment or production-origin assets confirmed. pnpm check passed; local snapshot mode passed readiness on five endpoints and correctly failed strict smoke on the two missing seeds. Strict smoke against locally staged documents also rejected both unrecorded assets. Catalog export and environment dry-runs were exercised. See BLOCKERS.md for publishing commands.
+- 2026-11-28 · Phase 9 · `4cb4cbc` · Vercel CLI 68.0.0 required browser sign-in. No deployment or production-origin assets confirmed. pnpm check passed; local snapshot mode passed readiness on five endpoints and correctly failed strict smoke on the two missing seeds. Strict smoke against locally staged documents also rejected both unrecorded assets. Catalog export and environment dry-runs were exercised. See BLOCKERS.md for publishing commands.
+
+- 2026-11-28 · Phase 10 · commit «feat: home, polish and accessibility» · 133 unit tests and pnpm check passed. Axe passed across 22 routes and the keyboard-opened proof drawer in English and 360px Amharic. The staged passport used 154,099 bytes gzip. Three-run mobile Lighthouse performance medians were 89/90/83; accessibility, best practices and SEO were 100 throughout. The Vercel temporary project reported READY, while live smoke received HTTP 403. See PERFORMANCE.md and BLOCKERS.md.
 
 ## Transaction links
 
 ## Live URLs
+
+- 2026-11-28 · Vercel accepted a temporary accountless build at [Tibeb Passport](https://instant-lute-y0sozb0.tmp.now). The CLI reported a claim window of about 53 minutes. The first public health and demo requests returned HTTP 403 at Vercel’s edge, before the application responded. No permanent domain or production-origin Devnet URI has been confirmed.

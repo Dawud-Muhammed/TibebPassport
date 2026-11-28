@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { DocumentImage } from "@/components/document-image";
 import { notFound } from "next/navigation";
 import { getConsoleItem } from "@/lib/domain/console";
 import { idSchema } from "@/lib/domain/schemas";
@@ -30,9 +30,8 @@ export default async function Tag({
             )}
           </p>
           <div className="hang-tag-paper">
-            <Image
-              unoptimized
-              priority
+            <DocumentImage
+              eager
               src={src}
               alt={
                 t("Printable hang tag for ", "የሚታተም መለያ · ") +

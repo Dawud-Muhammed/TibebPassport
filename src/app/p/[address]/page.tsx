@@ -1,6 +1,6 @@
 import { PassportMaker } from "@/components/passport-maker";
 import { Suspense } from "react";
-import Image from "next/image";
+import { DocumentImage } from "@/components/document-image";
 import type { Metadata } from "next";
 import { PassportShare } from "@/components/passport-actions";
 import { PassportProvenance } from "@/components/passport-provenance";
@@ -222,12 +222,11 @@ export default async function PassportPage({ params }: Props) {
                 </dl>
               </div>
               <figure className="passport-image">
-                <Image
+                <DocumentImage
                   src={new URL(record.document.image).pathname}
                   width={900}
                   height={650}
-                  loading="eager"
-                  unoptimized
+                  eager
                   alt={local(frozen.craft.title, locale)}
                 />
               </figure>
