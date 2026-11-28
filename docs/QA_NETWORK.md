@@ -2,7 +2,21 @@
 
 ## Hosted rehearsal
 
-Desktop Chromium and the Pixel 7 browser profile requested the cooperative page at the temporary Vercel URL. Both received HTTP 403 with `x-vercel-mitigated: deny`. The health endpoint, home, shop and scanner returned the same response. Registration and payment could not start at that URL. [Temporary deployment](https://instant-lute-y0sozb0.tmp.now)
+At 06:03 UTC, desktop Chromium and the Pixel 7 browser profile requested the cooperative page at the temporary Vercel URL. Both received HTTP 403 with `x-vercel-mitigated: deny`. The health endpoint, home, shop and scanner returned the same response. Registration and payment could not start at that URL. [Temporary deployment](https://instant-lute-y0sozb0.tmp.now)
+
+## Hosted follow-up · 28 November 2026, 06:17 UTC
+
+Both browser profiles reached the temporary deployment without credentials. Home, the judges’ walkthrough, the scanner and the shop index served the application. Health returned version 0.1.0, Devnet, the snapshot store and a responsive RPC. The metadata API returned HTTP 404 with `STORY_MISSING` for each unseeded scarf.
+
+| Route | HTTP on both profiles | Document title |
+| --- | ---: | --- |
+| `/` | 200 | Tibeb Passport · Ethiopian craft passports |
+| `/demo` | 200 | Judges’ walkthrough · Tibeb Passport |
+| `/scan` | 200 | Scan a hang tag · Tibeb Passport |
+| `/shop` | 200 | Shop · Tibeb Passport |
+| `/shop/entoto-cotton-netela`, `/me`, `/coop`, `/coop/items`, `/coop/items/new` | 500 | 500: INTERNAL_SERVER_ERROR |
+
+The five failed routes displayed Vercel’s “This page is unavailable” screen with `FUNCTION_INVOCATION_FAILED`. A buyer could reach the shop index but could not open the item or start checkout. Registration stopped before the cooperative form rendered. The walkthrough identified the missing passport records. [Hosted walkthrough](https://instant-lute-y0sozb0.tmp.now/demo)
 
 ## Local production build
 

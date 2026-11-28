@@ -39,10 +39,16 @@
 
 - 2026-11-28 · Phase 10 · `09a7e02` · 133 unit tests and pnpm check passed. Axe passed across 22 routes and the keyboard-opened proof drawer in English and 360px Amharic. The staged passport used 154,099 bytes gzip. Three-run mobile Lighthouse performance medians were 89/90/83; accessibility, best practices and SEO were 100 throughout. The Vercel temporary project reported READY, while live smoke received HTTP 403. See PERFORMANCE.md and BLOCKERS.md.
 
-- 2026-11-28 · Phase 11 · commit «test: qa and hardening» · pnpm check passed with 150 unit tests, including fresh signature verification on repeated views. The desktop and Pixel production suites passed 36 checks, plus separate fixture and Slow 4G runs. The public deployment returned 403 and the real Devnet rehearsal stopped at unfunded registration. See QA_REPORT.md.
+- 2026-11-28 · Phase 11 · `c7a3e1a` · pnpm check passed with 150 unit tests, including fresh signature verification on repeated views. The desktop and Pixel production suites passed 36 checks, plus separate fixture and Slow 4G runs. The public deployment returned 403 and the real Devnet rehearsal stopped at unfunded registration. See QA_REPORT.md.
+
+- 2026-11-28 · Phase 12 · commit «docs: submission pack» · Published the pitch, timed demo, checklist, four actual Playwright screenshots and a 1200×630 preview. GitHub repo presentation updated; pnpm check passed with 150 tests. Hosted readiness passed; deep pages returned 500 and strict smoke found both passport documents missing. No confirmed Devnet transaction links.
 
 ## Transaction links
+
+No confirmed Devnet registration, purchase or delivery signature is available. See [funding instructions](BLOCKERS.md#devnet-funding).
 
 ## Live URLs
 
 - 2026-11-28 · Vercel accepted a temporary accountless build at [Tibeb Passport](https://instant-lute-y0sozb0.tmp.now). The CLI reported a claim window of about 53 minutes. The first public health and demo requests returned HTTP 403 at Vercel’s edge, before the application responded. No permanent domain or production-origin Devnet URI has been confirmed.
+
+- 2026-11-28 06:16 UTC · [Hosted walkthrough](https://instant-lute-y0sozb0.tmp.now/demo) · Public readiness passed for home, shop, scanner, demo and health. Strict smoke found HTTP 404 for both unseeded metadata documents. The temporary claim window ends at 06:48:23 UTC on November 28.
