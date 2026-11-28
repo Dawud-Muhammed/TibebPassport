@@ -53,3 +53,7 @@ pnpm smoke --url https://tibeb-passport.vercel.app
 ### Mobile performance
 
 The default mobile Lighthouse performance medians were 89 on home, 90 on shop and 83 on the staged passport. All other requested Lighthouse categories scored 100. Reproduce the three measurements using the production-build commands in [PERFORMANCE.md](PERFORMANCE.md). The 95 performance target remains open.
+
+### Submission evidence
+
+The organizer’s rules have not been supplied. Add them to [HACKATHON_RULES.md](HACKATHON_RULES.md) and reconcile the eligibility window, track, video format and deadline against the [submission checklist](SUBMISSION_CHECKLIST.md). The three-minute script and screenshots are ready. A recording of a confirmed sale requires funded Devnet registrations. An Amharic-speaking cooperative reviewer can use the [copy review notes](COPY.md) before a field pilot.

@@ -43,7 +43,7 @@
 
 - 2026-11-28 · Phase 12 · `bd3ea8a` · Published the pitch, timed demo, checklist, four actual Playwright screenshots and a 1200×630 preview. GitHub repo presentation updated; pnpm check passed with 150 tests. Hosted readiness passed; deep pages returned 500 and strict smoke found both passport documents missing. No confirmed Devnet transaction links.
 
-- 2026-11-28 · Phase 13 · commit «chore: final audit» · Final audit performed. Clean public clone, 154 local tests, 36 default browser passes, 32 public bilingual views, repository and client secret scans. The permanent Git-connected Vercel deployment serves both signed stories using free Upstash and passed all 12 readiness probes. A real mobile registration stopped at INSUFFICIENT_FUNDS. Both Devnet transactions and the mobile Lighthouse 95 target remain outstanding. See FINAL_REPORT.md.
+- 2026-11-28 · Phase 13 · `ebeedb5` · Final audit performed. Clean public clone, 154 local tests, 36 default browser passes, 32 public bilingual views, repository and client secret scans. The permanent Git-connected Vercel deployment serves both signed stories using free Upstash and passed all 12 readiness probes. A real mobile registration stopped at INSUFFICIENT_FUNDS. Both Devnet transactions and the mobile Lighthouse 95 target remain outstanding. See FINAL_REPORT.md.
 
 ## Transaction links
 
@@ -59,3 +59,6 @@ No confirmed Devnet registration, purchase or delivery signature is available. S
 
 - 2026-11-28 · Vercel confirmed the GitHub repository and production branch main. The free Upstash Redis resource connected to preview and production. Readback of the shared database returned two signed stories, two staged items, and one issuer. The production-origin registration calls again reported insufficient Devnet test SOL.
 - 2026-11-28 06:38 UTC · The [permanent production release with Redis](https://vercel.com/dawud4/tibeb-passport/7UhMa5fqGk1jMwjyPPYxd6zkFAHe) returned a healthy Devnet response with `storeDriver: upstash`. Both protected preview and unauthenticated production passed all twelve readiness probes and validated both staged public signatures. Strict checks still require the asset accounts and their owners.
+- 2026-11-28 · GitHub’s push of audit commit `ebeedb5` triggered a [Vercel production deployment](https://vercel.com/dawud4/tibeb-passport/AuseZV3b7cxWNuLx7tWfmjamg1F7). Its Git SHA matched, the permanent alias switched to READY, and a public health request confirmed Upstash and a responsive Devnet RPC.
+- 2026-11-28 · [GitHub Actions for the final audit](https://github.com/Dawud-Muhammed/TibebPassport/actions/runs/46117717891) completed successfully on `ebeedb5`, including the frozen install, full release gate and desktop/mobile Playwright suite.
+- 2026-11-28 · A second clean public clone of audit commit `ebeedb5` passed the frozen install, 154 tests in 41 files, production build and both secret scans. Seven local pages and Devnet health returned 200. The lockfile and checkout remained clean.

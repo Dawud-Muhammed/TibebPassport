@@ -47,3 +47,9 @@ At 06:38 UTC the permanent alias served the Upstash-backed build. Public health 
 At 06:38 UTC a real mobile browser submitted one registration on the permanent domain with the fictional signed story and consent. The console reached signing and recording, then returned `INSUFFICIENT_FUNDS`. No recorded event or transaction signature followed. A separate production-origin CLI rehearsal against the shared database stopped for the same reason. [Hosted mobile run](QA_NETWORK.md)
 
 The final public browser pass covered 32 English and Amharic views at 360px. Body text met weight 500, headings 800 and controls 700. Amharic line height met 1.7, with no measured overflow or automated contrast violations. Desktop and Pixel also fetched both actual metadata documents and found no purchase action for the unrecorded scarf. [Public browser results](QA_NETWORK.md)
+
+Pushing audit commit `ebeedb5` to GitHub automatically built and published that exact SHA to the permanent Vercel domain. Public health confirmed the Upstash-backed runtime after alias promotion. [Git-triggered deployment](https://vercel.com/dawud4/tibeb-passport/AuseZV3b7cxWNuLx7tWfmjamg1F7)
+
+GitHub Actions passed the audit commit’s frozen install, release gate and browser suite. [Audit CI](https://github.com/Dawud-Muhammed/TibebPassport/actions/runs/46117717891)
+
+A second anonymous clone checked out the exact audit SHA without any existing local data. Its frozen install took 8.2 seconds, all 154 tests and both secret scans passed, and seven fresh dev-server routes returned the expected content and CSP nonces. Health reported the JSON store and a responsive Devnet RPC. The clone’s lockfile and working tree stayed clean.
