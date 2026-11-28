@@ -1,3 +1,4 @@
+import {getCalendar} from "@/lib/i18n/calendar";
 import { TibebBand } from "@/components/tibeb-band";
 import { LinkButton, NetworkBadge } from "@/components/ui";
 import { signatureSchema } from "@/lib/domain/schemas";
@@ -64,6 +65,7 @@ export default async function ReceiptPage({
     new Intl.NumberFormat(locale, { maximumFractionDigits: 9 }).format(
       `${BigInt(lamports)}e-9` as `${number}`,
     );
+  const {formatDate}=await getCalendar(locale);
   const unit = t("test SOL", "የሙከራ SOL");
   return (
     <main className="receipt-page">
@@ -81,12 +83,7 @@ export default async function ReceiptPage({
             </p>
             {receipt.soldAt && (
               <time dateTime={receipt.soldAt}>
-                {new Intl.DateTimeFormat(locale, {
-                  dateStyle: "long",
-                  timeStyle: "short",
-                  timeZone: "UTC",
-                }).format(new Date(receipt.soldAt))}{" "}
-                UTC
+                {formatDate(receipt.soldAt,true)} EAT
               </time>
             )}
           </header>

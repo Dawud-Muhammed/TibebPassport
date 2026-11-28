@@ -9,7 +9,8 @@ export async function GET(
 ) {
   return api(request, async () => {
     const address = addressSchema.parse((await params).address);
-    const url = new URL("/p/" + address, getServerEnv().NEXT_PUBLIC_APP_URL);
+    const path = new URL(request.url).searchParams.get("source") === "tag" ? "/tag/" : "/p/";
+    const url = new URL(path + address, getServerEnv().NEXT_PUBLIC_APP_URL);
     const svg = await QRCode.toString(url.href, {
       type: "svg",
       errorCorrectionLevel: "M",

@@ -75,3 +75,9 @@ p { max-width: 72ch; }
   .tp-drawer:not([open]), .passport-share { display: none; }
   .passport-section { break-inside: avoid; }
 }
+
+/* Keep ordinary words intact and allow a long unbroken name or pasted link to wrap. */
+:where(main, article, section, header, footer, figure, form, fieldset, li, dl, dd, details) { min-inline-size: 0; }
+:where(main, .site-footer) :where(h1,h2,h3,h4,p,li,dt,dd,figcaption,label,summary,button,a,td,th,output) { overflow-wrap: anywhere; }
+:where(main) :where(input, select, textarea) { min-inline-size: 0; max-inline-size: 100%; }
+:where(article,section,form,fieldset,figure) > * { min-inline-size: 0; }

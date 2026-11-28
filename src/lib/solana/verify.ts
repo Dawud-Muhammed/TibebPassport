@@ -46,6 +46,15 @@ const explanations = {
     "This passport comes from a cooperative verified by Tibeb.",
     "ይህን ፓስፖርት የሰጠው በጥበብ የተረጋገጠ ማኅበር ነው።",
   ],
+  revoked: ["Tibeb revoked this passport.", "ጥበብ ይህን ፓስፖርት ሰርዟል።"],
+  suspended: [
+    "The issuing cooperative is suspended.",
+    "ፓስፖርቱን የሰጠው ማኅበር ታግዷል።",
+  ],
+  inactive: [
+    "The cooperative’s approval is no longer current.",
+    "የማኅበሩ ማረጋገጫ ጊዜው አልፏል።",
+  ],
   issuerFail: [
     "The issuer does not match a cooperative verified by Tibeb.",
     "ይህን ፓስፖርት የሰጠው አካል ጥበብ ካረጋገጠው ማኅበር ጋር አይዛመድም።",
@@ -211,6 +220,16 @@ async function issuerCheck(asset: Asset) {
     return check("issuer_verified", "fail", "issuerFail");
   try {
     const coop = await getStore().get("cooperatives", id.data);
+    if (coop && !coop.sampleData) {
+      const { passportStanding } = await import("../marketplace/products");
+      const standing = await passportStanding(coop.id, asset.address);
+      if (
+        standing === "revoked" ||
+        standing === "suspended" ||
+        standing === "inactive"
+      )
+        return check("issuer_verified", "fail", standing);
+    }
     const known =
       coop?.status === "verified" &&
       coop.wallet === asset.updateAuthority &&

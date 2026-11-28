@@ -96,6 +96,12 @@ function DraftWizard({ makers, fallback }: Props) {
     en: d.english.trim(),
     ...(d.amharic.trim() ? { am: d.amharic.trim() } : {}),
   };
+  const previewImage =
+    d.photo === "sample"
+      ? "/demo/scarf.svg"
+      : d.photo
+        ? `data:image/webp;base64,${d.photo.data}`
+        : null;
   const progressLabels = {
     signing: t("Adding the cooperative’s approval", "የማኅበሩን ማረጋገጫ በማከል ላይ"),
     recording: t("Creating the passport", "ፓስፖርቱን በመፍጠር ላይ"),
@@ -356,30 +362,34 @@ function DraftWizard({ makers, fallback }: Props) {
                 {t("Preparing your photo…", "ፎቶውን በማዘጋጀት ላይ…")}
               </p>
             )}
-            {d.photo && d.photo !== "sample" && (
+            {previewImage && (
               <figure className="registration-photo">
                 <DocumentImage
-                  src={`data:image/webp;base64,${d.photo.data}`}
+                  src={previewImage}
                   alt={d.title || t("Uploaded craft", "የተጫነ የእጅ ሥራ")}
                   width={320}
                   height={200}
                 />
                 <figcaption role="status">
-                  {t("Photo ready", "ፎቶው ዝግጁ ነው")}
+                  {d.photo === "sample"
+                    ? t("Sample illustration", "የናሙና ስዕል")
+                    : t("Photo ready", "ፎቶው ዝግጁ ነው")}
                 </figcaption>
               </figure>
             )}
-            <label className="register-checkbox">
-              <input
-                type="checkbox"
-                checked={d.photo === "sample"}
-                disabled={busyPhoto}
-                onChange={(e) =>
-                  update("photo", e.target.checked ? "sample" : null)
-                }
-              />
-              {t("Use the sample scarf illustration", "የናሙናውን ሻርፕ ስዕል ተጠቀም")}
-            </label>
+            {(!d.photo || d.photo === "sample") && (
+              <label className="register-checkbox">
+                <input
+                  type="checkbox"
+                  checked={d.photo === "sample"}
+                  disabled={busyPhoto}
+                  onChange={(e) =>
+                    update("photo", e.target.checked ? "sample" : null)
+                  }
+                />
+                {t("Use the sample scarf illustration", "የናሙናውን ሻርፕ ስዕል ተጠቀም")}
+              </label>
+            )}
           </>
         )}
         {d.step === 2 && (
@@ -421,6 +431,21 @@ function DraftWizard({ makers, fallback }: Props) {
         )}
         {d.step === 3 && (
           <>
+            {previewImage && (
+              <figure className="registration-photo">
+                <DocumentImage
+                  src={previewImage}
+                  alt={d.title}
+                  width={480}
+                  height={320}
+                />
+                <figcaption>
+                  {d.photo === "sample"
+                    ? t("Sample illustration", "የናሙና ስዕል")
+                    : t("Photo on this passport", "የፓስፖርቱ ፎቶ")}
+                </figcaption>
+              </figure>
+            )}
             <dl className="registration-summary">
               {[
                 [t("Maker", "ባለሙያ"), makerName],

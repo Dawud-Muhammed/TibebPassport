@@ -1,3 +1,4 @@
+import {getCalendar} from "@/lib/i18n/calendar";
 import bs58 from "bs58";
 import { z } from "zod";
 import { signatureSchema } from "@/lib/domain/schemas";
@@ -73,6 +74,7 @@ export async function PassportProvenance({
   locale: Locale;
 }) {
   const { t } = translator(locale);
+  const {formatDate}=await getCalendar(locale);
   const records = await sales(report);
   return (
     <section className="passport-section">
@@ -92,9 +94,7 @@ export async function PassportProvenance({
             </a>
             {sale.date && (
               <time dateTime={sale.date}>
-                {new Date(sale.date).toLocaleDateString(locale, {
-                  timeZone: "UTC",
-                })}
+                {formatDate(sale.date)}
               </time>
             )}
           </li>

@@ -24,7 +24,18 @@ test("keeps a retryable registration draft after an interrupted request", async 
       }),
     });
   });
+  await page.setViewportSize({ width: 360, height: 800 });
   await fillWizard(page, true);
+  const cover = page.getByRole("img", {
+    name: "QA cotton netela",
+    exact: true,
+  });
+  await expect(cover).toBeVisible();
+  const reviewedPhoto = await cover.getAttribute("src");
+  expect(reviewedPhoto).toMatch(/^data:image\/webp;base64,/);
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(360);
   const submit = page.getByRole("button", {
     name: /Create passport/i,
   });
@@ -35,6 +46,7 @@ test("keeps a retryable registration draft after an interrupted request", async 
   await retry.click();
   await expect.poll(() => ids.length).toBe(2);
   expect(ids[1]).toBe(ids[0]);
+  expect(reviewedPhoto).toBe("data:image/webp;base64," + photo);
   const bytes = Buffer.from(photo, "base64");
   expect(bytes.length).toBeLessThanOrEqual(150_000);
   expect(bytes.toString("ascii", 8, 12)).toBe("WEBP");

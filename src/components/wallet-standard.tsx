@@ -29,6 +29,25 @@ function signingSession(
 ): WalletSession {
   return {
     address,
+    async signMessage(text) {
+      const account = adapter.wallet.accounts.find(
+        (entry) => entry.address === address,
+      );
+      const features = adapter.wallet.features;
+      if (
+        !account ||
+        adapter.publicKey?.toBase58() !== address ||
+        !("solana:signMessage" in features) ||
+        !account.features.includes("solana:signMessage")
+      )
+        throw new Error("Message signing is unavailable.");
+      const [result] = await features["solana:signMessage"].signMessage({
+        account,
+        message: new TextEncoder().encode(text),
+      });
+      if (!result) throw new Error("Message signing was cancelled.");
+      return bs58.encode(result.signature);
+    },
     async sign(encoded) {
       const account = adapter.wallet.accounts.find(
         (entry) => entry.address === address,

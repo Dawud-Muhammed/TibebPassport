@@ -1,3 +1,4 @@
+import { getCalendar } from "@/lib/i18n/calendar";
 import { PassportMaker } from "@/components/passport-maker";
 import { Suspense } from "react";
 import { DocumentImage } from "@/components/document-image";
@@ -70,6 +71,7 @@ async function Evidence({
   record: RecordData | null;
   locale: Locale;
 }) {
+  const { formatDate } = await getCalendar(locale);
   const report = await verification;
   const { t } = translator(locale);
   const issuerConfirmed =
@@ -83,6 +85,12 @@ async function Evidence({
   const confirmed =
     registry?.wallet === report.proof.issuerWallet && !!registry;
   const coop = record?.document.tibeb.cooperative;
+  const archive =
+    record?.item.id.startsWith("unit-") && report.verdict === "verified"
+      ? await (
+          await import("@/lib/marketplace/products")
+        ).publicArchive(record.item.id, record.item.cooperativeId)
+      : null;
   const available =
     report.verdict === "verified" &&
     !!record?.item.listed &&
@@ -107,15 +115,21 @@ async function Evidence({
               <br />
               {t("Verified since", "ከዚህ ቀን ጀምሮ የተረጋገጠ")}{" "}
               <time dateTime={registry.verifiedSince}>
-                {new Date(registry.verifiedSince).toLocaleDateString(locale, {
-                  timeZone: "UTC",
-                })}
+                {formatDate(registry.verifiedSince)}
               </time>
             </p>
           )}
         </section>
       )}
       <PassportChecks report={report} locale={locale} />
+      {archive && (
+        <details className="passport-section">
+          <summary>{t("Permanent story copy", "የታሪኩ ቋሚ ቅጂ")}</summary>
+          <a href={"https://arweave.net/" + archive}>
+            {t("Read the archived signed story", "የተመዘገበውን የተፈረመ ታሪክ ያንብቡ")}
+          </a>
+        </details>
+      )}
       <Suspense fallback={<PassportLoading locale={locale} />}>
         <PassportProvenance locale={locale} report={report} />
       </Suspense>
@@ -129,9 +143,15 @@ async function Evidence({
         <p>{honestClaims[locale]}</p>
       </section>
       <div className="passport-section passport-end">
+        <a href={`/report/${report.address}`}>
+          {t("Report this passport", "ይህን ፓስፖርት ሪፖርት ያድርጉ")}
+        </a>
+        <a href={`/verify/${report.address}`}>
+          {t("Share verification badge", "የማረጋገጫ ምልክት ያጋሩ")}
+        </a>
         {available && record ? (
           <LinkButton href={`/shop/${record.item.id}`}>
-            {t("Buy this scarf", "ይህን ሻርፕ ይግዙ")}
+            {t("Buy this craft", "ይህን ዕቃ ይግዙ")}
           </LinkButton>
         ) : (
           !record && (
@@ -162,7 +182,12 @@ export default async function PassportPage({ params }: Props) {
       <main className="passport-main">
         <article className="passport-sheet">
           <div className="passport-section">
-            <h1>{t("This passport link is incorrect", "የዚህ ፓስፖርት አገናኝ ትክክል አይደለም")}</h1>
+            <h1>
+              {t(
+                "This passport link is incorrect",
+                "የዚህ ፓስፖርት አገናኝ ትክክል አይደለም",
+              )}
+            </h1>
             <p>
               {t(
                 "Scan the craft’s tag again or paste the full passport link on the scan page.",
@@ -224,7 +249,11 @@ export default async function PassportPage({ params }: Props) {
                 />
               </figure>
             </header>
-            <PassportMaker maker={frozen.maker} story={frozen.story} locale={locale} />
+            <PassportMaker
+              maker={frozen.maker}
+              story={frozen.story}
+              locale={locale}
+            />
           </>
         ) : (
           <div className="passport-section">

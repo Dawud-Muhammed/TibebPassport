@@ -254,3 +254,10 @@
     font-size: 1rem;
   }
 }
+
+.passport-end > a {
+  display: inline-flex;
+  min-height: 48px;
+  min-width: 48px;
+  align-items: center;
+}

@@ -31,7 +31,8 @@ export function Scanner() {
         return true;
       }
       setOffline(false);
-      startTransition(() => router.push(`/p/${address}`));
+      const tagged = value.trim().startsWith(window.location.origin + "/tag/");
+      startTransition(() => router.push((tagged ? "/tag/" : "/p/") + address));
       return true;
     },
     [router],

@@ -12,9 +12,16 @@ import { verifyVouch, vouchMessage } from "../src/lib/domain/vouch";
 import { isRawStory } from "../src/lib/security/story-fetch";
 import { invokedDirectly } from "./command";
 
-const smokePages: Record<string, string> = {
+export const smokePages: Record<string, string> = {
   "/": "Know who made it.",
   "/shop": "Shop",
+  "/stories": "Stories",
+  "/cart": "Your cart",
+  "/orders": "Orders",
+  "/saved": "Saved crafts",
+  "/account": "Your account",
+  "/apply": "Sell with your cooperative",
+  "/privacy": "Privacy",
   ["/shop/" + sampleItemId]: "Entoto cotton netela",
   "/scan": "Scan a craft tag",
   "/demo": "Try a scarf passport",

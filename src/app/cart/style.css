@@ -1,0 +1,173 @@
+.commerce-page {
+  max-width: 74rem;
+  display: grid;
+  align-content: start;
+  gap: clamp(1rem, 3vw, 2.3rem);
+  overflow-wrap: anywhere;
+}
+.commerce-page > header {
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 1.1rem;
+}
+.order-sheet {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  background: var(--paper);
+  padding: clamp(1.1rem, 4vw, 2.5rem);
+  border: var(--rule);
+  border-top: 5px solid var(--indigo);
+  min-width: 0;
+}
+.order-sheet > .tp-button,
+.order-action button,
+.commerce-form button {
+  justify-self: start;
+}
+.basket-line,
+.order-title,
+.order-items li,
+.order-history li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid #a69d8c;
+}
+.basket-line > div {
+  flex: 1 1 12rem;
+}
+.basket-line strong,
+.order-title > strong {
+  font-size: 1.35rem;
+}
+.basket-line > label {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.commerce-page :is(input, select, textarea) {
+  background: #fffdf6;
+  border: 1.5px solid #6c665a;
+  padding: 0.55rem 0.7rem;
+  min-height: 48px;
+  border-radius: var(--radius);
+}
+.commerce-form label,
+.order-action label {
+  display: grid;
+  gap: 0.25rem;
+  align-content: start;
+}
+.commerce-fields,
+.order-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.commerce-fields > * {
+  flex: 1 1 12rem;
+}
+.order-action {
+  display: grid;
+  align-items: end;
+  gap: 0.45rem;
+  align-self: end;
+}
+.order-action p[role="alert"],
+.commerce-page p[role="alert"] {
+  color: var(--madder);
+  font-weight: 700;
+}
+.price-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.3rem 1rem;
+  padding-block: 0.8rem;
+  border-block: 1px solid #b9b09c;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.price-summary dd {
+  text-align: end;
+}
+.order-sheet details {
+  border-top: 1px solid #b9b09c;
+}
+.order-sheet summary {
+  padding-block: 0.8rem;
+  min-height: 48px;
+  cursor: pointer;
+  font-weight: 700;
+}
+.order-sheet details[open] > summary {
+  color: var(--indigo);
+}
+.order-history,
+.order-items {
+  list-style: none;
+  padding: 0;
+}
+.order-history li span {
+  color: #4e483b;
+}
+.order-items li a {
+  font-weight: 700;
+  text-decoration: underline;
+}
+.order-items li details {
+  flex-basis: 100%;
+}
+.commerce-form label.notice-check {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+.notice-check input {
+  inline-size: 1.3rem;
+  flex-shrink: 0;
+}
+.basket-photo {
+  inline-size: clamp(4.5rem, 12vw, 6rem);
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 1.5px solid var(--ink);
+}
+.invoice-page {
+  max-width: 61rem;
+}
+.invoice h2 {
+  font-size: 1.3rem;
+}
+.invoice-parties {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 1rem;
+}
+.invoice-meta {
+  display: grid;
+  grid-template-columns: minmax(6rem, auto) minmax(0, 1fr);
+  gap: 0.35rem 1rem;
+}
+.invoice-meta dt {
+  font-weight: 700;
+}
+@media print {
+  body:has(.invoice-page)
+    :is(.site-header, .site-footer, .no-print, .skip-link, nav) {
+    display: none !important;
+  }
+  .invoice-page {
+    padding: 0;
+    width: 100%;
+  }
+  .invoice {
+    border: 0;
+    padding: 0;
+  }
+  .invoice a {
+    color: inherit;
+  }
+}

@@ -1,7 +1,6 @@
 .shop-page {
   max-width: 75rem;
 }
-.shop-heading,
 .shop-story {
   display: grid;
   gap: 1.25rem;
@@ -9,23 +8,14 @@
   padding-block-end: 1.5rem;
   border-bottom: var(--rule);
 }
-.shop-heading p {
-  max-width: 40ch;
-}
-.shop-notice {
-  padding: 1rem 0;
-  font-weight: 700;
-}
-.shop-row,
+
 .shop-detail {
   display: grid;
   align-items: stretch;
   border-block: var(--rule);
   background: var(--paper);
 }
-.shop-row + .shop-row {
-  border-top: 0;
-}
+
 .shop-image {
   background: var(--cotton-deep);
   display: grid;
@@ -46,9 +36,7 @@
 .shop-copy h1 {
   font-size: clamp(2.4rem, 4.9vw, 4.6rem);
 }
-.shop-copy h2 {
-  font-size: clamp(2rem, 3.8vw, 3.5rem);
-}
+
 .shop-price {
   font-weight: 800;
   font-size: 1.65rem;
@@ -58,9 +46,7 @@
   font-weight: 700;
   font-size: 1rem;
 }
-.shop-terms {
-  margin-top: 1.5rem;
-}
+
 .shop-back {
   display: inline-flex;
   min-height: 48px;
@@ -93,15 +79,12 @@
   align-items: start;
 }
 @media (min-width: 48rem) {
-  .shop-heading,
   .shop-story {
-    grid-template-columns: 0.9fr 1.1fr;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   }
-  .shop-row {
-    grid-template-columns: 1.1fr 1fr;
-  }
+
   .shop-detail {
-    grid-template-columns: 1fr 1.1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
   }
   .shop-image {
     border-right: var(--rule);

@@ -6,6 +6,7 @@ import { Button, Skeleton } from "./ui";
 
 export type WalletSession = {
   address: string;
+  signMessage?: (text: string) => Promise<string>;
   sign: (
     transaction: string,
   ) => Promise<{ signature: string; transaction?: string }>;

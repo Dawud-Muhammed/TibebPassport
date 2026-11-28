@@ -3,7 +3,25 @@ import type { AddressInfo } from "node:net";
 import { beforeAll, afterAll, it, expect } from "vitest";
 import { fetchStoryText, storyUrl, UnsafeStoryError } from "./story-fetch";
 
+const attempts = new Map<string, number>();
 const server = createServer((req, res) => {
+  const route = req.url ?? "",
+    count = (attempts.get(route) ?? 0) + 1;
+  attempts.set(route, count);
+  if ((route.endsWith("/reset") && count === 1) || route.endsWith("/offline")) {
+    req.socket.destroy();
+    return;
+  }
+  if (route.endsWith("/busy") && count === 1) {
+    res.writeHead(503);
+    res.end();
+    return;
+  }
+  if (route.endsWith("/missing")) {
+    res.writeHead(404);
+    res.end();
+    return;
+  }
   res.setHeader("Content-Type", "application/json");
   if (req.url?.endsWith("/large")) {
     res.write("{");
@@ -67,4 +85,31 @@ it("allows the explicit local origin, rejects redirects and enforces the streame
   await expect(
     fetchStoryText(origin + "/api/metadata/large", origin, true),
   ).rejects.toThrow(/64 KB/);
+});
+
+it("opens a fresh connection after a reset or temporary server failure and reads the complete story", async () => {
+  for (const route of ["/api/metadata/reset", "/api/metadata/busy"]) {
+    await expect(fetchStoryText(origin + route, origin, true)).resolves.toBe(
+      '{"name":"test"}',
+    );
+    expect(attempts.get(route)).toBe(2);
+  }
+});
+it("stops after a second transient failure and never retries unsafe or missing documents", async () => {
+  await expect(
+    fetchStoryText(origin + "/api/metadata/offline", origin, true),
+  ).rejects.toThrow();
+  expect(attempts.get("/api/metadata/offline")).toBe(2);
+  await expect(
+    fetchStoryText(origin + "/api/metadata/missing", origin, true),
+  ).rejects.toThrow();
+  expect(attempts.get("/api/metadata/missing")).toBe(1);
+  for (const name of ["large", "redirect"]) {
+    const path = "/api/metadata/" + name,
+      before = attempts.get(path) ?? 0;
+    await expect(
+      fetchStoryText(origin + path, origin, true),
+    ).rejects.toBeInstanceOf(UnsafeStoryError);
+    expect(attempts.get(path)).toBe(before + 1);
+  }
 });

@@ -39,3 +39,17 @@ Local rate limits now use an operating-system-backed SQLite writer lock around t
 The final hosted audit traced the deep-route failures to the Vercel runtime loading an ESM-only UUID package through a CommonJS dependency. A scoped compatible dependency pin passed a strict-loader regression. Preview and public production checks subsequently passed all eleven pages plus health. [Final release evidence](FINAL_REPORT.md)
 
 The final local gate passed 154 tests across 41 files, and 36 default production browser tests passed (ten gated skips). The final credential scan also included the real private Redis configuration.
+
+## Marketplace rehearsal, 28 November 2026
+
+The local connected purchase test uses the application’s actual stores, account permissions, paperwork review, signature verification, cart, order logic, webhook handler, ledger and holdings lookup. It simulates the external sign-in, payment and blockchain transports. One 200 birr test purchase generated a 10 birr commission and a 190 birr cooperative share. Replaying the payment notice produced one charge. After delivery confirmation the buyer held the passport. [Connected purchase test](../tests/marketplace-purchase.test.ts)
+
+A phone-sized browser submitted separate product and work-in-progress photos in an authenticated local cooperative. The saved cover matched the exact compressed bytes displayed in the preview. A 1,150-character unbroken story, a long title and long materials text fit within 360 pixels. The independent practice-workshop browser regression verifies the same file on the review screen and in a retried submission. The published gabi record already contains the sample illustration. [Public signed record](https://tibeb-passport.vercel.app/api/metadata/craft-59c0a401-8ed1-4abf-a38e-1bb512bb1852)
+
+A separate 360px buyer and administrator browser rehearsal exercised saving a craft, reporting a passport, receiving a moderation response, publishing a bilingual editorial on the home page, changing a test commission and denying a buyer access to administrative settings. Test identities and stores were disposable. Live payment, message delivery, release of production funds and physical shipping were outside these rehearsals.
+
+A release server loaded both signed catalogue records from the bundled snapshot and checked live Devnet and the published origin. All 21 strict smoke probes passed. In a separate Pixel browser test, the real scarf verified and the lookalike failed its issuer check. An intermittent hosted-story connection failure observed in earlier runs motivated a single retry within the existing six-second deadline. The health probe similarly retries within three seconds.
+
+A Chromium Pixel Slow 4G trial measured largest contentful paint of 3.38 seconds for home, 2.43 seconds for the shop and 1.48 seconds for the recorded scarf passport. Each figure comes from one local-server run with browser network throttling.
+
+The final marketplace build passed lint, type checking, both secret scans and 183 automated tests across 50 files. The default desktop and phone browser run passed 40 tests and skipped 10 cases that require specific environment settings. A separate phone run enabled two live-network cases and passed both.

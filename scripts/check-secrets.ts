@@ -21,6 +21,13 @@ const secretNames = [
   "COOP_ACCESS_CODE",
   "UPSTASH_REDIS_REST_TOKEN",
   "VERCEL_TOKEN",
+  "CHAPA_SECRET_KEY",
+  "CHAPA_WEBHOOK_SECRET",
+  "PASSPORT_CUSTODY_SECRET",
+  "TIBEB_PRIVATE_DATA_KEY",
+  "TWILIO_AUTH_TOKEN",
+  "RESEND_API_KEY",
+  "CRON_SECRET",
 ];
 
 export function containsKeyMaterial(text: string, bundle = false): boolean {

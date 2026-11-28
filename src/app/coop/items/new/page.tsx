@@ -28,7 +28,9 @@ export default async function RegisterPage() {
       </main>
     );
   }
-  const makers = await getStore().list("makers");
+  const makers = (await getStore().list("makers")).filter(
+    (maker) => maker.sampleData,
+  );
   return (
     <main className="registration-page">
       <SampleDataBadge locale={locale} />

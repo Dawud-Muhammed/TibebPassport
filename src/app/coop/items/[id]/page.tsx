@@ -1,3 +1,5 @@
+import { DocumentImage } from "@/components/document-image";
+import { craftPhotoPath } from "@/lib/domain/craft-photo";
 import Link from "next/link";
 import { ListingControl } from "@/components/coop-actions";
 import { CoopStatus } from "@/components/coop-status";
@@ -43,6 +45,16 @@ export default async function ConsoleItemPage({
         <CoopStatus locale={locale} status={status} />
       </div>
       <section className="coop-details">
+        {craftPhotoPath(item.image) && (
+          <DocumentImage
+            className="coop-item-photo"
+            src={craftPhotoPath(item.image)!}
+            alt={item.title[locale] ?? item.title.en}
+            width={768}
+            height={520}
+            eager
+          />
+        )}
         {item.sampleData && <SampleDataBadge locale={locale} />}
         <dl>
           {[

@@ -2,6 +2,7 @@ import { lookup } from "node:dns";
 import http from "node:http";
 import https from "node:https";
 import { BlockList, isIP } from "node:net";
+import { setTimeout as delay } from "node:timers/promises";
 import { z } from "zod";
 
 const privateRanges = new BlockList();
@@ -80,12 +81,59 @@ export function storyUrl(value: string, origin: string, allowLocal: boolean) {
   return { url, local };
 }
 
+class TemporaryReadError extends Error {}
+const temporaryNetworkCodes = new Set([
+  "ECONNRESET",
+  "ECONNREFUSED",
+  "ECONNABORTED",
+  "ETIMEDOUT",
+  "EPIPE",
+  "EAI_AGAIN",
+  "ENETUNREACH",
+  "EHOSTUNREACH",
+  "ERR_STREAM_PREMATURE_CLOSE",
+]);
+function canRetry(error: unknown) {
+  return (
+    error instanceof TemporaryReadError ||
+    (error instanceof Error &&
+      "code" in error &&
+      temporaryNetworkCodes.has(String(error.code)))
+  );
+}
+
 export async function fetchStoryText(
   value: string,
   origin: string,
   allowLocal = allowLocalStories(),
 ) {
   const { url, local } = storyUrl(value, origin, allowLocal);
+  const deadline = AbortSignal.timeout(6000);
+  const firstAttempt = AbortSignal.timeout(5000);
+  try {
+    return await readStory(
+      url,
+      local,
+      AbortSignal.any([deadline, firstAttempt]),
+    );
+  } catch (error) {
+    if (
+      deadline.aborted ||
+      error instanceof UnsafeStoryError ||
+      (!canRetry(error) &&
+        !(
+          firstAttempt.aborted &&
+          error instanceof Error &&
+          error.name === "AbortError"
+        ))
+    )
+      throw error;
+    await delay(100, undefined, { signal: deadline });
+    return readStory(url, local, deadline);
+  }
+}
+
+function readStory(url: URL, local: boolean, signal: AbortSignal) {
   const client = url.protocol === "https:" ? https : http;
   const max = 65_536;
   return new Promise<string>((resolve, reject) => {
@@ -118,7 +166,7 @@ export async function fetchStoryText(
           });
         },
         agent: false,
-        signal: AbortSignal.timeout(5000),
+        signal,
         headers: { Accept: "application/json", "Accept-Encoding": "identity" },
       },
       (response) => {
@@ -131,7 +179,14 @@ export async function fetchStoryText(
               ? new UnsafeStoryError(
                   "Redirected story documents are not accepted.",
                 )
-              : new Error("Could not read the story document."),
+              : response.statusCode === 429 ||
+                  (response.statusCode !== undefined &&
+                    response.statusCode >= 500 &&
+                    response.statusCode < 600)
+                ? new TemporaryReadError(
+                    "The story server is temporarily unavailable.",
+                  )
+                : new Error("Could not read the story document."),
           );
           return;
         }
@@ -158,7 +213,7 @@ export async function fetchStoryText(
         });
         response.on("error", reject);
         response.on("aborted", () =>
-          reject(new Error("Story stream was interrupted.")),
+          reject(new TemporaryReadError("Story stream was interrupted.")),
         );
         response.on("end", () =>
           resolve(Buffer.concat(chunks).toString("utf8")),

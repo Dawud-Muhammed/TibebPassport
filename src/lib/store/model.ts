@@ -30,6 +30,8 @@ export const schemas = {
   stories: storyDocumentSchema,
   receipts: saleReceiptSchema,
   media: mediaSchema,
+  reviewPhotos: mediaSchema,
+  makerPortraits: mediaSchema,
   registrations: z.strictObject({ digest: z.string().regex(/^[0-9a-f]{64}$/) }),
 };
 export type Table = keyof typeof schemas;

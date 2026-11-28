@@ -1,3 +1,6 @@
+import {getCalendar} from "@/lib/i18n/calendar";
+import { DocumentImage } from "@/components/document-image";
+import { craftPhotoPath } from "@/lib/domain/craft-photo";
 import Link from "next/link";
 import { Suspense } from "react";
 import { CoopStatus } from "@/components/coop-status";
@@ -27,6 +30,7 @@ export default async function ItemsDashboard() {
     getT(),
     consoleCooperative(),
   ]);
+  const {formatDate}=await getCalendar(locale);
   const items = coop
     ? (await getStore().list("items")).filter(
         (row) => row.cooperativeId === coop.id,
@@ -58,9 +62,7 @@ export default async function ItemsDashboard() {
               {t("Verified by", "ያረጋገጠው")} <strong>{coop.verifiedBy}</strong>
               <br />
               <time dateTime={coop.verifiedSince}>
-                {new Date(coop.verifiedSince).toLocaleDateString(locale, {
-                  timeZone: "UTC",
-                })}
+                {formatDate(coop.verifiedSince)}
               </time>
             </p>
           </div>
@@ -72,11 +74,21 @@ export default async function ItemsDashboard() {
           <ul>
             {items.map((item) => (
               <li key={item.id}>
-                <div>
-                  <a href={`/coop/items/${item.id}`}>
-                    {item.title[locale] ?? item.title.en}
-                  </a>
-                  <p>{item.craft[locale] ?? item.craft.en}</p>
+                <div className="coop-item-summary">
+                  {craftPhotoPath(item.image) && (
+                    <DocumentImage
+                      src={craftPhotoPath(item.image)!}
+                      width={96}
+                      height={96}
+                      alt=""
+                    />
+                  )}
+                  <div>
+                    <a href={`/coop/items/${item.id}`}>
+                      {item.title[locale] ?? item.title.en}
+                    </a>
+                    <p>{item.craft[locale] ?? item.craft.en}</p>
+                  </div>
                 </div>
                 <span className="coop-price">
                   {new Intl.NumberFormat(locale, {

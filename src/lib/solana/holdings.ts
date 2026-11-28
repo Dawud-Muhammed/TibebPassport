@@ -45,8 +45,13 @@ export async function ownedPassports(wallet: string) {
       : report.owner === wallet
         ? "asset"
         : "receipt";
+    const hidden =
+      item.id.startsWith("unit-") &&
+      (await import("@/lib/marketplace/products")
+        .then(({ makerConsentWithdrawn }) => makerConsentWithdrawn(item.id))
+        .catch(() => true));
     passports.push({
-      item,
+      item: hidden ? null : item,
       address,
       verdict: report.verdict,
       ownershipSource,

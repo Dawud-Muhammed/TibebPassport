@@ -19,3 +19,7 @@ All Amharic text is a draft pending review by an Amharic-speaking craft cooperat
 ## Font credits
 
 Bricolage Grotesque, Hanken Grotesk, JetBrains Mono and Noto Sans Ethiopic are self-hosted variable WOFF2 fonts. The Latin and Ethiopic subsets come from Fontsource Variable release 5.3.0. Their original SIL Open Font Licenses accompany the files in `src/app/fonts/`.
+
+## Marketplace trial
+
+The new English and Amharic purchase, cooperative application, field visit, review, delivery, consent, privacy and dispute flows also need native-speaker review. Confirm the tax and delivery wording with the operators who will use it. Both date formats represent the same instant in Addis Ababa.

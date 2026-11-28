@@ -7,7 +7,7 @@ import { hashStoryDocument } from "../src/lib/domain/canonical";
 import { checkIds } from "../src/lib/domain/schemas";
 import { buildStoryDocument } from "../src/lib/domain/story";
 import { signVouch, vouchMessage } from "../src/lib/domain/vouch";
-import { smoke } from "./smoke";
+import { smoke, smokePages } from "./smoke";
 
 const origin = "https://qa.tibeb.test";
 const testIssuer = nacl.sign.keyPair();
@@ -44,19 +44,7 @@ function fixture(canonical = origin) {
         rpcResponds: true,
       }),
     ],
-    ...Object.entries({
-      "/": "Know who made it.",
-      "/scan": "Scan a craft tag",
-      "/shop": "Shop",
-      "/demo": "Try a scarf passport",
-      "/shop/entoto-cotton-netela": "Entoto cotton netela",
-      "/me": "My Passports",
-      "/coop": "For makers",
-      "/coop/items": "Our crafts",
-      "/coop/items/new": "Create a passport",
-      "/p/11111111111111111111111111111111": "Maker’s story unavailable",
-      "/receipt/invalid": "Receipt unavailable",
-    }).map(([path, heading]): [string, Response] => [path, page(heading)]),
+    ...Object.entries(smokePages).map(([path, heading]): [string, Response] => [path, page(heading)]),
   ]);
   const samples = [false, true].map((forged) => {
     const address = bs58.encode(new Uint8Array(32).fill(forged ? 42 : 21));
@@ -102,7 +90,7 @@ it("discovers two distinct assets from canonical metadata and checks both pages 
   const { request } = fixture(canonical);
   const result = await smoke({ url: origin, canonicalUrl: canonical, request });
   expect(result.failures).toEqual([]);
-  expect(result.passed).toHaveLength(14);
+  expect(result.passed).toHaveLength(Object.keys(smokePages).length + 3);
   expect(result.pending).toEqual([]);
 });
 
@@ -249,7 +237,7 @@ it("sends preview authentication only to the supplied HTTPS preview and redacts 
     bypassSecret: credential,
   });
   expect(new Set(seen)).toEqual(new Set([preview]));
-  expect(result.failures).toHaveLength(14);
+  expect(result.failures).toHaveLength(Object.keys(smokePages).length + 3);
   expect(result.failures.join(" ")).not.toContain(credential);
   seen.length = 0;
   const ordinary = await smoke({
@@ -258,7 +246,7 @@ it("sends preview authentication only to the supplied HTTPS preview and redacts 
     bypassSecret: credential,
   });
   expect(new Set(seen)).toEqual(new Set([origin]));
-  expect(ordinary.failures).toHaveLength(14);
+  expect(ordinary.failures).toHaveLength(Object.keys(smokePages).length + 3);
 });
 
 it("requires the actual app HTML on core routes before seeding and recognizes an authenticated console gate", async () => {

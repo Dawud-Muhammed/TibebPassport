@@ -8,6 +8,7 @@ import { getServerEnv } from "../env";
 import { registerPassport, readPassportOnChain } from "../solana/passport";
 import { walletAddress } from "../solana/keys";
 import { getStore } from "../store";
+import { saveCraftPhoto } from "./registration-photo";
 import { mediaSchema } from "../store/model";
 import { ApiError } from "./api";
 import { clientIp } from "./session";
@@ -45,7 +46,7 @@ export async function submitRegistration(
     "id" in data.maker
       ? await store.get("makers", data.maker.id)
       : { ...data.maker, id: `maker-${data.requestId}`, sampleData: true };
-  if (!maker)
+  if (!maker || !maker.sampleData)
     throw new ApiError(
       400,
       "MAKER_UNKNOWN",
@@ -98,12 +99,10 @@ export async function submitRegistration(
         "This maker already has a different saved record.",
       );
   }
-  let image = "/demo/scarf.svg";
-  if (data.photo !== "sample") {
-    const mediaId = sha256Hex(data.photo.data);
-    await store.create("media", mediaId, data.photo);
-    image = `/api/media/${mediaId}`;
-  }
+  const image =
+    data.photo === "sample"
+      ? "/demo/scarf.svg"
+      : await saveCraftPhoto(store, data.photo);
   const { title, craft, materials, hoursToMake, priceEtb, story, consent } =
     data;
   const item = {

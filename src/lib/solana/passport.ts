@@ -30,6 +30,7 @@ import { readServerEnv } from "../env-schema";
 import { getStore } from "../store";
 import { explorerAddress, explorerTx } from "./explorer";
 import { loadSecret } from "./keys";
+import { getMarketplaceIssuer } from "./marketplace-issuer";
 import { getUmi } from "./umi";
 
 import type { RegistrationStep } from "../domain/registration-events";
@@ -39,7 +40,7 @@ type RegisterInput = {
   item: CraftItem;
   maker: Maker;
   cooperative: Cooperative;
-  role?: "coop" | "forger";
+  role?: "coop" | "forger" | "marketplace";
 };
 
 function deriveSigner(
@@ -152,12 +153,14 @@ export async function registerPassport({
 }: RegisterInput) {
   const item = craftItemSchema.parse(submitted);
   const env = readServerEnv(process.env);
-  const umi = await getUmi(role);
-  const secret = loadSecret(role);
+  const { umi, secret } =
+    role === "marketplace"
+      ? await getMarketplaceIssuer(cooperative.id)
+      : { umi: await getUmi(role), secret: loadSecret(role) };
   if (umi.identity.publicKey !== cooperative.wallet)
     throw new Error("The issuer wallet does not match the cooperative.");
   const store = getStore();
-  if (role === "coop") {
+  if (role !== "forger") {
     const issuer = await store.get("cooperatives", cooperative.id);
     if (issuer?.status !== "verified" || issuer.wallet !== cooperative.wallet)
       throw new Error(
@@ -254,6 +257,7 @@ export async function registerPassport({
           asset,
           collection: onChainCollection,
           owner: umi.identity.publicKey,
+          authority: umi.identity,
           name: item.title.en,
           uri: mintUri,
           plugins: [{ type: "Attributes", attributeList }],

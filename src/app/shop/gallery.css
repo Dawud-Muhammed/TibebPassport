@@ -1,0 +1,218 @@
+.gallery-heading {
+  border-bottom: var(--rule);
+  padding-bottom: 1.2rem;
+  margin-bottom: 1.2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+.gallery-heading p {
+  max-width: 38ch;
+}
+.gallery-search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.6rem 1rem;
+  margin: 1rem 0 2rem;
+}
+.gallery-search label,
+.community-form label {
+  display: grid;
+  gap: 0.3rem;
+  font-weight: 700;
+}
+.gallery-search :is(input, select),
+.community-form :is(input, select, textarea) {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid #746b59;
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 0.6rem 0.8rem;
+  font: inherit;
+}
+.gallery-search .search-label {
+  flex: 1 1 16rem;
+}
+.gallery-search details {
+  min-width: 7rem;
+}
+.gallery-search details[open] {
+  flex-basis: 100%;
+}
+.gallery-search summary,
+.gallery-controls a {
+  cursor: pointer;
+  min-height: 48px;
+  align-content: center;
+  font-weight: 700;
+}
+.gallery-controls {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+.filter-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+  gap: 0.8rem;
+  padding: 0.85rem;
+  border: var(--rule);
+  background: var(--cotton-deep);
+}
+.listing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  gap: clamp(1rem, 2.4vw, 1.8rem);
+  align-items: start;
+}
+.gallery-card {
+  background: var(--paper);
+  border: 1px solid #b0a48e;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.gallery-card > a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+.gallery-card:focus-within {
+  outline: 3px solid var(--indigo);
+  outline-offset: 3px;
+}
+.gallery-image {
+  background: var(--cotton-deep);
+  aspect-ratio: 4/3;
+  overflow: hidden;
+}
+.gallery-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.25s;
+}
+@media (hover: hover) {
+  .gallery-card:hover .gallery-image img {
+    transform: scale(1.035);
+  }
+  .gallery-card:hover h2 {
+    text-decoration: underline;
+    text-underline-offset: 0.12em;
+  }
+}
+.gallery-caption {
+  padding: 1rem 1.15rem 1.2rem;
+}
+.gallery-meta,
+.gallery-price {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: space-between;
+}
+.gallery-meta {
+  color: #574b36;
+  font-weight: 700;
+}
+.gallery-caption h2 {
+  margin: 0.55rem 0 0.25rem;
+  font-size: clamp(1.45rem, 2.3vw, 2rem);
+}
+.gallery-price {
+  border-top: 1px solid var(--cotton-deep);
+  margin-top: 0.8rem;
+  padding-top: 0.65rem;
+  color: var(--indigo);
+}
+.gallery-price strong {
+  font-size: 1.22rem;
+  font-variant-numeric: tabular-nums;
+}
+.gallery-caption small {
+  display: block;
+  font-weight: 700;
+  color: #605033;
+}
+.gallery-empty {
+  padding: 1.5rem;
+  border: 1px dashed #796d58;
+}
+.community-page {
+  max-width: 78rem;
+}
+.community-page > * + *,
+.community-form > * + * {
+  margin-top: 1rem;
+}
+.community-page .actions a,
+.community-block a,
+.community-form summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  min-width: 48px;
+}
+.community-block {
+  display: grid;
+  justify-items: start;
+  gap: 0.65rem;
+  margin-block: 1.2rem;
+  border-top: var(--rule);
+  padding-top: 1rem;
+}
+.community-form {
+  width: min(100%, 44rem);
+}
+.community-form textarea {
+  min-height: 8rem;
+}
+.community-form .inline-check {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  min-height: 48px;
+}
+.community-form .inline-check input {
+  min-height: 0;
+  width: 1.3rem;
+  height: 1.3rem;
+}
+.shop-profile-link {
+  display: inline-flex;
+  min-height: 48px;
+  min-width: 48px;
+  align-items: center;
+}
+.gallery-materials {
+  margin-block: 0.4rem 0.7rem;
+  color: #554c3d;
+}
+@media (min-width: 48rem) {
+  .gallery-card:only-child {
+    grid-column: 1 / -1;
+  }
+  .gallery-card:only-child > a {
+    display: grid;
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  }
+  .gallery-card:only-child .gallery-image {
+    aspect-ratio: 1.72;
+  }
+  .gallery-card:only-child .gallery-caption {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(1.5rem, 4vw, 3.5rem);
+  }
+  .gallery-card:only-child h2 {
+    font-size: clamp(2.25rem, 3.6vw, 4rem);
+  }
+}

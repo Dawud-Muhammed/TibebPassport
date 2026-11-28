@@ -1,6 +1,7 @@
+import { ProductCommunity } from "@/components/product-community";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
 import { sampleItem, sampleItemId, sampleMaker } from "../../../../seed/demo";
 import { SampleDataBadge, Skeleton } from "@/components/ui";
@@ -18,7 +19,7 @@ type Props = { params: Promise<{ id: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const { t, locale } = await getT();
-  const item = idSchema.safeParse(id).success
+  const item = !id.startsWith("unit-") && idSchema.safeParse(id).success
     ? await getStore()
         .get("items", id)
         .catch(() => null)
@@ -39,6 +40,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ShopDetail({ params }: Props) {
   const { id } = await params;
   if (!idSchema.safeParse(id).success) notFound();
+  if (id.startsWith("unit-")) {
+    const product = /^unit-([a-f0-9-]{36})-/.exec(id)?.[1];
+    if (product) redirect("/products/" + product);
+    notFound();
+  }
   const { t, locale } = await getT();
   const store = getStore();
   const lookup = await store.get("items", id).then(
@@ -100,7 +106,7 @@ export default async function ShopDetail({ params }: Props) {
               <div>
                 <dt>{t("Made by", "የሠራው")}</dt>
                 <dd>
-                  {localized(author.firstName, locale)} ·{" "}
+                  <a className="shop-profile-link" href={"/makers/" + item.makerId}>{localized(author.firstName, locale)}</a> ·{" "}
                   {localized(author.region, locale)}
                 </dd>
               </div>
@@ -122,7 +128,7 @@ export default async function ShopDetail({ params }: Props) {
             <Price etb={item.priceEtb} locale={locale} />
             <p>
               {t(
-                `To try buying this scarf, you pay ${sol} test SOL in free practice money.`,
+                `To try buying this craft, you pay ${sol} test SOL in free practice money.`,
                 `ይህን ሻርፕ መግዛት ለመሞከር በነፃ የሙከራ ገንዘብ ${sol} የሙከራ SOL ይከፍላሉ።`,
               )}
             </p>
@@ -147,6 +153,7 @@ export default async function ShopDetail({ params }: Props) {
         <h2>{t("The maker’s story", "የሠሪው ታሪክ")}</h2>
         <p>{localized(doc?.tibeb.story ?? item.story, locale)}</p>
       </section>
+      <ProductCommunity itemId={id} locale={locale} practice />
     </main>
   );
 }

@@ -38,3 +38,9 @@ The default mobile Lighthouse performance medians were 89 on home, 90 on shop an
 ### Submission evidence
 
 The organizer’s rules have not been supplied. Add them to [HACKATHON_RULES.md](HACKATHON_RULES.md) and reconcile the eligibility window, track, video format and deadline against the [submission checklist](SUBMISSION_CHECKLIST.md). The three-minute script and screenshots are ready. The practice sale has a public receipt. An Amharic-speaking cooperative reviewer can use the [copy review notes](COPY.md) before a field pilot.
+
+### Birr marketplace trial
+
+On 28 November 2026 the linked Vercel production variable list and local environment had no Chapa test checkout key, webhook secret, cooperative test subaccount map, Twilio Verify credentials, private-document encryption key or buyer custody key. Provider requests and delivery of real messages require the operator’s accounts. Test-mode payment verification, refunds and notifications can be exercised with simulated provider responses locally. For a hosted trial, configure the providers and back up the private keys before creating accounts. [Marketplace setup](MARKETPLACE.md#connect-the-providers)
+
+The current network is Solana Devnet. Real bank settlement, international courier bookings, tax compliance, export approval and independent native-language review have not been verified. Actual operation needs a merchant agreement, carrier arrangements and review of data handling and invoices. A marketplace test receipt is not proof of a bank payout or a booking.

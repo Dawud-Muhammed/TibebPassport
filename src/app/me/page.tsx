@@ -1,3 +1,5 @@
+import { currentMarketplaceUser } from "@/lib/marketplace/auth";
+import { buyerPassports } from "@/lib/commerce/inventory";
 import { DocumentImage } from "@/components/document-image";
 import { Suspense } from "react";
 import {
@@ -60,15 +62,15 @@ async function Holdings({
         <ul className="holdings-list">
           {passports.map(({ address, item, verdict, ownershipSource }) => (
             <li key={address}>
-              <DocumentImage src={item.image} alt="" width={140} height={140} />
+              {item && <DocumentImage src={item.image} alt="" width={140} height={140} />}
               <div className="stack">
-                {item.sampleData && <SampleDataBadge locale={locale} />}
+                {item?.sampleData && <SampleDataBadge locale={locale} />}
                 <h2>
                   <a href={"/p/" + address}>
-                    {item.title[locale] ?? item.title.en}
+                    {item ? item.title[locale] ?? item.title.en : t("Craft passport","የእጅ ሥራ ፓስፖርት")}
                   </a>
                 </h2>
-                <p>{item.craft[locale] ?? item.craft.en}</p>
+                <p>{item ? item.craft[locale] ?? item.craft.en : t("The maker’s details are unavailable.","የሠሪው መረጃ አይገኝም።")}</p>
                 <div>
                   <StatusPill
                     tone={
@@ -135,6 +137,10 @@ export default async function MyPassportsPage({
   searchParams: Promise<{ wallet?: string | string[] }>;
 }) {
   const [{ t, locale }, query] = await Promise.all([getT(), searchParams]);
+  const account = await currentMarketplaceUser();
+  const purchases = account
+    ? await buyerPassports(account.id).catch(() => null)
+    : [];
   const wallet = typeof query.wallet === "string" ? query.wallet.trim() : "";
   const parsed = addressSchema.safeParse(wallet);
   let sharedWallet: string | undefined;
@@ -147,13 +153,46 @@ export default async function MyPassportsPage({
     <main className="holdings-page stack">
       <header className="stack">
         <h1>{t("passports")}</h1>
-        <p>
-          {t(
-            "Your wallet holds the passports you buy. Choose the wallet you used at checkout.",
-            "የገዟቸው ዕቃዎች ፓስፖርቶች በቦርሳዎ ይገኛሉ። ለግዢ የተጠቀሙበትን ቦርሳ ይምረጡ።",
-          )}
-        </p>
       </header>
+      {account && (
+        <section className="stack">
+          <h2>{t("From my orders", "ከትዕዛዞቼ")}</h2>
+          {purchases === null ? (
+            <p>
+              {t(
+                "Order passports could not be loaded.",
+                "የትዕዛዝ ፓስፖርቶች ሊጫኑ አልቻሉም።",
+              )}
+            </p>
+          ) : purchases.length ? (
+            <ul className="stack">
+              {purchases.map((x) => (
+                <li key={x.unitId}>
+                  <LinkButton variant="secondary" href={"/p/" + x.assetAddress}>
+                    {x.title}
+                  </LinkButton>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p>
+              {t(
+                "Your craft’s passport appears here after delivery and transfer.",
+                "ዕቃው ከደረሰና ከተላለፈ በኋላ ፓስፖርቱ እዚህ ይታያል።",
+              )}
+            </p>
+          )}
+          <LinkButton href="/orders" variant="quiet">
+            {t("My orders", "ትዕዛዞቼ")}
+          </LinkButton>
+        </section>
+      )}
+      <p>
+        {t(
+          "For a practice purchase, choose the wallet you used at checkout.",
+          "ለሙከራ ግዢ የተጠቀሙበትን ቦርሳ ይምረጡ።",
+        )}
+      </p>
       <div className="holdings-tools stack">
         <div className="actions">
           <ConnectHoldingsWallet locale={locale} />

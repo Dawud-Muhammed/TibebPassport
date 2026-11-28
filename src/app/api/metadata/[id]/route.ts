@@ -8,6 +8,17 @@ export async function GET(
 ) {
   return api(request, async () => {
     const id = idSchema.parse((await params).id);
+    if (
+      id.startsWith("unit-") &&
+      (await (
+        await import("@/lib/marketplace/products")
+      ).makerConsentWithdrawn(id))
+    )
+      throw new ApiError(
+        410,
+        "CONSENT_WITHDRAWN",
+        "The maker withdrew this story.",
+      );
     const doc = await getStore().get("stories", id);
     if (!doc)
       throw new ApiError(

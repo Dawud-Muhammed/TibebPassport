@@ -13,6 +13,10 @@ import { generateSigner } from "@metaplex-foundation/umi";
 import { createUmi } from "@metaplex-foundation/umi-bundle-defaults";
 import bs58 from "bs58";
 
+const consent = vi.hoisted(() => vi.fn());
+vi.mock("@/lib/marketplace/products", () => ({
+  makerConsentWithdrawn: consent,
+}));
 vi.mock("./umi", () => ({ getUmi: vi.fn() }));
 vi.mock("./verify", () => ({ verifyPassport: vi.fn() }));
 vi.mock("@/lib/store", async (original) => ({
@@ -34,7 +38,11 @@ it("identifies historical receipts when owner queries fail and removes transferr
   const umi = createUmi("https://api.devnet.solana.com");
   const buyer = generateSigner(umi).publicKey;
   const assetAddress = generateSigner(umi).publicKey;
-  const item = { ...sampleItem, assetAddress };
+  const item = {
+    ...sampleItem,
+    assetAddress,
+    id: "unit-90f18723-87b8-46bf-863e-b8d51df4b944-1",
+  };
   const signature = bs58.encode(new Uint8Array(64));
   await store.put("items", item.id, item);
   await store.put("receipts", signature, {
@@ -59,10 +67,16 @@ it("identifies historical receipts when owner queries fail and removes transferr
     proof: {},
   };
   vi.mocked(verifyPassport).mockResolvedValueOnce(report);
+  consent.mockResolvedValueOnce(true);
   expect(await ownedPassports(buyer)).toMatchObject({
     source: "receipts",
     passports: [
-      { address: assetAddress, ownerConfirmed: false, verdict: "unavailable" },
+      {
+        address: assetAddress,
+        item: null,
+        ownerConfirmed: false,
+        verdict: "unavailable",
+      },
     ],
   });
   vi.mocked(verifyPassport).mockResolvedValueOnce({

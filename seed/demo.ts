@@ -9,14 +9,13 @@ export const sampleMaker: Maker = {
   sampleData: true,
 };
 
+export const sampleCooperativeName = { en: "Entoto Weavers Cooperative (Sample)", am: "የእንጦጦ ሸማኔዎች ማኅበር (ናሙና)" };
+
 // The registry binds this sample identity to the actual Devnet cooperative key at seed time.
 export function sampleCooperative(wallet: string): Cooperative {
   return {
     id: "entoto-weavers",
-    name: {
-      en: "Entoto Weavers Cooperative (Sample)",
-      am: "የእንጦጦ ሸማኔዎች ማኅበር (ናሙና)",
-    },
+    name: sampleCooperativeName,
     region: sampleMaker.region,
     wallet,
     status: "verified",

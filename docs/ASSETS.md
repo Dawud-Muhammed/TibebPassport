@@ -35,3 +35,7 @@ The project code is licensed under MIT. The individual packages keep their own l
 ## AI assistance
 
 OpenAI Codex assisted with implementation, testing and documentation. The repository’s phase plan also names Claude. The available work history confirms Codex use only.
+
+The market diorama in `public/demo/market-studio.webp` is original AI-generated editorial artwork made for this storefront. The image measures 1,240 × 827 and weighs 137,462 bytes. Its only use is the homepage introduction. Craft listings use their own stored images.
+
+The weaving-workshop illustration in `public/demo/workshop-studio.webp` is original AI-generated editorial artwork on the cooperative landing page. It measures 780 × 520 and weighs 79,506 bytes.

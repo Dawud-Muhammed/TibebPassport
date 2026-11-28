@@ -1,5 +1,8 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import sharp from "sharp";
+import { getStore } from "@/lib/store";
+import { craftPhotoPath } from "@/lib/domain/craft-photo";
 import { ImageResponse } from "next/og";
 import { motifPaths, weave } from "@/components/tibeb-band";
 import { hashStoryDocument, sha256Hex } from "@/lib/domain/canonical";
@@ -24,6 +27,21 @@ export default async function PassportImage({
   const title = record?.item.title.en ?? "Craft passport";
   const subtitle = record?.item.title.am ?? "የእጅ ሥራ ፓስፖርት";
   const validAddress = addressSchema.safeParse(address).success;
+  const mediaId =
+    record &&
+    craftPhotoPath(record.document.image)?.match(
+      /^\/api\/media\/([a-f0-9]{64})$/,
+    )?.[1];
+  const photo = mediaId ? await getStore().get("media", mediaId) : null;
+  const thumbnail = photo
+    ? await sharp(Buffer.from(photo.data, "base64"), {
+        limitInputPixels: 16_000_000,
+      })
+        .resize(310, 350, { fit: "contain", background: "#e9e0cd" })
+        .png()
+        .toBuffer()
+        .catch(() => null)
+    : null;
   const [display, ethiopic] = await Promise.all([
     readFile(join(process.cwd(), "src/app/fonts/bricolage-og.woff")),
     readFile(join(process.cwd(), "src/app/fonts/ethiopic-og.woff")),
@@ -89,28 +107,37 @@ export default async function PassportImage({
             {subtitle}
           </div>
         </div>
-        <svg width="220" height="260" viewBox="0 0 100 120">
-          <rect
-            x="1"
-            y="1"
-            width="98"
-            height="118"
-            fill="#E9E0CD"
-            stroke="#16140F"
+        {thumbnail ? (
+          <img
+            width={310}
+            height={350}
+            src={"data:image/png;base64," + thumbnail.toString("base64")}
+            alt=""
           />
-          {Array.from({ length: 30 }, (_, i) => {
-            const tile = tiles[i % tiles.length]!;
-            return (
-              <path
-                key={i}
-                d={motifPaths[tile.motif]}
-                fillRule="evenodd"
-                fill={tile.dye}
-                transform={`translate(${7 + (i % 5) * 18} ${7 + Math.floor(i / 5) * 18})`}
-              />
-            );
-          })}
-        </svg>
+        ) : (
+          <svg width="220" height="260" viewBox="0 0 100 120">
+            <rect
+              x="1"
+              y="1"
+              width="98"
+              height="118"
+              fill="#E9E0CD"
+              stroke="#16140F"
+            />
+            {Array.from({ length: 30 }, (_, i) => {
+              const tile = tiles[i % tiles.length]!;
+              return (
+                <path
+                  key={i}
+                  d={motifPaths[tile.motif]}
+                  fillRule="evenodd"
+                  fill={tile.dye}
+                  transform={`translate(${7 + (i % 5) * 18} ${7 + Math.floor(i / 5) * 18})`}
+                />
+              );
+            })}
+          </svg>
+        )}
       </div>
       <div
         style={{

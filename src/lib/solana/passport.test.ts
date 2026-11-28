@@ -191,3 +191,59 @@ it("distinguishes missing accounts from RPC outages", async () => {
   vi.mocked(getUmi).mockRejectedValueOnce(new Error("offline"));
   await expect(readPassportOnChain(issuer)).rejects.toThrow(/offline/);
 });
+
+it("serves each uploaded photo's exact bytes from the signed passport even after another craft is registered", async () => {
+  const { submitRegistration } = await import("../security/registration");
+  const { passportRecord } = await import("../domain/catalog");
+  const { GET: media } = await import("@/app/api/media/[id]/route");
+  const { default: sharp } = await import("sharp");
+  const origin = "http://localhost:3000";
+  const { firstName, region, practiceYears } = sampleMaker;
+  const { title, craft, story, consent, materials, hoursToMake, priceEtb } =
+    sampleItem;
+  const captures = [];
+  for (const background of ["gold", "green"]) {
+    const bytes = await sharp({
+      create: { width: 64, height: 48, channels: 3, background },
+    })
+      .webp()
+      .toBuffer();
+    const payload = {
+      requestId: crypto.randomUUID(),
+      vouch: true as const,
+      photo: {
+        contentType: "image/webp" as const,
+        data: bytes.toString("base64"),
+      },
+      maker: { firstName, region, practiceYears },
+      title,
+      craft,
+      story,
+      consent,
+      materials,
+      hoursToMake,
+      priceEtb,
+    };
+    const { assetAddress } = await submitRegistration(
+      new Request(origin + "/api/items"),
+      payload,
+    );
+    captures.push({ assetAddress, bytes });
+  }
+  const urls = [];
+  for (const { assetAddress, bytes } of captures) {
+    const record = await passportRecord(assetAddress);
+    expect(record?.document.image).toBe(origin + record?.item.image);
+    expect(record?.document.properties.files[0]?.uri).toBe(
+      record?.document.image,
+    );
+    const id = record!.item.image.split("/").pop()!;
+    const result = await media(new Request(origin + record!.item.image), {
+      params: Promise.resolve({ id }),
+    });
+    expect(result.headers.get("content-type")).toBe("image/webp");
+    expect(Buffer.from(await result.arrayBuffer())).toEqual(bytes);
+    urls.push(record!.item.image);
+  }
+  expect(new Set(urls).size).toBe(2);
+});

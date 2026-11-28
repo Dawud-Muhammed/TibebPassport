@@ -1,0 +1,16 @@
+export const stages = {
+  pending: ["Awaiting payment", "ክፍያ በመጠበቅ ላይ"],
+  paid: ["Payment confirmed", "ክፍያ ተረጋግጧል"],
+  placed: ["Order placed", "ትዕዛዝ ቀርቧል"],
+  accepted: ["Accepted", "ተቀባይነት አግኝቷል"],
+  packed: ["Packed", "ታሽጓል"],
+  shipped: ["On its way or ready for pickup", "በመንገድ ላይ ወይም ለመወሰድ ዝግጁ"],
+  delivered: ["Delivered", "ደርሷል"],
+  expired: ["Payment expired", "የክፍያ ጊዜ አልፏል"],
+  failed: ["Payment failed", "ክፍያው አልተሳካም"],
+  cancelled: ["Cancelled", "ተሰርዟል"],
+  refunded: ["Refund confirmed", "ተመላሽ ክፍያ ተረጋግጧል"],
+  refund_requested: ["Refund requested", "ተመላሽ ክፍያ ተጠይቋል"],
+  dispute_opened: ["Issue reported", "ችግር ተመዝግቧል"],
+  dispute_closed: ["Issue reviewed", "ችግሩ ተገምግሟል"],
+} as const;

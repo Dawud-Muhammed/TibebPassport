@@ -13,7 +13,7 @@ export function passportAddress(input: string, origin: string): string | null {
       !["http:", "https:"].includes(url.protocol)
     )
       return null;
-    const match = /^\/p\/([1-9A-HJ-NP-Za-km-z]+)\/?$/.exec(url.pathname);
+    const match = /^\/(?:p|tag)\/([1-9A-HJ-NP-Za-km-z]+)\/?$/.exec(url.pathname);
     return match?.[1] && addressSchema.safeParse(match[1]).success
       ? match[1]
       : null;

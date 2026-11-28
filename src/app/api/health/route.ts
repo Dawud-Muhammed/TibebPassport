@@ -10,21 +10,34 @@ const reply = z.object({
   result: z.literal("ok"),
 });
 
+async function devnetHealth(url: string) {
+  const signal = AbortSignal.timeout(3000);
+  const probe = () =>
+    fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "getHealth" }),
+      signal,
+      cache: "no-store",
+    });
+  let response: Response;
+  try {
+    response = await probe();
+  } catch (error) {
+    // Node fetch rejects transport failures before receiving an HTTP response.
+    if (signal.aborted || !(error instanceof TypeError)) throw error;
+    response = await probe();
+  }
+  return response.ok && reply.safeParse(await response.json()).success;
+}
+
 export async function GET(request: Request) {
   return api(request, async () => {
     const env = getServerEnv();
     let rpcResponds = false;
     if (env.SOLANA_CLUSTER === "devnet") {
       try {
-        const response = await fetch(env.SOLANA_RPC_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "getHealth" }),
-          signal: AbortSignal.timeout(3000),
-          cache: "no-store",
-        });
-        rpcResponds =
-          response.ok && reply.safeParse(await response.json()).success;
+        rpcResponds = await devnetHealth(env.SOLANA_RPC_URL);
       } catch {
         // The local application and its store can remain available during an RPC outage.
       }

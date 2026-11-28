@@ -1,10 +1,14 @@
+import Link from "next/link";
 import type { Metadata } from "next";
-import { sampleItem } from "../../../seed/demo";
-import { LinkButton, SampleDataBadge } from "@/components/ui";
-import { getServerEnv } from "@/lib/env";
 import { getT } from "@/lib/i18n/server";
-import { getStore } from "@/lib/store";
-import { CraftImage, localized, Price } from "./presentation";
+import {
+  directory,
+  categoryLabel,
+  extractFilters,
+  filterListings,
+  type ShopParams,
+} from "@/lib/community/catalog";
+import { ListingGrid } from "@/components/listing-grid";
 import "./shop.css";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -12,61 +16,140 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("Shop", "ገበያ") + " · Tibeb Passport" };
 }
 
-export default async function ShopPage() {
+export default async function ShopPage({
+  searchParams,
+}: {
+  searchParams: Promise<ShopParams>;
+}) {
   const { t, locale } = await getT();
-  const items = await getStore()
-    .list("items")
-    .catch(() => null);
-  const listings =
-    items?.filter((item) => item.listed && item.assetAddress) ?? [];
-  const preview = listings.length === 0;
-  const percentage = getServerEnv().TIBEB_COMMISSION_BPS / 100;
+  const { listings, unavailable } = await directory(locale);
+  const filters = extractFilters(await searchParams);
+  const matching = filterListings(listings, filters, locale);
+  const active = Object.values(filters).some(Boolean);
+  const unique = (values: string[]) =>
+    [...new Set(values.filter(Boolean))].sort((a, b) =>
+      a.localeCompare(b, locale),
+    );
+  const coops = new Map(
+    listings
+      .filter((i) => i.cooperativeName)
+      .map((i) => [i.cooperativeId, i.cooperativeName]),
+  );
   return (
     <main className="shop-page">
-      <header className="shop-heading">
+      <header className="gallery-heading">
         <h1>{t("Shop", "ገበያ")}</h1>
         <p>
           {t(
-            "Choose a scarf to meet its maker. You can try buying an available scarf with free test money.",
-            "ሠሪውን ለማወቅ ሻርፕ ይምረጡ። ለግዢ የቀረበን ሻርፕ በነፃ የሙከራ ገንዘብ መግዛት ይሞክሩ።",
+            "Find a piece by its material, maker or place of origin.",
+            "ዕቃውን በግብዓቱ፣ በሠሪው ወይም በተሠራበት ቦታ ይፈልጉ።",
           )}
         </p>
       </header>
-      {preview && (
-        <p className="shop-notice">
-          {items
-            ? t(
-                "No scarves are listed for sale yet. Explore the sample scarf below.",
-                "እስካሁን ለሽያጭ የቀረበ ሻርፕ የለም። ከታች ያለውን የናሙና ሻርፕ ይመልከቱ።",
-              )
-            : t(
-                "The shop listings could not be loaded. You can still explore the sample scarf.",
-                "የገበያውን ዝርዝር መጫን አልተቻለም። የናሙናውን ሻርፕ መመልከት ይችላሉ።",
-              )}
+      <form
+        className="gallery-search"
+        action="/shop"
+        method="get"
+        role="search"
+      >
+        <label className="search-label">
+          {t("Search crafts", "የእጅ ሥራ ይፈልጉ")}
+          <input
+            type="search"
+            name="q"
+            maxLength={120}
+            defaultValue={filters.q}
+            placeholder={t("Name, maker or material", "ስም፣ ሠሪ ወይም ግብዓት")}
+          />
+        </label>
+        <details
+          open={
+            Object.entries(filters).some(
+              ([k, v]) => k !== "q" && v.length > 0,
+            ) || undefined
+          }
+        >
+          <summary>{t("Filters", "ማጣሪያዎች")}</summary>
+          <div className="filter-fields">
+            <label>
+              {t("Category", "ምድብ")}
+              <select name="category" defaultValue={filters.category}>
+                <option value="">{t("All categories", "ሁሉም ምድቦች")}</option>
+                {unique(listings.map((x) => x.category)).map((v) => (
+                  <option key={v} value={v}>
+                    {categoryLabel(v, locale)}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              {t("Region", "ክልል")}
+              <select name="region" defaultValue={filters.region}>
+                <option value="">{t("All regions", "ሁሉም ክልሎች")}</option>
+                {unique(listings.map((x) => x.region)).map((v) => (
+                  <option key={v}>{v}</option>
+                ))}
+              </select>
+            </label>
+            <label>
+              {t("Cooperative", "ማኅበር")}
+              <select name="cooperative" defaultValue={filters.cooperative}>
+                <option value="">{t("All cooperatives", "ሁሉም ማኅበራት")}</option>
+                {[...coops].map(([id, name]) => (
+                  <option key={id} value={id}>
+                    {name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              {t("Minimum birr", "ዝቅተኛ ዋጋ በብር")}
+              <input
+                name="min"
+                type="number"
+                min="0"
+                step=".01"
+                defaultValue={filters.min}
+              />
+            </label>
+            <label>
+              {t("Maximum birr", "ከፍተኛ ዋጋ በብር")}
+              <input
+                name="max"
+                type="number"
+                min="0"
+                step=".01"
+                defaultValue={filters.max}
+              />
+            </label>
+          </div>
+        </details>
+        <div className="gallery-controls">
+          <button type="submit" className="tp-button tp-primary">
+            {t("Search", "ፈልግ")}
+          </button>
+          {active && (
+            <Link prefetch={false} href="/shop">
+              {t("Clear filters", "ማጣሪያዎችን አጽዳ")}
+            </Link>
+          )}
+        </div>
+      </form>
+      {unavailable && (
+        <p role="status">
+          {t(
+            "Some listings could not be loaded. Refresh to try again.",
+            "አንዳንድ ዕቃዎች ሊጫኑ አልቻሉም። ገጹን ያድሱ።",
+          )}
         </p>
       )}
-      {(preview ? [sampleItem] : listings).map((item) => (
-        <article key={item.id} className="shop-row">
-          <CraftImage item={item} locale={locale} />
-          <div className="shop-copy stack">
-            {item.sampleData && <SampleDataBadge locale={locale} />}
-            <h2>{localized(item.title, locale)}</h2>
-            <p>{localized(item.materials, locale)}</p>
-            <Price etb={item.priceEtb} locale={locale} />
-            <LinkButton href={"/shop/" + item.id}>
-              {preview
-                ? t("Explore the sample scarf", "የናሙናውን ሻርፕ ይመልከቱ")
-                : t("View scarf", "ሻርፑን ይመልከቱ")}
-            </LinkButton>
-          </div>
-        </article>
-      ))}
-      <p className="shop-terms">
-        {t(
-          `Cooperatives list for free. Tibeb receives ${percentage}% when a scarf sells here.`,
-          `ማኅበራት ዕቃቸውን በነጻ ያቀርባሉ። ሻርፕ እዚህ ሲሸጥ ጥበብ ${percentage}% ይቀበላል።`,
-        )}
-      </p>
+      {matching.length > 0 ? (
+        <ListingGrid rows={matching} locale={locale} />
+      ) : (
+        <p className="gallery-empty">
+          {t("No crafts match these filters.", "ከእነዚህ ማጣሪያዎች ጋር የሚዛመድ ዕቃ የለም።")}
+        </p>
+      )}
     </main>
   );
 }

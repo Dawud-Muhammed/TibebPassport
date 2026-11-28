@@ -11,6 +11,13 @@ export async function passportRecord(
   const items = await store.list("items");
   let item = items.find((row) => row.assetAddress === address);
   if (item) {
+    if (
+      item.id.startsWith("unit-") &&
+      (await (
+        await import("../marketplace/products")
+      ).makerConsentWithdrawn(item.id))
+    )
+      return null;
     const document = await store.get("stories", item.id);
     if (document && new URL(document.external_url).pathname === "/p/" + address)
       return { item, document };
@@ -25,5 +32,12 @@ export async function passportRecord(
   item = items.find(
     (row) => row.id === document.tibeb.craft.id && !row.assetAddress,
   );
+  if (
+    item?.id.startsWith("unit-") &&
+    (await (
+      await import("../marketplace/products")
+    ).makerConsentWithdrawn(item.id))
+  )
+    return null;
   return item ? { item, document } : null;
 }

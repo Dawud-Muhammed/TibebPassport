@@ -6,7 +6,11 @@ The Ethiopian Tourist Trading Enterprise (ETTE) asks how to share artisans’ st
 
 **This record proves who vouched for this scarf. It does not prove the physical item cannot be copied.**
 
-![Tibeb Passport home page with the handwoven scarf illustration and language controls](docs/screens/home-desktop.webp)
+![Tibeb Passport home page with the illustrated weaving market and language controls](docs/screens/home-desktop.webp)
+
+## Birr marketplace trial
+
+The new storefront includes cooperative applications, reviewed craft listings with individual photos, a multi-cooperative cart, Chapa test checkout and delivery tracking. Existing Devnet sample passports are still available. The marketplace trial needs additional provider credentials. [Try the marketplace and connect the services](docs/MARKETPLACE.md).
 
 ## Try it in 2 minutes
 
@@ -103,6 +107,6 @@ The final local release check passed 154 tests. The ordinary browser run passed 
 
 Next.js App Router, React, strict TypeScript and Tailwind power the bilingual interface. Metaplex Core and Umi read and record assets. Solana Wallet Adapter handles buyer signatures on demand. Zod validates boundaries, TweetNaCl verifies signatures, jose signs sessions, and QRCode and jsQR handle tags and camera scans. The default is a local file store. Configuring both Upstash REST variables selects shared storage. Vercel without Redis reads a bundled public catalog. [Environment template](.env.example) · [Deployment instructions](docs/BLOCKERS.md#vercel-and-production-storage)
 
-The sample maker, cooperative and story are fictional and labelled **Sample data**. A live cooperative pilot needs maker consent, registry onboarding and native-speaker review of the Amharic copy. The next release milestones are a funded Devnet sale, permanent hosting with verifiable public links, and lower mobile hydration cost. Physical fulfilment and returns are outside this demo. [Pitch](docs/PITCH.md) · [Language review](docs/COPY.md) · [Submission checklist](docs/SUBMISSION_CHECKLIST.md)
+The sample maker, cooperative and story are fictional and labelled **Sample data**. A live cooperative pilot needs maker consent, registry onboarding and native-speaker review of the Amharic copy. A funded practice sale and public verification links are recorded in [the project log](docs/PROGRESS.md). The birr marketplace uses test payments, delivery confirmation and refund handling. Actual shipping, merchant settlement and native-speaker review need operator sign-off. [Pitch](docs/PITCH.md) · [Language review](docs/COPY.md) · [Submission checklist](docs/SUBMISSION_CHECKLIST.md)
 
 OpenAI Codex assisted with implementation, tests, documentation and local deployment tooling. The session records no verified Claude contribution. The original scarf illustration, typeface licences and third-party project credits are documented in [asset and library credits](docs/ASSETS.md). Project code is released under the [MIT License](LICENSE).
