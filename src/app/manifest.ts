@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Tibeb Passport · ጥበብ",
     short_name: "Tibeb Passport",
     display: "standalone",
-    background_color: "#F4EEE2",
-    theme_color: "#F4EEE2",
+    background_color: "#FAF7F1",
+    theme_color: "#FAF7F1",
     icons: [
       {
         src: "/icons/tibeb-192.png",

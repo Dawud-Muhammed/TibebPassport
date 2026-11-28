@@ -2,8 +2,8 @@
   max-width: 62rem;
 }
 .receipt-paper {
-  border: var(--rule);
-  background: var(--paper);
+  border: 1px solid var(--cotton-deep);
+  background: var(--wood-paper, var(--paper));
 }
 .receipt-body {
   padding: clamp(1rem, 4vw, 3rem);
@@ -30,8 +30,9 @@
   font-variant-numeric: tabular-nums;
 }
 .receipt-total {
-  border-top: var(--rule);
+  border-top: 2px dashed var(--wood-walnut, #57381e);
   font-weight: 800;
+  font-size: var(--step-lead);
 }
 .receipt-details > div {
   padding-block: 0.5rem;

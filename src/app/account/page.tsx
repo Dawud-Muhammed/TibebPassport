@@ -1,10 +1,10 @@
-import { accountReturnPath } from "@/lib/identity/model";
+import { CalendarPreference, ConfirmCode } from "./preferences";
+import { accountEntryPath, accountReturnPath } from "@/lib/identity/model";
 import { myThreads } from "@/lib/identity/messages";
 import { redirect } from "next/navigation";
 import { getCalendar } from "@/lib/i18n/calendar";
 import { getT } from "@/lib/i18n/server";
 import { currentAccount, pendingChallenge } from "@/lib/identity/session";
-import { signInAvailable } from "@/lib/identity/provider";
 import { AccountForm } from "./form";
 import { IdentityPage, Section, Field, AccountLink, roleName } from "./ui";
 export default async function AccountPage({
@@ -19,121 +19,14 @@ export default async function AccountPage({
     searchParams,
   ]);
   const next = accountReturnPath(query.next);
-  if (account && !pending && next) redirect(next);
+  if (!account) redirect(accountEntryPath("login", next));
+  if (!pending && next) redirect(next);
   const { calendar } = await getCalendar(locale);
-  const calendarForm = (
-    <details className="identity-panel">
-      <summary>{t("Calendar preference", "የቀን አቆጣጠር ምርጫ")}</summary>
-      <AccountForm
-        task="calendar"
-        button={t("Save calendar", "የቀን አቆጣጠር አስቀምጥ")}
-      >
-        <label className="identity-field">
-          {t("Show dates using", "ቀኖችን የሚያሳየው")}
-          <select name="calendar" defaultValue={calendar}>
-            <option value="gregory">
-              {t("Gregorian calendar", "የጎርጎርዮስ ዘመን")}
-            </option>
-            <option value="ethiopic">
-              {t("Ethiopian calendar", "የኢትዮጵያ ዘመን")}
-            </option>
-          </select>
-        </label>
-      </AccountForm>
-    </details>
+  const unread = (await myThreads(account)).reduce(
+    (sum, thread) => sum + thread.unread,
+    0,
   );
-  const unread = account
-    ? (await myThreads(account)).reduce((sum, thread) => sum + thread.unread, 0)
-    : 0;
-  const codeForm = pending && (
-    <Section
-      title={
-        pending.kind === "second"
-          ? t("Second sign-in check", "ሁለተኛ የመግቢያ ማረጋገጫ")
-          : t("Enter your code", "ኮድዎን ያስገቡ")
-      }
-    >
-      <p>
-        {pending.channel === "email"
-          ? t(
-              "Open the email we sent you and enter the code below.",
-              "የላክነውን ኢሜይል ይክፈቱና ኮዱን ያስገቡ።",
-            )
-          : t(
-              "Open the text message we sent you and enter the code below.",
-              "የላክነውን አጭር መልእክት ይክፈቱና ኮዱን ያስገቡ።",
-            )}
-      </p>
-      <AccountForm task="check" button={t("Confirm code", "ኮዱን አረጋግጥ")}>
-        {next && <input type="hidden" name="next" value={next} />}
-        <label className="identity-field">
-          {t("One-time code", "የአንድ ጊዜ ኮድ")}
-          <input
-            name="code"
-            inputMode="numeric"
-            pattern="[0-9]{4,10}"
-            required
-            maxLength={10}
-            autoComplete="one-time-code"
-          />
-        </label>
-      </AccountForm>
-      <AccountForm
-        task="cancel"
-        secondary
-        button={t("Start again", "እንደገና ጀምር")}
-      />
-    </Section>
-  );
-  if (!account)
-    return (
-      <IdentityPage
-        title={t("Your account", "የእርስዎ መለያ")}
-        intro={t(
-          "Save your delivery addresses, follow orders and apply to sell your work.",
-          "የመላኪያ አድራሻዎችን ያስቀምጡ፣ ትዕዛዞችን ይከታተሉ፣ ለመሸጥ ያመልክቱ።",
-        )}
-      >
-        {codeForm || (
-          <Section
-            title={t("Sign in or create an account", "ይግቡ ወይም መለያ ይፍጠሩ")}
-          >
-            {signInAvailable() ? (
-              <>
-                <p>
-                  {t(
-                    "Enter your phone number or email. We’ll send you a sign-in code. Your first code creates your account.",
-                    "ስልክዎን ወይም ኢሜይልዎን ያስገቡ። የመግቢያ ኮድ እንልካለን። በመጀመሪያው ኮድ መለያዎ ይፈጠራል።",
-                  )}
-                </p>
-                <AccountForm task="login" button={t("Send my code", "ኮዴን ላክ")}>
-                  <Field
-                    name="contact"
-                    label={t("Phone number or email", "ስልክ ወይም ኢሜይል")}
-                    autoComplete="username"
-                    maxLength={254}
-                  />
-                </AccountForm>
-              </>
-            ) : (
-              <p role="status">
-                {t(
-                  "Sign-in codes are currently unavailable. You can still browse crafts and check their passports.",
-                  "የመግቢያ ኮዶች ለጊዜው አይገኙም። የእጅ ሥራዎችንና ፓስፖርቶቻቸውን መመልከት ይችላሉ።",
-                )}
-              </p>
-            )}
-          </Section>
-        )}
-        {calendarForm}
-        <div className="identity-links">
-          <AccountLink href="/shop">
-            {t("Browse crafts", "ሥራዎችን ይመልከቱ")}
-          </AccountLink>
-          <AccountLink href="/privacy">{t("Privacy", "ግላዊነት")}</AccountLink>
-        </div>
-      </IdentityPage>
-    );
+
   return (
     <IdentityPage
       title={account.displayName || t("Your account", "የእርስዎ መለያ")}
@@ -172,8 +65,8 @@ export default async function AccountPage({
           </AccountLink>
         )}
       </nav>
-      {calendarForm}
-      {codeForm}
+      <CalendarPreference calendar={calendar} t={t} />
+      {pending && <ConfirmCode pending={pending} next={next} t={t} />}
       <div className="identity-grid">
         <Section title={t("Profile", "የመለያ መረጃ")}>
           <AccountForm task="profile" button={t("Save profile", "መረጃውን አስቀምጥ")}>
@@ -193,7 +86,7 @@ export default async function AccountPage({
             </label>
           </AccountForm>
         </Section>
-        <Section title={t("Sign-in details", "የመግቢያ መረጃ")}>
+        <Section id="sign-in-details" title={t("Sign-in details", "የመግቢያ መረጃ")}>
           <p>{account.email}</p>
           <p>{account.phone}</p>
           {(!account.email || !account.phone) && !pending && (

@@ -3,9 +3,8 @@ import { DocumentImage } from "@/components/document-image";
 import { LinkButton, SampleDataBadge } from "@/components/ui";
 import { getT } from "@/lib/i18n/server";
 import { featuredEditorial } from "@/lib/community/editorial";
+import { CraftShelf } from "./craft-shelf";
 import "./home.css";
-
-const scarfPath = "/shop/" + sampleItem.id;
 
 export default async function Home() {
   const { t, locale } = await getT();
@@ -13,12 +12,26 @@ export default async function Home() {
   return (
     <main className="home-page">
       <section className="home-hero" aria-labelledby="home-headline">
+        <div className="home-stage">
+          <h1 id="home-headline">
+            <span>{t("Made by", "በእጅ")}</span>{" "}
+            <span>{t("hand.", "የተሠራ።")}</span>
+          </h1>
+          <div className="home-art" aria-hidden="true">
+            <DocumentImage
+              src="/crafts/basket.webp"
+              width={570}
+              height={593}
+              alt=""
+              eager
+            />
+          </div>
+        </div>
         <div className="home-intro">
-          <h1 id="home-headline">{t("Know who made it.", "ማን እንደሠራው ይወቁ።")}</h1>
           <p>
             {t(
-              "Discover Ethiopian handmade crafts. Open a piece’s passport to meet its maker and see who vouched for their work.",
-              "የኢትዮጵያን የእጅ ሥራዎች ያግኙ። ሠሪውንና ለሥራው ምስክርነት የሰጠውን ማኅበር ለማወቅ የዕቃውን ፓስፖርት ይክፈቱ።",
+              "Explore Ethiopian craft and meet the makers behind each piece.",
+              "የኢትዮጵያን የእጅ ሥራዎች ይመልከቱ፤ እያንዳንዱን ዕቃ ከሠሩት ባለሙያዎች ጋር ይተዋወቁ።",
             )}
           </p>
           <div className="home-actions">
@@ -26,36 +39,14 @@ export default async function Home() {
               {t("Explore the shop", "ገበያውን ይጎብኙ")}{" "}
               <span aria-hidden="true">↗</span>
             </LinkButton>
-            <a className="home-scan" href="/scan">
-              {t("Scan a tag", "መለያ ቃኝ")} <span aria-hidden="true">→</span>
+            <a className="home-text-link" href="/scan">
+              {t("scan")}
             </a>
           </div>
         </div>
-        <div className="home-art">
-          <DocumentImage
-            src="/demo/market-studio.webp"
-            width={1240}
-            height={827}
-            eager
-            alt={t(
-              "A model weaving stall with a cotton netela unrolling past the loom",
-              "በሽመና መሣሪያ አጠገብ የተዘረጋ ነጠላና የሽመና ሱቅ ሞዴል",
-            )}
-          />
-        </div>
       </section>
+      <CraftShelf locale={locale} />
       <section className="home-feature" aria-labelledby="home-scarf">
-        <div className="sample-art">
-          <DocumentImage
-            src={sampleItem.image}
-            width={900}
-            height={650}
-            alt={t(
-              "The sample netela’s woven border and twisted fringe",
-              "የናሙናው ነጠላ ጥለትና ዘርፍ",
-            )}
-          />
-        </div>
         <div className="home-feature-copy">
           <SampleDataBadge locale={locale} />
           <h2 id="home-scarf">
@@ -68,35 +59,49 @@ export default async function Home() {
             </strong>{" "}
             · {sampleMaker.region[locale] ?? sampleMaker.region.en}
           </p>
-          <LinkButton variant="secondary" href={scarfPath}>
+          <LinkButton variant="secondary" href={"/shop/" + sampleItem.id}>
             {t("Explore the sample scarf", "የናሙናውን ሻርፕ ይመልከቱ")}{" "}
-            <span aria-hidden="true">→</span>
+            <span aria-hidden="true">↗</span>
           </LinkButton>
+        </div>
+        <div className="home-sample-art">
+          <DocumentImage
+            src={sampleItem.image}
+            width={900}
+            height={650}
+            alt={t(
+              "Woven border of the sample netela scarf",
+              "የናሙናው ነጠላ የተሸመነ ጥለት",
+            )}
+          />
         </div>
       </section>
       {editorial && (
         <section className="home-editorial">
           <h2>{editorial.title}</h2>
-          <p>{editorial.summary}</p>
-          <a href={"/stories#" + editorial.id}>
-            {t("Read the story", "ታሪኩን ያንብቡ")} →
-          </a>
+          <div>
+            <p>{editorial.summary}</p>
+            <a className="home-text-link" href={"/stories#" + editorial.id}>
+              {t("Read the story", "ታሪኩን ያንብቡ")}{" "}
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
         </section>
       )}
       <section className="home-maker">
+        <h2>{t("For makers", "ለባለሙያዎች")}</h2>
         <div>
-          <h2>{t("For makers", "ለባለሙያዎች")}</h2>
           <p>
             {t(
               "Share your craft through your cooperative.",
               "የእጅ ሥራዎን በማኅበርዎ በኩል ያቅርቡ።",
             )}
           </p>
+          <a className="home-text-link" href="/coop">
+            {t("Register a craft for your cooperative", "ለማኅበርዎ የእጅ ሥራ ይመዝግቡ")}{" "}
+            <span aria-hidden="true">↗</span>
+          </a>
         </div>
-        <a href="/coop">
-          {t("Register a craft for your cooperative", "ለማኅበርዎ የእጅ ሥራ ይመዝግቡ")}{" "}
-          <span aria-hidden="true">→</span>
-        </a>
       </section>
     </main>
   );

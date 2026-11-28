@@ -36,6 +36,12 @@ The project code is licensed under MIT. The individual packages keep their own l
 
 OpenAI Codex assisted with implementation, testing and documentation. The repository’s phase plan also names Claude. The available work history confirms Codex use only.
 
-The market diorama in `public/demo/market-studio.webp` is original AI-generated editorial artwork made for this storefront. The image measures 1,240 × 827 and weighs 137,462 bytes. Its only use is the homepage introduction. Craft listings use their own stored images.
+The market diorama in `public/demo/market-studio.webp` is original AI-generated editorial artwork made for this storefront. The image measures 1,240 × 827 and weighs 137,462 bytes. It was used in the previous home page design. Craft listings use their own stored images.
 
 The weaving-workshop illustration in `public/demo/workshop-studio.webp` is original AI-generated editorial artwork on the cooperative landing page. It measures 780 × 520 and weighs 79,506 bytes.
+
+## Craft collection artwork
+
+An original transparent studio composition supplies four independent WebP images under `public/crafts/`. The home uses the lidded basket for the headline and the four objects as category illustrations. Listings and passports continue to use the images in their own records. The visual reference for placement and motion is the [animated HUSH storefront pin](https://www.pinterest.com/pin/1145181011536888707/).
+
+The built-in image generation tool received the following brief. Produce four separate photographic cutouts on transparent alpha in an equal two-by-two contact sheet. In the upper left, place a coiled Ethiopian lidded basket with honey, chestnut and ivory stepped diamonds. In the upper right, place a burnished clay jebena. In the lower left, place a folded ivory netela with a rust woven border and tassels. In the lower right, place a carved footed walnut bowl. Keep each object whole, with consistent soft studio side lighting, tactile surfaces and space around its silhouette. Omit lettering, logos, a backdrop and other props. The individual files weigh 30–79 KB.

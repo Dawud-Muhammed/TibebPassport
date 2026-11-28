@@ -1,3 +1,4 @@
+import { accountEntryPath } from "@/lib/identity/model";
 import { randomUUID } from "node:crypto";
 import { redirect } from "next/navigation";
 import { getT } from "@/lib/i18n/server";
@@ -7,7 +8,8 @@ import { moderate, editStory } from "@/lib/community/actions";
 import "@/app/shop/gallery.css";
 export default async function CommunityAdmin() {
   const user = await currentMarketplaceUser();
-  if (!user || !["admin", "support", "verifier"].includes(user.role))
+  if (!user) redirect(accountEntryPath("login", "/admin/community"));
+  if (!["admin", "support", "verifier"].includes(user.role))
     redirect("/account");
   const { t, locale } = await getT();
   const s = await community();

@@ -38,8 +38,8 @@ export default async function AdminPage({
             "ይህን ገጽ ለመክፈት በጥበብ ገምጋሚ መለያ ይግቡ።",
           )}
         </p>
-        <AccountLink href="/account">
-          {t("Go to my account", "ወደ መለያዬ")}
+        <AccountLink href={user ? "/account" : "/account/login?next=/admin"}>
+          {user ? t("Go to my account", "ወደ መለያዬ") : t("Log in", "ይግቡ")}
         </AccountLink>
       </IdentityPage>
     );
@@ -62,11 +62,6 @@ export default async function AdminPage({
         className="identity-links"
         aria-label={t("Review tools", "የግምገማ መሳሪያዎች")}
       >
-        {admin && (
-          <AccountLink href="/admin/operations">
-            {t("Marketplace settings", "የገበያ ቅንብሮች")}
-          </AccountLink>
-        )}
         <AccountLink href="/coop/catalog">
           {t("Review crafts", "ሥራዎችን ይገምግሙ")}
         </AccountLink>

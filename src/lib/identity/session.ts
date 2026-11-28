@@ -129,8 +129,21 @@ async function start(
     maxAge: challengeMs / 1000,
   });
 }
-export const beginLogin = (contact: unknown) =>
-  start({ kind: "login", contact: contactValue(contact) });
+export function beginLogin(
+  contact: unknown,
+  intent: "login" | "register",
+  displayName?: unknown,
+) {
+  return start({
+    kind: "login",
+    contact: contactValue(contact),
+    intent,
+    displayName:
+      intent === "register"
+        ? z.string().trim().min(1).max(80).parse(displayName)
+        : undefined,
+  });
+}
 export async function beginLink(value: unknown) {
   const actor = await requireAccount(),
     contact = contactValue(value),
@@ -157,6 +170,7 @@ export async function pendingChallenge() {
     return null;
   return {
     kind: challenge.kind,
+    intent: challenge.intent,
     channel: challenge.contact.includes("@") ? "email" : "sms",
   };
 }
@@ -225,6 +239,8 @@ export async function finishCode(value: unknown) {
           ? u.phone
           : u.email
         : undefined);
+    if (kind === "login" && !u && !adminOther && challenge.intent === "login")
+      return { type: "unregistered" } as const;
     if (kind === "login" && other)
       return {
         type: "second",
@@ -257,7 +273,7 @@ export async function finishCode(value: unknown) {
       u = {
         id: randomUUID(),
         role: "buyer",
-        displayName: "",
+        displayName: challenge.displayName ?? "",
         addresses: [],
         version: 0,
         calendar:
@@ -308,6 +324,8 @@ export async function finishCode(value: unknown) {
       first: result.first,
       user: result.user,
       version: result.version,
+      intent: challenge.intent,
+      displayName: challenge.displayName,
     });
   if (result.type === "session") {
     jar.set(sessionCookie, sessionToken, {

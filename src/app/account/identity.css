@@ -16,7 +16,7 @@
 }
 .identity-heading p {
   font-size: var(--step-lead);
-  color: #4e493f;
+  color: #59442e;
   margin: 0.9rem 0 0;
 }
 .identity-grid {
@@ -29,8 +29,8 @@
   min-width: 0;
   padding: clamp(1rem, 3vw, 2rem);
   background: var(--paper);
-  border: var(--rule);
-  border-top: 4px solid var(--indigo);
+  border: 1px solid #cbb99e;
+  border-radius: 0.9rem;
 }
 .identity-panel h2 {
   margin: 0 0 1rem;
@@ -69,9 +69,9 @@
   padding: 0.55rem 0.75rem;
   font: inherit;
   color: var(--ink);
-  background: #fffdf7;
-  border: var(--rule);
-  border-radius: 2px;
+  background: var(--paper);
+  border: 1px solid #897251;
+  border-radius: 0.45rem;
 }
 .identity-form :is(input[type="file"]) {
   overflow: hidden;
@@ -97,15 +97,16 @@
   min-height: 48px;
   justify-self: start;
   align-content: center;
-  padding: 0.55rem 1rem;
-  border: var(--rule);
+  padding: 0.6rem 1.2rem;
+  border-radius: 2rem;
+  border: 1px solid #806746;
   font: inherit;
   font-weight: 800;
 }
 .identity-button {
-  background: var(--indigo);
-  color: white;
-  box-shadow: 2px 2px 0 var(--ink);
+  background: #452e1b;
+  color: #fff8e9;
+  border-color: #452e1b;
 }
 .identity-secondary,
 .identity-link {
@@ -120,7 +121,9 @@
   text-decoration: none;
 }
 .identity-button:disabled {
-  opacity: 0.65;
+  color: #685b49;
+  background: #e0d5c1;
+  border-color: #c2af93;
 }
 .identity-links {
   display: flex;
@@ -152,4 +155,158 @@
 .identity-address {
   font-style: normal;
   white-space: pre-line;
+}
+
+.account-entry {
+  width: min(100%, 81rem);
+  padding-block: clamp(1.4rem, 4vw, 4rem);
+}
+.account-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+  align-items: stretch;
+  border-block: 1px solid #b79d78;
+}
+.account-sheet {
+  align-self: center;
+  padding: clamp(2rem, 5vw, 5.75rem) clamp(1rem, 4.5vw, 5rem)
+    clamp(2rem, 5vw, 5.75rem) 0;
+}
+.account-sheet h1 {
+  max-width: 12ch;
+  margin: 0;
+  font-size: clamp(3rem, 6.5vw, 6.5rem);
+  letter-spacing: -0.065em;
+}
+.account-sheet h1:lang(am) {
+  letter-spacing: 0;
+}
+.account-intro {
+  color: #624c34;
+  max-width: 36ch;
+  margin-block: 1rem 1.55rem;
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+}
+.account-sheet .identity-form {
+  margin-block: 1.25rem;
+  max-width: 28rem;
+  gap: 1rem;
+}
+.account-sheet .identity-field {
+  gap: 0.5rem;
+}
+.account-sheet .identity-field input {
+  min-height: 3.45rem;
+  padding-inline: 1rem;
+}
+.account-sheet .identity-button {
+  width: 100%;
+  margin-top: 0.35rem;
+}
+.account-sheet .identity-button:enabled:hover {
+  background-color: #634024;
+}
+.account-sheet .identity-button:disabled {
+  cursor: not-allowed;
+}
+.account-sheet .identity-panel {
+  padding: 0;
+  margin-top: 1.4rem;
+  border: 0;
+  background: none;
+}
+.account-sheet .identity-panel h2 {
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  letter-spacing: -0.035em;
+}
+.account-callout {
+  padding: 0.75rem 1rem;
+  max-width: 28rem;
+  border-inline-start: 3px solid #96713d;
+  background: #eee4d1;
+  color: #483720;
+}
+.account-field-note {
+  font-size: 0.95rem;
+  color: #624c34;
+}
+.account-sheet .account-field-note {
+  margin: -0.4rem 0 0;
+}
+.account-switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.45rem;
+  margin: 0;
+}
+.account-sheet a,
+.account-preferences a {
+  color: var(--ink);
+  text-decoration: underline;
+  font-weight: 700;
+}
+.account-callout a,
+.account-switch a,
+.account-preferences > a {
+  min-width: 48px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+}
+.account-workshop {
+  background: #d9bd88;
+  padding: clamp(1rem, 3vw, 2.5rem);
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  isolation: isolate;
+}
+.account-workshop img {
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
+}
+.account-workshop a {
+  align-self: end;
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  gap: 1.4rem;
+  color: #392818;
+  font-weight: 800;
+  text-underline-offset: 0.25em;
+}
+.account-preferences {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 1.5rem;
+  padding-block: 0.5rem;
+}
+.account-preferences .identity-panel {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+.account-preferences .identity-panel[open] {
+  min-width: min(17rem, 100%);
+}
+@media (max-width: 48rem) {
+  .account-spread {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .account-sheet {
+    padding: 1.7rem 0 1.35rem;
+  }
+  .account-workshop {
+    grid-template-columns: 4.8rem minmax(0, 1fr);
+    justify-items: start;
+    align-items: center;
+    gap: 1rem;
+    padding-block: 0.35rem;
+  }
+  .account-workshop a {
+    align-self: center;
+  }
 }

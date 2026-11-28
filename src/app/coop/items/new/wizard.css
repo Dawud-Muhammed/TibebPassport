@@ -3,7 +3,7 @@
 }
 .registration-page h1 {
   margin: 0.65rem 0 1.5rem;
-  color: var(--indigo);
+  color: var(--ink);
 }
 .registration-workspace {
   display: grid;
@@ -11,10 +11,10 @@
 }
 .registration-form {
   padding: clamp(1.2rem, 3vw, 2.5rem);
-  border: var(--rule);
+  border: 1px solid var(--cotton-deep);
+  border-radius: .65rem;
   background: var(--paper);
   max-width: 52rem;
-  box-shadow: var(--shadow);
 }
 .registration-form h2 {
   font-size: clamp(1.65rem, 4vw, 2.4rem);
@@ -80,4 +80,20 @@
   }
 }
 
-.registration-photo img { width:auto; max-width:100%; height:auto; max-height:12rem; object-fit:contain; }
+.registration-photo {
+  display: grid;
+  justify-items: start;
+  gap: .4rem;
+}
+.registration-photo img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 14rem;
+  object-fit: contain;
+  border-radius: .45rem;
+}
+.registration-photo figcaption {
+  color: var(--wood-walnut, #603e2c);
+  font-weight: 700;
+}

@@ -20,3 +20,21 @@ test("opens the public home page", async ({ page }) => {
     page.getByRole("heading", { name: "The maker’s story" }),
   ).toBeVisible();
 });
+
+test("opens a craft collection with motion turned off", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const shelf = page.getByRole("region", { name: "Shop by craft" });
+  await expect(
+    shelf.getByRole("button", { name: "Previous crafts" }),
+  ).toBeDisabled();
+  await shelf.getByRole("button", { name: "Next crafts" }).click();
+  await expect(
+    shelf.getByRole("button", { name: "Previous crafts" }),
+  ).toBeEnabled();
+  await shelf.getByRole("link", { name: "Woodwork" }).click();
+  await expect(page).toHaveURL(/\/shop\?category=wood$/);
+  await expect(page.getByRole("combobox", { name: "Category", exact: true })).toHaveValue(
+    "wood",
+  );
+});

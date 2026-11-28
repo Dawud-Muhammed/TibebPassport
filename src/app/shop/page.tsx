@@ -9,6 +9,7 @@ import {
   type ShopParams,
 } from "@/lib/community/catalog";
 import { ListingGrid } from "@/components/listing-grid";
+import { categories } from "@/lib/marketplace/product-model";
 import "./shop.css";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -30,15 +31,19 @@ export default async function ShopPage({
     [...new Set(values.filter(Boolean))].sort((a, b) =>
       a.localeCompare(b, locale),
     );
+  const shopCategories = unique([
+    ...categories,
+    ...listings.map((listing) => listing.category),
+  ]);
   const coops = new Map(
     listings
       .filter((i) => i.cooperativeName)
       .map((i) => [i.cooperativeId, i.cooperativeName]),
   );
   return (
-    <main className="shop-page">
+    <main className="shop-page shop-index">
       <header className="gallery-heading">
-        <h1>{t("Shop", "ገበያ")}</h1>
+        <h1>{t("Craft shop", "የእጅ ሥራ ገበያ")}</h1>
         <p>
           {t(
             "Find a piece by its material, maker or place of origin.",
@@ -47,21 +52,26 @@ export default async function ShopPage({
         </p>
       </header>
       <form
-        className="gallery-search"
+        className="gallery-search shop-search"
         action="/shop"
         method="get"
         role="search"
       >
-        <label className="search-label">
-          {t("Search crafts", "የእጅ ሥራ ይፈልጉ")}
-          <input
-            type="search"
-            name="q"
-            maxLength={120}
-            defaultValue={filters.q}
-            placeholder={t("Name, maker or material", "ስም፣ ሠሪ ወይም ግብዓት")}
-          />
-        </label>
+        <div className="shop-query">
+          <label className="search-label">
+            {t("Search crafts", "የእጅ ሥራ ይፈልጉ")}
+            <input
+              type="search"
+              name="q"
+              maxLength={120}
+              defaultValue={filters.q}
+              placeholder={t("Name, maker or material", "ስም፣ ሠሪ ወይም ግብዓት")}
+            />
+          </label>
+          <button type="submit" className="tp-button tp-primary">
+            {t("Search", "ፈልግ")}
+          </button>
+        </div>
         <details
           open={
             Object.entries(filters).some(
@@ -75,7 +85,7 @@ export default async function ShopPage({
               {t("Category", "ምድብ")}
               <select name="category" defaultValue={filters.category}>
                 <option value="">{t("All categories", "ሁሉም ምድቦች")}</option>
-                {unique(listings.map((x) => x.category)).map((v) => (
+                {shopCategories.map((v) => (
                   <option key={v} value={v}>
                     {categoryLabel(v, locale)}
                   </option>
@@ -122,18 +132,18 @@ export default async function ShopPage({
                 defaultValue={filters.max}
               />
             </label>
+            <button className="tp-button tp-secondary" type="submit">
+              {t("Apply filters", "ማጣሪያዎችን ተግብር")}
+            </button>
           </div>
         </details>
-        <div className="gallery-controls">
-          <button type="submit" className="tp-button tp-primary">
-            {t("Search", "ፈልግ")}
-          </button>
-          {active && (
+        {active && (
+          <div className="gallery-controls">
             <Link prefetch={false} href="/shop">
               {t("Clear filters", "ማጣሪያዎችን አጽዳ")}
             </Link>
-          )}
-        </div>
+          </div>
+        )}
       </form>
       {unavailable && (
         <p role="status">
@@ -144,7 +154,17 @@ export default async function ShopPage({
         </p>
       )}
       {matching.length > 0 ? (
-        <ListingGrid rows={matching} locale={locale} />
+        <>
+          <p className="gallery-count">
+            {t(
+              matching.length === 1
+                ? "1 craft"
+                : `${matching.length.toLocaleString(locale)} crafts`,
+              `${matching.length.toLocaleString(locale)} የእጅ ሥራዎች`,
+            )}
+          </p>
+          <ListingGrid rows={matching} locale={locale} />
+        </>
       ) : (
         <p className="gallery-empty">
           {t("No crafts match these filters.", "ከእነዚህ ማጣሪያዎች ጋር የሚዛመድ ዕቃ የለም።")}

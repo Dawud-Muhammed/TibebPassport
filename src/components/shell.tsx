@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { currentAccount } from "@/lib/identity/session";
 import { honestClaims, translator, type Locale } from "@/lib/i18n";
 import { LanguageToggle } from "@/lib/i18n/client";
 import { NavLink } from "./nav-link";
@@ -28,14 +29,14 @@ function WeaveMark() {
   );
 }
 
-export function Header({ locale }: { locale: Locale }) {
+export async function Header({ locale }: { locale: Locale }) {
   const { t } = translator(locale);
+  const account = await currentAccount().catch(() => undefined);
   return (
     <header className="site-header">
       <a className="skip-link" href="#main-content">
         {t("skip")}
       </a>
-      <TibebBand seed="b23a2bd69a1f" size="hairline" />
       <div className="site-header-inner">
         <Link prefetch={false} href="/" className="brand-link">
           <WeaveMark />
@@ -50,6 +51,26 @@ export function Header({ locale }: { locale: Locale }) {
         </nav>
         <div className="shell-tools">
           <LanguageToggle />
+          <div className="shell-session">
+            {account === null ? (
+              <>
+                <Link prefetch={false} href="/account/login">
+                  {t("Log in", "ይግቡ")}
+                </Link>
+                <Link
+                  prefetch={false}
+                  className="shell-register"
+                  href="/account/register"
+                >
+                  {t("Register", "ይመዝገቡ")}
+                </Link>
+              </>
+            ) : (
+              <Link prefetch={false} href="/account">
+                {t("My account", "መለያዬ")}
+              </Link>
+            )}
+          </div>
           <a
             href="/cart"
             className="shell-cart"
@@ -70,7 +91,9 @@ export function Header({ locale }: { locale: Locale }) {
           <details className="shell-menu">
             <summary>{t("Menu", "ምናሌ")}</summary>
             <nav aria-label={t("Account and more", "መለያና ሌሎች")}>
-              <a href="/account">{t("My account", "መለያዬ")}</a>
+              {account?.role === "admin" && (
+                <a href="/admin">{t("Admin desk", "የአስተዳዳሪ ገጽ")}</a>
+              )}
               <a href="/orders">{t("My orders", "ትዕዛዞቼ")}</a>
               <a href="/saved">{t("Saved crafts", "የተቀመጡ ዕቃዎች")}</a>
               <a href="/me">{t("passports")}</a>

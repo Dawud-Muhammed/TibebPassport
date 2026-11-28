@@ -8,7 +8,7 @@ import {
   waitFor,
 } from "@testing-library/react";
 import CartView from "./view";
-import { writeCart } from "@/components/cart-add";
+import { cartRows, cartSnapshot, writeCart } from "@/components/cart-add";
 import { etb } from "@/lib/commerce/model";
 const nav = vi.hoisted(() => ({ push: vi.fn() }));
 vi.mock("next/navigation", () => ({ useRouter: () => nav }));
@@ -18,6 +18,43 @@ afterEach(() => {
   sessionStorage.clear();
   vi.unstubAllGlobals();
   vi.clearAllMocks();
+});
+it("lets guests compare delivery costs and return to their cart after joining or logging in", async () => {
+  writeCart([{ itemId: "basket", quantity: 1 }]);
+  const quote = {
+    itemId: "basket",
+    quantity: 1,
+    title: "Woven basket",
+    coopId: "workshop",
+    coopName: "Workshop",
+    priceMinor: 12000,
+    weightGrams: 500,
+    available: 1,
+    image: null,
+    pickup: "Workshop",
+    zones: [],
+    ready: true,
+    taxBps: 0,
+  };
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async () => Response.json({ lines: [quote] })),
+  );
+  render(<CartView locale="en" account={null} />);
+  await screen.findByText("Woven basket");
+  expect(screen.getByLabelText("Delivery")).toBeTruthy();
+  expect(screen.queryByLabelText("Recipient name")).toBeNull();
+  expect(
+    screen
+      .getByRole("link", { name: "Log in to check out" })
+      .getAttribute("href"),
+  ).toBe("/account/login?next=/cart");
+  expect(
+    screen
+      .getByRole("link", { name: "Create an account" })
+      .getAttribute("href"),
+  ).toBe("/account/register?next=/cart");
+  expect(cartRows(cartSnapshot())).toEqual([{ itemId: "basket", quantity: 1 }]);
 });
 it("totals separate cooperative deliveries and sends the selected destination with the exact displayed quote", async () => {
   const ids = ["basket", "plate"];

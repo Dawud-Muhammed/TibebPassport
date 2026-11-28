@@ -2,17 +2,21 @@
 
 :root {
   color-scheme: light;
-  --cotton: #f4eee2;
-  --cotton-deep: #e9e0cd;
-  --paper: #fffaf0;
-  --ink: #16140f;
-  --indigo: #1e2a55;
+  --wood-paper: #faf7f1;
+  --wood-honey: #d4af80;
+  --wood-walnut: #573824;
+  --wood-line: #cdbca7;
+  --cotton: var(--wood-paper);
+  --cotton-deep: #ebdfce;
+  --paper: #fffcf7;
+  --ink: #241b16;
+  --indigo: var(--wood-walnut);
   --madder: #b23a2b;
-  --ochre: #d69a1f;
+  --ochre: #af762b;
   --leaf: #2f6b4f;
-  --rule: 1.5px solid var(--ink);
-  --radius: 4px;
-  --shadow: 4px 4px 0 var(--ink);
+  --rule: 1px solid #9b8872;
+  --radius: .5rem;
+  --shadow: 0 3px 0 #ded0bc;
   --gutter: clamp(1rem, 4vw, 4.75rem);
   --step-small: .875rem;
   --step-body: 1rem;

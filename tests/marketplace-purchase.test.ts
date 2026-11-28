@@ -149,7 +149,7 @@ vi.mock("@metaplex-foundation/mpl-core", async (original) => {
 const otp = "701432";
 async function login(email: string) {
   jar.clear();
-  await beginLogin(email);
+  await beginLogin(email, "register", "Tibeb member");
   await finishCode(otp);
   if (await pendingChallenge()) await finishCode(otp);
   const user = await currentAccount();

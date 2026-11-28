@@ -1,3 +1,4 @@
+import { accountEntryPath } from "@/lib/identity/model";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { DocumentImage } from "@/components/document-image";
@@ -17,7 +18,7 @@ export default async function CataloguePage() {
     getT(),
     currentMarketplaceUser(),
   ]);
-  if (!user) redirect("/account");
+  if (!user) redirect(accountEntryPath("login", "/coop/catalog"));
   const products = await managedProducts(user),
     reviewer = isReviewer(user);
   return (

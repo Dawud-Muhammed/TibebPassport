@@ -6,7 +6,7 @@ import {
   useSyncExternalStore,
   type FormEvent,
 } from "react";
-import Image from "next/image";
+import { DocumentImage } from "@/components/document-image";
 import { z } from "zod";
 import { useRouter } from "next/navigation";
 import { Button, LinkButton } from "@/components/ui";
@@ -161,6 +161,7 @@ export default function CartView({
     lines.every((r) => r.ready && r.available >= r.quantity);
   async function checkout(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (!account || !ready || busy) return;
     setBusy(true);
     setError("");
     try {
@@ -207,7 +208,7 @@ export default function CartView({
       </section>
     );
   return (
-    <>
+    <div className="checkout-layout">
       <section className="order-sheet">
         <h2>{t("Your crafts", "የመረጧቸው ዕቃዎች")}</h2>
         {cart.map((row) => {
@@ -215,9 +216,8 @@ export default function CartView({
           return (
             <article className="basket-line" key={row.itemId}>
               {line?.image && (
-                <Image
+                <DocumentImage
                   src={line.image}
-                  unoptimized
                   width={96}
                   height={96}
                   alt=""
@@ -302,42 +302,46 @@ export default function CartView({
             </select>
           </label>
         ) : null}
-        <div className="commerce-fields" key={addressId}>
-          <label>
-            {t("Recipient name", "የተቀባይ ስም")}
-            <input
-              name="recipient"
-              required
-              minLength={2}
-              maxLength={90}
-              autoComplete="name"
-              defaultValue={address?.recipient ?? account?.displayName}
-            />
-          </label>
-          <label>
-            {t("Phone", "ስልክ")}
-            <input
-              name="phone"
-              type="tel"
-              required
-              minLength={8}
-              maxLength={22}
-              autoComplete="tel"
-              defaultValue={address?.phone ?? account?.phone}
-            />
-          </label>
-        </div>
-        <label>
-          {t("Email for the receipt", "ለደረሰኝ ኢሜይል")}
-          <input
-            name="email"
-            autoComplete="email"
-            type="email"
-            maxLength={200}
-            required
-            defaultValue={account?.email}
-          />
-        </label>
+        {account && (
+          <>
+            <div className="commerce-fields" key={addressId}>
+              <label>
+                {t("Recipient name", "የተቀባይ ስም")}
+                <input
+                  name="recipient"
+                  required
+                  minLength={2}
+                  maxLength={90}
+                  autoComplete="name"
+                  defaultValue={address?.recipient ?? account?.displayName}
+                />
+              </label>
+              <label>
+                {t("Phone", "ስልክ")}
+                <input
+                  name="phone"
+                  type="tel"
+                  required
+                  minLength={8}
+                  maxLength={22}
+                  autoComplete="tel"
+                  defaultValue={address?.phone ?? account?.phone}
+                />
+              </label>
+            </div>
+            <label>
+              {t("Email for the receipt", "ለደረሰኝ ኢሜይል")}
+              <input
+                name="email"
+                autoComplete="email"
+                type="email"
+                maxLength={200}
+                required
+                defaultValue={account?.email}
+              />
+            </label>
+          </>
+        )}
         <label>
           {t("Delivery", "ማድረሻ")}
           <select
@@ -369,47 +373,51 @@ export default function CartView({
             ))}
           </ul>
         )}
-        {zone ? (
+        {account && (
           <>
-            <p>
-              {zone.region} · {zone.countryCode}
-            </p>
-            <input name="region" type="hidden" value={zone.region} />
-            <input name="country" type="hidden" value={zone.countryCode} />
+            {zone ? (
+              <>
+                <p>
+                  {zone.region} · {zone.countryCode}
+                </p>
+                <input name="region" type="hidden" value={zone.region} />
+                <input name="country" type="hidden" value={zone.countryCode} />
+                <label>
+                  {t("City or town", "ከተማ")}
+                  <input
+                    key={addressId + "-city"}
+                    name="city"
+                    maxLength={90}
+                    required
+                    defaultValue={address?.city}
+                    autoComplete="address-level2"
+                  />
+                </label>
+                <label>
+                  {t("Street and neighbourhood", "መንገድና ሰፈር")}
+                  <input
+                    key={addressId}
+                    name="address"
+                    required
+                    minLength={5}
+                    maxLength={350}
+                    defaultValue={address?.line}
+                  />
+                </label>
+              </>
+            ) : (
+              <input name="address" type="hidden" value="" />
+            )}
             <label>
-              {t("City or town", "ከተማ")}
-              <input
-                key={addressId + "-city"}
-                name="city"
-                maxLength={90}
-                required
-                defaultValue={address?.city}
-                autoComplete="address-level2"
-              />
+              {t("Delivery notes (optional)", "የማድረሻ ማስታወሻ (አማራጭ)")}
+              <input name="notes" maxLength={350} />
             </label>
             <label>
-              {t("Street and neighbourhood", "መንገድና ሰፈር")}
-              <input
-                key={addressId}
-                name="address"
-                required
-                minLength={5}
-                maxLength={350}
-                defaultValue={address?.line}
-              />
+              {t("Gift message (optional)", "የስጦታ መልእክት (አማራጭ)")}
+              <input name="gift" maxLength={350} />
             </label>
           </>
-        ) : (
-          <input name="address" type="hidden" value="" />
         )}
-        <label>
-          {t("Delivery notes (optional)", "የማድረሻ ማስታወሻ (አማራጭ)")}
-          <input name="notes" maxLength={350} />
-        </label>
-        <label>
-          {t("Gift message (optional)", "የስጦታ መልእክት (አማራጭ)")}
-          <input name="gift" maxLength={350} />
-        </label>
         {account && (account.email || account.phone) && (
           <label className="notice-check">
             <input type="checkbox" name="notify" />
@@ -448,12 +456,17 @@ export default function CartView({
               : t("Continue to payment", "ወደ ክፍያ ቀጥል")}
           </Button>
         ) : (
-          <LinkButton href="/account?next=/cart">
-            {t("Sign in to check out", "ለመክፈል ይግቡ")}
-          </LinkButton>
+          <div className="actions">
+            <LinkButton href="/account/login?next=/cart">
+              {t("Log in to check out", "ለመክፈል ይግቡ")}
+            </LinkButton>
+            <LinkButton href="/account/register?next=/cart" variant="secondary">
+              {t("Create an account", "መለያ ይፍጠሩ")}
+            </LinkButton>
+          </div>
         )}
         {error && <p role="alert">{error}</p>}
       </form>
-    </>
+    </div>
   );
 }

@@ -8,8 +8,8 @@
 }
 .holdings-tools {
   padding: clamp(1rem, 3vw, 2rem);
-  border: var(--rule);
-  background: var(--paper);
+  border-radius: .65rem;
+  background: var(--cotton-deep);
 }
 .holdings-tools > :first-child {
   justify-self: start;
@@ -52,7 +52,7 @@
   height: auto;
   width: 100%;
   object-fit: cover;
-  border: var(--rule);
+  border-radius: 44% 44% .4rem .4rem;
 }
 .holdings-list li .stack {
   gap: 0.35rem;

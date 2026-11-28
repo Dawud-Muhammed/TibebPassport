@@ -1,3 +1,4 @@
+import { accountEntryPath } from "@/lib/identity/model";
 import { redirect } from "next/navigation";
 import { getT } from "@/lib/i18n/server";
 import { currentMarketplaceUser } from "@/lib/marketplace/auth";
@@ -12,7 +13,8 @@ import { updateRate, updateTemplate } from "./actions";
 import "@/app/shop/gallery.css";
 export default async function Operations() {
   const user = await currentMarketplaceUser();
-  if (user?.role !== "admin") redirect("/account");
+  if (!user) redirect(accountEntryPath("login", "/admin/operations"));
+  if (user.role !== "admin") redirect("/account");
   const [{ t, locale }, rates, templates, identity] = await Promise.all([
     getT(),
     readCommissionRules(),

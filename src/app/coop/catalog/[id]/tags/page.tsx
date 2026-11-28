@@ -1,3 +1,4 @@
+import { accountEntryPath } from "@/lib/identity/model";
 import { notFound, redirect } from "next/navigation";
 import { DocumentImage } from "@/components/document-image";
 import { currentMarketplaceUser } from "@/lib/marketplace/auth";
@@ -15,7 +16,7 @@ export default async function Tags({
     params,
     getT(),
   ]);
-  if (!user) redirect("/account");
+  if (!user) redirect(accountEntryPath("login", `/coop/catalog/${id}/tags`));
   const p = (await managedProducts(user)).find(
     (row) => row.id === id && !["removed", "approving"].includes(row.status),
   );

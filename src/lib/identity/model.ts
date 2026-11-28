@@ -97,6 +97,8 @@ const challenge = z.object({
   user: z.uuid().optional(),
   version: z.int().optional(),
   first: z.string().optional(),
+  intent: z.enum(["login", "register"]).optional(),
+  displayName: label(80).optional(),
   attempts: z.int(),
   expires: z.number(),
 });
@@ -147,11 +149,36 @@ export function requireThat(
   if (!condition) throw new IdentityError(en, am);
 }
 
+const accountDestinations = new Set([
+  "/cart",
+  "/orders",
+  "/saved",
+  "/me",
+  "/apply",
+  "/messages",
+  "/admin",
+  "/admin/community",
+  "/admin/operations",
+  "/coop/insights",
+  "/coop/catalog",
+  "/coop/catalog/new",
+]);
+
 export function accountReturnPath(value: unknown) {
-  return typeof value === "string" &&
-    /^\/(?:cart|orders|saved|me|apply|admin|coop\/catalog|messages(?:\/[a-f\d-]{36})?|products\/[a-f\d-]{36}|shop\/[a-zA-Z0-9_-]{1,80}|report\/[1-9A-HJ-NP-Za-km-z]{32,44})$/.test(
-      value,
-    )
-    ? value
-    : null;
+  if (typeof value !== "string") return null;
+  const allowed =
+    accountDestinations.has(value) ||
+    /^\/(?:messages|products)\/[a-f\d-]{36}$/.test(value) ||
+    /^\/coop\/catalog\/[a-f\d-]{36}(?:\/tags)?$/.test(value) ||
+    /^\/orders\/[a-f\d-]{36}\/invoice$/.test(value) ||
+    /^\/shop\/[a-zA-Z0-9_-]{1,80}$/.test(value) ||
+    /^\/report\/[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(value);
+  return allowed ? value : null;
+}
+
+export function accountEntryPath(mode: "login" | "register", next?: unknown) {
+  const target = accountReturnPath(next);
+  return (
+    "/account/" + mode + (target ? "?next=" + encodeURIComponent(target) : "")
+  );
 }

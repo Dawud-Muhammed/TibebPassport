@@ -1,3 +1,4 @@
+import { accountEntryPath } from "@/lib/identity/model";
 import { ArchiveForm } from "../archive";
 import Link from "next/link";
 import { getCalendar } from "@/lib/i18n/calendar";
@@ -23,7 +24,7 @@ export default async function CraftReview({
     currentMarketplaceUser(),
     getT(),
   ]);
-  if (!user) redirect("/account");
+  if (!user) redirect(accountEntryPath("login", `/coop/catalog/${id}`));
   const p = (await managedProducts(user)).find((r) => r.id === id);
   if (!p) notFound();
   const { formatDate } = await getCalendar(locale);

@@ -21,7 +21,11 @@ import {
 import { markThreadRead, sendMessage } from "@/lib/identity/messages";
 import { requireAccount } from "@/lib/identity/session";
 import { redirect } from "next/navigation";
-import { accountReturnPath, IdentityError } from "@/lib/identity/model";
+import {
+  accountEntryPath,
+  accountReturnPath,
+  IdentityError,
+} from "@/lib/identity/model";
 
 export async function submitIdentity(
   _previous: { message: string; error: boolean },
@@ -33,6 +37,7 @@ export async function submitIdentity(
     const task = z
       .enum([
         "login",
+        "register",
         "link",
         "check",
         "cancel",
@@ -50,15 +55,22 @@ export async function submitIdentity(
       .parse(form.get("task"));
     switch (task) {
       case "login":
-        await beginLogin(form.get("contact"));
+      case "register":
+        await beginLogin(form.get("contact"), task, form.get("displayName"));
         break;
       case "link":
         await beginLink(form.get("contact"));
         break;
-      case "check":
-        if ((await finishCode(form.get("code"))) === "session")
-          next = accountReturnPath(form.get("next"));
+      case "check": {
+        const result = await finishCode(form.get("code"));
+        const target = accountReturnPath(form.get("next"));
+        if (result === "session") next = target || "/account";
+        if (result === "unregistered") {
+          const path = accountEntryPath("register", target);
+          next = path + (target ? "&" : "?") + "first=1";
+        }
         break;
+      }
       case "cancel":
         await cancelCode();
         break;
@@ -99,6 +111,7 @@ export async function submitIdentity(
         break;
     }
     revalidatePath("/account");
+    revalidatePath("/account/[mode]", "page");
     revalidatePath("/apply");
     revalidatePath("/admin");
   } catch (error) {

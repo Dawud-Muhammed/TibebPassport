@@ -26,12 +26,14 @@ export function IdentityPage({
 export function Section({
   title,
   children,
+  id,
 }: {
   title: string;
   children: ReactNode;
+  id?: string;
 }) {
   return (
-    <section className="identity-panel">
+    <section className="identity-panel" id={id}>
       <h2>{title}</h2>
       {children}
     </section>
@@ -46,6 +48,7 @@ export function Field({
   defaultValue,
   autoComplete,
   accept,
+  disabled,
 }: {
   label: string;
   name: string;
@@ -55,6 +58,7 @@ export function Field({
   defaultValue?: string;
   autoComplete?: string;
   accept?: string;
+  disabled?: boolean;
 }) {
   return (
     <label className="identity-field">
@@ -67,6 +71,7 @@ export function Field({
         defaultValue={defaultValue}
         autoComplete={autoComplete}
         accept={accept}
+        disabled={disabled}
       />
     </label>
   );

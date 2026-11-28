@@ -24,7 +24,7 @@ import {
   reviewCooperative,
   setAccountRole,
 } from "./service";
-import { contactValue } from "./model";
+import { accountEntryPath, accountReturnPath, contactValue } from "./model";
 import { unseal } from "./files";
 
 vi.mock("@/lib/solana/issuer-registry", () => ({
@@ -95,7 +95,7 @@ function form(values: Record<string, string | File>) {
   return f;
 }
 async function enterAs(contact: string) {
-  await beginLogin(contact);
+  await beginLogin(contact, "register", "Tibeb member");
   await finishCode(otp);
   if (await pendingChallenge()) await finishCode(otp);
   const u = await currentAccount();
@@ -103,6 +103,59 @@ async function enterAs(contact: string) {
   return u!;
 }
 describe("private marketplace identity", () => {
+  it("registers only after verification and keeps the same account on future visits", async () => {
+    const email = "new-buyer@example.org";
+    await beginLogin(email, "login");
+    expect(await finishCode(otp)).toBe("unregistered");
+    expect(await currentAccount()).toBeNull();
+    expect(await pendingChallenge()).toBeNull();
+    await beginLogin(email, "register", "  Saba  ");
+    expect(Object.keys((await readIdentity()).users)).toHaveLength(0);
+    await expect(finishCode("000000")).rejects.toThrow();
+    expect(await finishCode(otp)).toBe("session");
+    const created = await currentAccount();
+    expect(created).toMatchObject({ role: "buyer", displayName: "Saba" });
+    await endSession();
+    await beginLogin(email, "login");
+    expect(await finishCode(otp)).toBe("session");
+    expect((await currentAccount())?.id).toBe(created?.id);
+    await endSession();
+    await beginLogin(email, "register", "Another name");
+    await finishCode(otp);
+    expect(await currentAccount()).toMatchObject({
+      id: created?.id,
+      displayName: "Saba",
+    });
+  });
+  it("returns account visitors only to known pages inside Tibeb", () => {
+    const id = "f03f6f37-9c4b-4911-8d3f-d76fc56cfda7";
+    for (const path of [
+      "/apply",
+      "/admin",
+      "/admin/community",
+      "/admin/operations",
+      "/coop/insights",
+      "/coop/catalog/new",
+      "/coop/catalog/" + id,
+      "/coop/catalog/" + id + "/tags",
+      "/orders/" + id + "/invoice",
+    ]) {
+      expect(accountReturnPath(path)).toBe(path);
+      expect(accountEntryPath("register", path)).toBe(
+        "/account/register?next=" + encodeURIComponent(path),
+      );
+    }
+    for (const path of [
+      "https://wrong.test",
+      "//wrong.test",
+      "/admin/../outside",
+      "/account/login",
+      "/shop/a?next=//wrong.test",
+    ]) {
+      expect(accountReturnPath(path)).toBeNull();
+      expect(accountEntryPath("login", path)).toBe("/account/login");
+    }
+  });
   it("normalizes Ethiopian numbers and emails and verifies links before saving them", async () => {
     expect(contactValue("0911 123 456")).toBe("+251911123456");
     const u = await enterAs("Maker@EXAMPLE.org");
@@ -128,7 +181,7 @@ describe("private marketplace identity", () => {
     expect((await enterAs("+251911123456")).id).toBe(u.id);
   });
   it("requires two channels for elevated access, rejects replays and caps attempts", async () => {
-    await beginLogin("admin@example.org");
+    await beginLogin("admin@example.org", "login");
     const firstCookie = jar.get("tibeb-code")!;
     await finishCode(otp);
     expect(await currentAccount()).toBeNull();
@@ -138,7 +191,7 @@ describe("private marketplace identity", () => {
     jar.set("tibeb-code", firstCookie);
     await expect(finishCode(otp)).rejects.toThrow();
     await endSession();
-    await beginLogin("user@example.org");
+    await beginLogin("user@example.org", "login");
     for (let i = 0; i < 5; i++)
       await expect(finishCode("000000")).rejects.toThrow();
     await expect(finishCode(otp)).rejects.toThrow();
@@ -218,7 +271,7 @@ describe("private marketplace identity", () => {
     );
     expect(accountForSession(await readIdentity(), oldSession)).toBeNull();
     await endSession();
-    await beginLogin("maker@example.org");
+    await beginLogin("maker@example.org", "login");
     await finishCode(otp);
     expect(await currentAccount()).toBeNull();
     await finishCode(otp);

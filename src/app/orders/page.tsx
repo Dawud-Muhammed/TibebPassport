@@ -39,9 +39,17 @@ export default async function OrdersPage({
               "ትዕዛዞችዎንና ደረሰኞችዎን ለማየት ይግቡ።",
             )}
           </p>
-          <LinkButton href="/account?next=/orders">
-            {t("Sign in", "ግባ")}
-          </LinkButton>
+          <div className="actions">
+            <LinkButton href="/account/login?next=/orders">
+              {t("Log in", "ይግቡ")}
+            </LinkButton>
+            <LinkButton
+              href="/account/register?next=/orders"
+              variant="secondary"
+            >
+              {t("Create an account", "መለያ ይፍጠሩ")}
+            </LinkButton>
+          </div>
         </section>
       ) : !visible.length ? (
         <section className="order-sheet">

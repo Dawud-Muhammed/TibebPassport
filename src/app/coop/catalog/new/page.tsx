@@ -1,3 +1,4 @@
+import { accountEntryPath } from "@/lib/identity/model";
 import Link from "next/link";
 import { randomUUID } from "node:crypto";
 import { redirect } from "next/navigation";
@@ -12,7 +13,7 @@ export default async function NewCraft() {
     getT(),
     currentMarketplaceUser(),
   ]);
-  if (!user) redirect("/account");
+  if (!user) redirect(accountEntryPath("login", "/coop/catalog/new"));
   if (
     !isSeller(user) ||
     !user.cooperativeId ||

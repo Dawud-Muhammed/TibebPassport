@@ -5,7 +5,8 @@
   margin-top: 1rem;
 }
 .scan-page h1 {
-  color: var(--indigo);
+  font-size: clamp(3rem, 7.5vw, 6.75rem);
+  color: var(--ink);
 }
 .scan-lead {
   font-size: var(--step-lead);
@@ -19,9 +20,9 @@
   gap: clamp(1.2rem, 4vw, 3.5rem);
 }
 .scan-camera {
-  border: var(--rule);
+  border: 1px solid var(--cotton-deep);
+  border-radius: .8rem;
   background: var(--paper);
-  box-shadow: var(--shadow);
 }
 .scan-viewfinder {
   position: relative;
@@ -30,8 +31,9 @@
   isolation: isolate;
   aspect-ratio: 3/2;
   overflow: hidden;
-  background: var(--indigo);
-  color: var(--cotton);
+  border-radius: .78rem .78rem 0 0;
+  background: var(--wood-walnut, #57381e);
+  color: var(--wood-paper, #fffaf0);
 }
 .scan-corners {
   z-index: 1;
@@ -81,14 +83,15 @@
   flex-wrap: wrap;
   gap: 0.75rem;
   padding: 1rem;
-  border-top: var(--rule);
+  border-top: 1px solid var(--cotton-deep);
 }
 .scan-notice {
   margin: 0.25rem 1rem 1rem;
 }
 .scan-manual {
-  border-top: var(--rule);
-  padding: 1rem 0 0;
+  border-radius: .8rem;
+  padding: clamp(1.15rem, 3vw, 2rem);
+  background: var(--cotton-deep);
 }
 .scan-manual h2 {
   font-size: clamp(1.4rem, 3vw, 2rem);

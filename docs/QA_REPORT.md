@@ -53,3 +53,11 @@ A release server loaded both signed catalogue records from the bundled snapshot 
 A Chromium Pixel Slow 4G trial measured largest contentful paint of 3.38 seconds for home, 2.43 seconds for the shop and 1.48 seconds for the recorded scarf passport. Each figure comes from one local-server run with browser network throttling.
 
 The final marketplace build passed lint, type checking, both secret scans and 183 automated tests across 50 files. The default desktop and phone browser run passed 40 tests and skipped 10 cases that require specific environment settings. A separate phone run enabled two live-network cases and passed both.
+
+## Wood storefront and account entry · 28 November 2026
+
+The release build passed lint, type checking, 186 automated tests and both secret scans. On a separate local release server, a browser followed the administrator sign-in link, entered email and SMS codes in order, and reached Manage roles. A second browser at 360 pixels registered a buyer, signed out, signed back in to Orders and confirmed the buyer lacked administrative controls. These trials exercised the app with temporary local storage and simulated Twilio delivery. Live code delivery requires the project's Twilio settings.
+
+The [desktop](screens/home-desktop.webp) and [phone](screens/home-mobile.webp) previews come from the local production build. Both header links were visible, and Register opened the name and contact fields on both sizes.
+
+The final desktop and phone browser suite passed 44 cases and skipped 10 environment-dependent cases. The accessibility sweep covered the English desktop and 360-pixel Amharic layouts with reduced motion enabled. It included both account pages, the review desk, the cart, the shop and the craft shelf.

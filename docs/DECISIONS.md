@@ -21,3 +21,9 @@
 - 2026-11-28 · Keep the signed Devnet practice catalogue and the birr marketplace on separate purchase paths. New marketplace units have reviewed photos, individual passports and separate cooperative issuers. A signed item cannot have its story or image silently replaced.
 - 2026-11-28 · Exercise Chapa with test keys and verified responses. The attachment did not define settlement A and B. Use a direct subaccount split for each cooperative. Delivery confirmation permits the passport transfer. Custodial escrow and a second payout on delivery are outside that settlement model. [Chapa split payments](https://developer.chapa.co/integrations/split-payment)
 - 2026-11-28 · Only explicitly consented signed story documents can be linked to a permanent archive. A reviewer checks an Arweave transaction’s confirmation and exact bytes. A later withdrawal takes the hosted story and maker portrait out of public views. Previously published copies can survive. [Arweave HTTP API](https://docs.arweave.org/developers/arweave-node-server/http-api)
+
+## Wood storefront and account entry · 28 November 2026
+
+The storefront uses warm paper, toasted honey and dark walnut. The hero layers type with an original basket cutout. The collection shelf moves by touch, keyboard or arrow buttons. The entrance animation runs once and honors reduced motion. The original passport bands, status stamps and printable tags keep their identifying marks. Collection pictures illustrate categories. Every listing uses its own saved photo.
+
+A guest sees Log in and Register from the header. Registration collects a display name and a verified contact. Returning visitors use a fresh code; the first administrator must prove control of both contacts configured by the operator. The admin guide documents Twilio, SendGrid and Vercel setup. [Administrator access](ADMIN_ACCESS.md)

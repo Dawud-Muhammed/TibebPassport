@@ -12,7 +12,7 @@
   text-align: center;
   padding: 0.55rem 1.2rem;
   border: var(--rule);
-  border-radius: var(--radius);
+  border-radius: 999px;
   text-decoration: none;
   transition:
     background-color 150ms,
@@ -20,7 +20,7 @@
     box-shadow 150ms;
 }
 .tp-primary {
-  background: var(--indigo);
+  background: var(--wood-walnut);
   color: var(--paper);
   border-color: var(--indigo);
 }

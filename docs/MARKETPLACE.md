@@ -7,7 +7,7 @@ The original scarf walkthrough runs on Solana Devnet. In the new marketplace, sh
 1. Run `pnpm install --frozen-lockfile` and `pnpm dev`. Open the address printed by Next.js.
 2. Open **For makers**. The practice workshop can register a sample on Devnet. Choose a file, wait for the preview, then check that same image on the final review screen. Open the recorded item, its passport and its shop page. The existing signed gabi record already contains the sample illustration. Keeping its original signature requires keeping the original recorded story.
 3. Open **Shop**. Search by maker or material. Open **Filters** to narrow the list by category, region, cooperative or price. On a small phone, long words in titles and stories wrap inside the card.
-4. For the marketplace trial, configure the services below. Choose **Menu → My account** and verify a phone number or email. Verify both contacts before applying for a cooperative account. Use trial data for people, addresses and documents.
+4. For the marketplace trial, configure the services below. Choose **Register**, enter your name and verify your phone number or email. Returning customers choose **Log in**. Verify both contacts before applying for a cooperative account. Use trial data for people, addresses and documents.
 5. Use **For makers → Register your cooperative**. An authorized reviewer checks the application and can record a field visit. A privileged account must complete two verification steps. Once approved, reopen the cooperative catalogue.
 6. Add a craft, its own product photo and a separate work-in-progress photo. Record the maker’s consent. Submit it for review. A reviewer can request changes or approve it. Approval issues one passport per unit. List the approved craft and print the tags.
 7. As a different buyer, open the craft. Save it or add a quantity to the cart. Check delivery and the total for each cooperative. Complete each cooperative’s hosted Chapa test payment. Return to **Orders**. A payment is marked paid only after the server checks Chapa’s records.
@@ -16,7 +16,7 @@ The original scarf walkthrough runs on Solana Devnet. In the new marketplace, sh
 
 ## Connect the providers
 
-For a local trial, add these variables to `.env.local`. For a hosted trial, open the linked Vercel project, select **Settings → Environment Variables**, enter the corresponding values for the desired environment, then redeploy. The complete list of variable names is in [.env.example](../.env.example). Keep local and hosted trial credentials separate.
+For a local trial, add these variables to `.env.local`. For a hosted trial, open the linked Vercel project, select **Settings → Environment Variables**, enter the corresponding values for the desired environment, then redeploy. The complete list of variable names is in [.env.example](../.env.example). Follow the [administrator sign-in guide](ADMIN_ACCESS.md) for code delivery and first access. Keep local and hosted trial credentials separate.
 
 | Purpose | What the operator supplies |
 | --- | --- |
@@ -49,7 +49,7 @@ For an actual international shipment, establish the correct customs classificati
 
 ### Visual references
 
-The home illustration is an original generated diorama. It is a visual introduction to the market. Each listing and passport uses the specific craft image saved with its record. Product cards pair a photograph with its maker, material or category, and price. [Pinterest shopping design](https://newsroom-archive.pinterest.com/en-gb/pinterest-takes-the-best-of-offline-shopping-and-brings-it-online-2) · [lemlem handwoven collections](https://www.lemlem.com/en-to/collections/hand-woven-collections) · [Artisan marketplace design on Behance](https://www.behance.net/gallery/242569751/CraftifyArtisan-Marketplace-UIUX)
+The home page pairs moving type with an original woven-basket cutout. The honey-coloured shelf opens shop categories, and the arrows move between them. These images illustrate craft types. Each listing and passport uses the specific craft image saved with its record. Product cards pair a photograph with its maker, material or category, and price. [Animated storefront reference](https://www.pinterest.com/pin/1145181011536888707/) · [Pinterest shopping design](https://newsroom-archive.pinterest.com/en-gb/pinterest-takes-the-best-of-offline-shopping-and-brings-it-online-2) · [lemlem handwoven collections](https://www.lemlem.com/en-to/collections/hand-woven-collections) · [Artisan marketplace design on Behance](https://www.behance.net/gallery/242569751/CraftifyArtisan-Marketplace-UIUX)
 
 ## What the trial still leaves open
 

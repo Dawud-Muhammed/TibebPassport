@@ -1,30 +1,27 @@
 import { DocumentImage } from "@/components/document-image";
 import { translator, type Locale } from "@/lib/i18n";
-import type { BilingualText, CraftItem } from "@/lib/domain/types";
+import type { BilingualText } from "@/lib/domain/types";
+import { craftPhotoPath } from "@/lib/domain/craft-photo";
 
 export function localized(text: BilingualText, locale: Locale) {
   return text[locale] ?? text.en;
 }
 
 export function CraftImage({
-  item,
+  src,
+  title,
   locale,
 }: {
-  item: CraftItem;
+  src: string;
+  title: string;
   locale: Locale;
 }) {
   const { t } = translator(locale);
-  const path = new URL(item.image, "https://tibeb.invalid").pathname;
+  const path = craftPhotoPath(src);
   return (
     <figure className="shop-image">
-      {/^\/(?:demo|api\/media)\/[\w.-]+$/.test(path) ? (
-        <DocumentImage
-          eager
-          src={path}
-          width={900}
-          height={650}
-          alt={localized(item.title, locale)}
-        />
+      {path ? (
+        <DocumentImage eager src={path} width={900} height={650} alt={title} />
       ) : (
         <span>{t("Photo unavailable", "ምስል አልተገኘም")}</span>
       )}

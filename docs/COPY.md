@@ -23,3 +23,5 @@ Bricolage Grotesque, Hanken Grotesk, JetBrains Mono and Noto Sans Ethiopic are s
 ## Marketplace trial
 
 The new English and Amharic purchase, cooperative application, field visit, review, delivery, consent, privacy and dispute flows also need native-speaker review. Confirm the tax and delivery wording with the operators who will use it. Both date formats represent the same instant in Addis Ababa.
+
+The wood storefront introduces the Amharic hero headline, craft category shelf controls, and separate registration and sign-in forms. Include these strings and the new-account and second-code messages in the native-speaker review.

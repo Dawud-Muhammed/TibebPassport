@@ -1,3 +1,4 @@
+import { accountEntryPath } from "@/lib/identity/model";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { managedProducts, isSeller } from "@/lib/marketplace/products";
@@ -9,7 +10,8 @@ import { getT } from "@/lib/i18n/server";
 import "@/app/shop/gallery.css";
 export default async function Insights() {
   const user = await currentMarketplaceUser();
-  if (!user || !isSeller(user)) redirect("/account");
+  if (!user) redirect(accountEntryPath("login", "/coop/insights"));
+  if (!isSeller(user)) redirect("/account");
   const [{ t }, products, state, scans] = await Promise.all([
     getT(),
     managedProducts(user),

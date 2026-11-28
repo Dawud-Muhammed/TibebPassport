@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getT } from "@/lib/i18n/server";
 import "@/app/shop/gallery.css";
 export default async function Privacy() {
@@ -31,7 +32,7 @@ export default async function Privacy() {
             "የተቀመጠ አድራሻን ከመለያዎ ማስወገድ ይችላሉ። የሠሪውን ታሪክ ወይም ፎቶ ለማስወገድ ፓስፖርቱን ከፍተው ሪፖርት ያድርጉ። ገምጋሚው ዕቃውንና ታሪኩን ከድረ ገጹ ማንሳት ይችላል። ይፋ የሆኑ መዝገቦችና አስቀድመው የወረዱ ቅጂዎች ሊቆዩ ይችላሉ።",
           )}
         </p>
-        <a href="/account">{t("My account", "መለያዬ")}</a>
+        <Link prefetch={false} href="/account">{t("My account", "መለያዬ")}</Link>
       </section>
     </main>
   );

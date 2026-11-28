@@ -6,11 +6,13 @@ The Ethiopian Tourist Trading Enterprise (ETTE) asks how to share artisans’ st
 
 **This record proves who vouched for this scarf. It does not prove the physical item cannot be copied.**
 
-![Tibeb Passport home page with the illustrated weaving market and language controls](docs/screens/home-desktop.webp)
+![Tibeb Passport home page with the woven basket and honey-coloured craft gallery](docs/screens/home-desktop.webp)
+
+[Phone view of the storefront](docs/screens/home-mobile.webp)
 
 ## Birr marketplace trial
 
-The new storefront includes cooperative applications, reviewed craft listings with individual photos, a multi-cooperative cart, Chapa test checkout and delivery tracking. Existing Devnet sample passports are still available. The marketplace trial needs additional provider credentials. [Try the marketplace and connect the services](docs/MARKETPLACE.md).
+The new storefront includes cooperative applications, reviewed craft listings with individual photos, a multi-cooperative cart, Chapa test checkout and delivery tracking. Existing Devnet sample passports are still available. The marketplace trial needs additional provider credentials. [Try the marketplace and connect the services](docs/MARKETPLACE.md) · [Set up the first administrator](docs/ADMIN_ACCESS.md).
 
 ## Try it in 2 minutes
 

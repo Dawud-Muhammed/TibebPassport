@@ -1,4 +1,5 @@
-import { notFound } from "next/navigation";
+import { accountEntryPath } from "@/lib/identity/model";
+import { notFound, redirect } from "next/navigation";
 import { z } from "zod";
 import { currentMarketplaceUser } from "@/lib/marketplace/auth";
 import { readCommerce } from "@/lib/commerce/inventory";
@@ -17,7 +18,8 @@ export default async function InvoicePage({
     currentMarketplaceUser(),
     getT(),
   ]);
-  if (!user || !z.uuid().safeParse(id).success) notFound();
+  if (!z.uuid().safeParse(id).success) notFound();
+  if (!user) redirect(accountEntryPath("login", `/orders/${id}/invoice`));
   const order = (await readCommerce()).orders.find(
     (o) => o.id === id && o.providerRef && canView(user, o),
   );

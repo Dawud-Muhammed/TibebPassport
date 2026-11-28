@@ -19,11 +19,12 @@ type Props = { params: Promise<{ id: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const { t, locale } = await getT();
-  const item = !id.startsWith("unit-") && idSchema.safeParse(id).success
-    ? await getStore()
-        .get("items", id)
-        .catch(() => null)
-    : null;
+  const item =
+    !id.startsWith("unit-") && idSchema.safeParse(id).success
+      ? await getStore()
+          .get("items", id)
+          .catch(() => null)
+      : null;
   const publicItem = item?.assetAddress
     ? item
     : id === sampleItemId
@@ -90,24 +91,42 @@ export default async function ShopDetail({ params }: Props) {
     maximumFractionDigits: 9,
   });
   return (
-    <main className="shop-page">
+    <main className="shop-page shop-item">
       <Link className="shop-back" href="/shop" prefetch={false}>
         ← {t("Shop", "ገበያ")}
       </Link>
       <article className="shop-detail">
-        <CraftImage item={item} locale={locale} />
+        <CraftImage
+          src={item.image}
+          title={localized(craft.title, locale)}
+          locale={locale}
+        />
         <div className="shop-copy stack">
           {(item.sampleData || doc?.tibeb.sampleData) && (
             <SampleDataBadge locale={locale} />
           )}
           <h1>{localized(craft.title, locale)}</h1>
+          <div className="shop-offer">
+            <Price etb={item.priceEtb} locale={locale} />
+            <p>
+              {t(
+                `To try buying this craft, you pay ${sol} test SOL in free practice money.`,
+                `ይህን ዕቃ መግዛት ለመሞከር በነፃ የሙከራ ገንዘብ ${sol} የሙከራ SOL ይከፍላሉ።`,
+              )}
+            </p>
+          </div>
           <dl className="shop-facts">
             {author && (
               <div>
                 <dt>{t("Made by", "የሠራው")}</dt>
                 <dd>
-                  <a className="shop-profile-link" href={"/makers/" + item.makerId}>{localized(author.firstName, locale)}</a> ·{" "}
-                  {localized(author.region, locale)}
+                  <a
+                    className="shop-profile-link"
+                    href={"/makers/" + item.makerId}
+                  >
+                    {localized(author.firstName, locale)}
+                  </a>{" "}
+                  · {localized(author.region, locale)}
                 </dd>
               </div>
             )}
@@ -124,15 +143,6 @@ export default async function ShopDetail({ params }: Props) {
               <dd>{craft.hoursToMake.toLocaleString(locale)}</dd>
             </div>
           </dl>
-          <div>
-            <Price etb={item.priceEtb} locale={locale} />
-            <p>
-              {t(
-                `To try buying this craft, you pay ${sol} test SOL in free practice money.`,
-                `ይህን ሻርፕ መግዛት ለመሞከር በነፃ የሙከራ ገንዘብ ${sol} የሙከራ SOL ይከፍላሉ።`,
-              )}
-            </p>
-          </div>
           <Suspense
             fallback={
               <Skeleton

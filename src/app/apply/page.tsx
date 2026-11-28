@@ -1,6 +1,7 @@
 import { getCalendar } from "@/lib/i18n/calendar";
 import { getT } from "@/lib/i18n/server";
 import { currentAccount } from "@/lib/identity/session";
+import { accountEntryPath } from "@/lib/identity/model";
 import { myApplications } from "@/lib/identity/service";
 import { documentsAvailable } from "@/lib/identity/files";
 import { AccountForm } from "../account/form";
@@ -63,11 +64,20 @@ export default async function ApplyPage() {
                       "ማመልከቻዎንና ሰነዶችዎን በግል ለማቆየት ይግቡ።",
                     )}
               </p>
-              <AccountLink href="/account">
-                {user
-                  ? t("Verify contact details", "አድራሻዎችን ያረጋግጡ")
-                  : t("Sign in or register", "ይግቡ ወይም ይመዝገቡ")}
-              </AccountLink>
+              {user ? (
+                <AccountLink href="/account#sign-in-details">
+                  {t("Verify contact details", "አድራሻዎችን ያረጋግጡ")}
+                </AccountLink>
+              ) : (
+                <div className="identity-links">
+                  <AccountLink href={accountEntryPath("register", "/apply")}>
+                    {t("Create account", "መለያ ይፍጠሩ")}
+                  </AccountLink>
+                  <AccountLink href={accountEntryPath("login", "/apply")}>
+                    {t("Sign in", "ይግቡ")}
+                  </AccountLink>
+                </div>
+              )}
             </>
           ) : user.role !== "buyer" ? (
             <p>
