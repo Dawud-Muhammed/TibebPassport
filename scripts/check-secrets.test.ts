@@ -126,3 +126,15 @@ it("protects a saved treasury key even without an environment assignment", () =>
   write("notes.txt", bytes.toString("base64"));
   expect(scanRepository(cwd)).toEqual(["working tree · notes.txt"]);
 });
+
+it("finds a copied demo administrator password without printing it", () => {
+  const { cwd, write } = fixture();
+  const password = randomBytes(24).toString("base64url");
+  mkdirSync(join(cwd, ".keys"));
+  write(".gitignore", ".keys/");
+  write(".keys/demo-admin.txt", "Password\n" + password + "\n");
+  write("receipt.txt", password);
+  const issues = scanRepository(cwd);
+  expect(issues).toContain("working tree · receipt.txt");
+  expect(issues.join("")).not.toContain(password);
+});

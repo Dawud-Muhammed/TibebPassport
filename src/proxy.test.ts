@@ -20,3 +20,25 @@ it("generates fresh matching request and response script nonces", () => {
   expect(csp).not.toMatch(/unsafe-|hidden/);
   expect(proxy(request).headers.get("Content-Security-Policy")).not.toBe(csp);
 });
+
+it("allows the local Rive WebAssembly player on its film document", () => {
+  vi.stubEnv("NODE_ENV", "production");
+  for (const path of [
+    "/film",
+    "/film/",
+    "/film/woven-mark.riv",
+    "/",
+    "/admin/login",
+  ]) {
+    const policy = proxy(
+      new NextRequest("https://passport.example" + path),
+    ).headers.get("Content-Security-Policy");
+    expect(policy?.includes("'wasm-unsafe-eval'")).toBe(
+      path === "/film" || path === "/film/",
+    );
+    expect(
+      policy?.includes("gv/jBVmnD9LQSRVG0n8AQ31cGwpFmZCCHvcOF0Z+Em8="),
+    ).toBe(path === "/film" || path === "/film/");
+    expect(policy).not.toContain("'unsafe-eval'");
+  }
+});

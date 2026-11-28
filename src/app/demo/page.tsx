@@ -128,6 +128,9 @@ export default async function DemoPage() {
               "ከናሙናው ሻርፕ ይጀምሩ። ታሪኩን ያለ መግቢያ መለያ ማንበብ ይችላሉ። እዚህ ለግዢ የሚውለው የሙከራ ገንዘብ ነው።",
             )}
           </p>
+          <LinkButton variant="secondary" href="/film">
+            {t("Watch the film", "ፊልሙን ይመልከቱ")}
+          </LinkButton>
         </div>
         <DocumentImage
           eager

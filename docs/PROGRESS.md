@@ -82,3 +82,7 @@ The workspace includes the upload fix, responsive storefront, cooperative onboar
 ## Wood storefront and separate account forms · 28 November 2026
 
 The local release includes the animated craft storefront, shared wood palette, distinct registration and sign-in forms, and a verified two-code admin setup guide. The production build passed 186 automated tests and 44 desktop and phone browser cases, with 10 environment-dependent cases skipped. Simulated code delivery verified buyer registration, returning buyer sign-in, admin two-step access and the buyer’s role restriction. The linked production environment lists the two shared-store settings and still needs the three Twilio settings and two first-admin contacts. [Admin setup](ADMIN_ACCESS.md) · [Release checks and previews](QA_REPORT.md#wood-storefront-and-account-entry--28-november-2026)
+
+## Workshop storefront and password-only demo · 28 November 2026
+
+The local release adds a workshop cover, an interactive jebena coffee pot and a three-chapter bilingual craft film. The new demo administrator signed in with a generated password and reached the review desk on a phone-sized screen while all Twilio settings were empty. The release passed 190 unit and integration tests, 54 desktop and phone browser cases and both secret scans. Ten opt-in browser cases were skipped. The presenter can publish this version after adding the generated credential to the production project. [Admin setup](ADMIN_ACCESS.md) · [Browser checks and previews](QA_REPORT.md#workshop-storefront-and-password-only-demo--28-november-2026)

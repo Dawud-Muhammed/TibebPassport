@@ -27,3 +27,9 @@
 The storefront uses warm paper, toasted honey and dark walnut. The hero layers type with an original basket cutout. The collection shelf moves by touch, keyboard or arrow buttons. The entrance animation runs once and honors reduced motion. The original passport bands, status stamps and printable tags keep their identifying marks. Collection pictures illustrate categories. Every listing uses its own saved photo.
 
 A guest sees Log in and Register from the header. Registration collects a display name and a verified contact. Returning visitors use a fresh code; the first administrator must prove control of both contacts configured by the operator. The admin guide documents Twilio, SendGrid and Vercel setup. [Administrator access](ADMIN_ACCESS.md)
+
+## Demo access and interactive craft presentation · 28 November 2026
+
+The presenter can set up a dedicated administrator on Devnet using one generated credential. A password hash and its associated email are configured server-side. A separate demo identity avoids changing a customer’s role. Removing or changing the setting invalidates its active sessions on the new deployment. In a demo without the code-delivery service, the header offers guest browsing and direct admin entry. Public browsing, personal customer accounts and this administrator each keep their own access rules.
+
+The home cover uses GSAP ScrollTrigger on ordinary scrolling. A viewer can actively turn the pottery with pointer or keyboard using Motion, Three.js and React Three Fiber. A separate film page loads Remotion Player and the original interactive Rive chapter mark when the visitor opens playback. The document-level WebAssembly permission is scoped to the film URL. The site serves film runtime files from its own origin. Motion preferences, a still-image alternative and a plain-text transcript preserve access to the same content.

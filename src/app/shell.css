@@ -12,10 +12,10 @@
 }
 .site-header-inner {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 0.75rem;
-  min-height: 5rem;
+  min-height: 4.65rem;
 }
 .brand-link,
 .desktop-nav a,
@@ -33,7 +33,7 @@
   font-weight: 700;
 }
 .brand-link {
-  grid-column: 2;
+  grid-column: 1;
   grid-row: 1;
   gap: 0.35rem;
   color: var(--ink);
@@ -57,7 +57,8 @@
   align-items: center;
 }
 .desktop-nav {
-  grid-column: 1;
+  grid-column: 2;
+  justify-self: center;
   grid-row: 1;
   gap: clamp(0.3rem, 1.2vw, 1.4rem);
 }
@@ -255,8 +256,11 @@
 @media (max-width: 40rem) {
   .site-header-inner {
     display: grid;
-    grid-template-columns: 1fr auto auto;
-    grid-template-areas: "brand cart menu" "locale session session";
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 0;
+    grid-template-areas:
+      "brand brand brand brand brand brand brand cart cart menu menu menu"
+      "locale locale locale locale session session session session session session session session";
     row-gap: 0;
     padding-block: 0.15rem 0.35rem;
   }
@@ -275,7 +279,15 @@
   }
   .shell-session {
     grid-area: session;
+    max-width: 100%;
     justify-self: end;
+  }
+  .shell-session a {
+    white-space: normal;
+    text-align: center;
+  }
+  .shell-session .shell-register {
+    padding-inline: .7rem;
   }
   .language-toggle {
     grid-area: locale;

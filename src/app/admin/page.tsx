@@ -2,6 +2,8 @@ import { RegistryStatus } from "@/components/coop-registry";
 import { getCalendar } from "@/lib/i18n/calendar";
 import Link from "next/link";
 import { getT } from "@/lib/i18n/server";
+import { signInAvailable } from "@/lib/identity/provider";
+import { demoAdminConfig } from "@/lib/identity/demo-config";
 import { currentAccount } from "@/lib/identity/session";
 import { documentsAvailable } from "@/lib/identity/files";
 import {
@@ -29,7 +31,8 @@ export default async function AdminPage({
     currentAccount(),
     searchParams,
   ]);
-  if (!user || !["admin", "verifier"].includes(user.role))
+  if (!user || !["admin", "verifier"].includes(user.role)) {
+    const demo = Boolean(demoAdminConfig());
     return (
       <IdentityPage title={t("Review desk", "የግምገማ ገጽ")}>
         <p>
@@ -38,11 +41,19 @@ export default async function AdminPage({
             "ይህን ገጽ ለመክፈት በጥበብ ገምጋሚ መለያ ይግቡ።",
           )}
         </p>
-        <AccountLink href={user ? "/account" : "/account/login?next=/admin"}>
-          {user ? t("Go to my account", "ወደ መለያዬ") : t("Log in", "ይግቡ")}
-        </AccountLink>
+        {demo && (
+          <AccountLink href="/admin/login">
+            {t("Demo administrator sign-in", "የሙከራ አስተዳዳሪ መግቢያ")}
+          </AccountLink>
+        )}
+        {(user || !demo || signInAvailable()) && (
+          <AccountLink href={user ? "/account" : "/account/login?next=/admin"}>
+            {user ? t("Go to my account", "ወደ መለያዬ") : t("Log in", "ይግቡ")}
+          </AccountLink>
+        )}
       </IdentityPage>
     );
+  }
   const { applications, audit, users } = await reviewDesk(user),
     app = applications.find((a) => a.id === query.application),
     admin = user.role === "admin";

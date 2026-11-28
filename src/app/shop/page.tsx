@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { DocumentImage } from "@/components/document-image";
 import type { Metadata } from "next";
 import { getT } from "@/lib/i18n/server";
 import {
@@ -42,14 +43,30 @@ export default async function ShopPage({
   );
   return (
     <main className="shop-page shop-index">
-      <header className="gallery-heading">
-        <h1>{t("Craft shop", "የእጅ ሥራ ገበያ")}</h1>
-        <p>
-          {t(
-            "Find a piece by its material, maker or place of origin.",
-            "ዕቃውን በግብዓቱ፣ በሠሪው ወይም በተሠራበት ቦታ ይፈልጉ።",
-          )}
-        </p>
+      <header className="gallery-heading shop-cover">
+        <div>
+          <h1>{t("Craft shop", "የእጅ ሥራ ገበያ")}</h1>
+          <p>
+            {t(
+              "Find a piece by its material, maker or place of origin.",
+              "ዕቃውን በግብዓቱ፣ በሠሪው ወይም በተሠራበት ቦታ ይፈልጉ።",
+            )}
+          </p>
+        </div>
+        <div className="shop-still" aria-hidden="true">
+          <DocumentImage
+            src="/crafts/textile.webp"
+            width={398}
+            height={388}
+            alt=""
+          />
+          <DocumentImage
+            src="/crafts/clay.webp"
+            width={386}
+            height={470}
+            alt=""
+          />
+        </div>
       </header>
       <form
         className="gallery-search shop-search"

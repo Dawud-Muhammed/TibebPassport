@@ -4,6 +4,7 @@ import { DocumentImage } from "@/components/document-image";
 import { getCalendar } from "@/lib/i18n/calendar";
 import { getT } from "@/lib/i18n/server";
 import { accountEntryPath, accountReturnPath } from "@/lib/identity/model";
+import { demoAdminConfig } from "@/lib/identity/demo-config";
 import { signInAvailable } from "@/lib/identity/provider";
 import { currentAccount, pendingChallenge } from "@/lib/identity/session";
 import { AccountForm } from "../form";
@@ -29,6 +30,9 @@ export default async function AccountEntry({
   if (user) redirect(next || "/account");
   const registering = (pending?.intent || mode) === "register";
   const available = signInAvailable();
+  const demoAdminAvailable = !!demoAdminConfig();
+  if (!available && demoAdminAvailable && mode === "login" && next === "/admin")
+    redirect("/admin/login");
   const { calendar } = await getCalendar(locale);
   const signIn = t("Sign in", "ይግቡ");
   const create = t("Create account", "መለያ ይፍጠሩ");
@@ -37,7 +41,19 @@ export default async function AccountEntry({
       <div className="account-spread">
         <div className="account-sheet">
           <h1>{registering ? create : signIn}</h1>
-          {pending ? (
+          {demoAdminAvailable && !available && !pending ? (
+            <>
+              <p className="account-intro">
+                {t(
+                  "Browse crafts and read their passports as a guest. Customer accounts are closed for this demo.",
+                  "እንደ እንግዳ የእጅ ሥራዎችን ይመልከቱ፣ ፓስፖርቶቻቸውንም ያንብቡ። በሙከራው ጊዜ የደንበኛ መለያዎች ዝግ ናቸው።",
+                )}
+              </p>
+              <p className="account-switch">
+                <Link href="/shop">{t("Browse crafts", "ሥራዎችን ይመልከቱ")}</Link>
+              </p>
+            </>
+          ) : pending ? (
             <ConfirmCode pending={pending} next={next} t={t} />
           ) : (
             <>
@@ -118,6 +134,13 @@ export default async function AccountEntry({
                 </Link>
               </p>
             </>
+          )}
+          {demoAdminAvailable && !pending && (
+            <p className="account-switch">
+              <Link href="/admin/login">
+                {t("Demo administrator sign-in", "የሙከራ አስተዳዳሪ መግቢያ")}
+              </Link>
+            </p>
           )}
         </div>
         <aside className="account-workshop">

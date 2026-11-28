@@ -14,6 +14,8 @@ import {
 } from "./data";
 import { contactValue, requireThat } from "./model";
 import type { Challenge, Account, IdentityState } from "./model";
+import { demoAdminConfig } from "./demo-config";
+import { matchesDemoCredential } from "./demo-password";
 import { sendCode, checkCode, signInAvailable } from "./provider";
 
 const sessionCookie = "tibeb-account",
@@ -52,11 +54,16 @@ export function accountForSession(
   const session = s.sessions[digest(token)];
   if (!session || session.expires <= now) return null;
   const user = s.users[session.user];
-  if (
-    !user ||
-    user.version !== session.version ||
-    (user.role !== "buyer" && !session.twoStep)
-  )
+  if (!user || user.version !== session.version) return null;
+  if (session.demoCredential) {
+    const config = demoAdminConfig();
+    return user.demoAdmin &&
+      user.role === "admin" &&
+      config?.fingerprint === session.demoCredential
+      ? user
+      : null;
+  }
+  if (user.demoAdmin || (user.role !== "buyer" && !session.twoStep))
     return null;
   if (user.role.startsWith("cooperative_") && !validCoop(s, user.cooperativeId))
     return { ...user, role: "buyer", cooperativeId: undefined };
@@ -72,6 +79,80 @@ export async function requireAccount() {
   requireThat(account, "Sign in to continue.", "ለመቀጠል ይግቡ።");
   return account;
 }
+export async function signInDemoAdmin(email: unknown, password: unknown) {
+  const config = demoAdminConfig();
+  requireThat(
+    config,
+    "Demo administrator sign-in is closed.",
+    "የሙከራ አስተዳዳሪ መግቢያ ዝግ ነው።",
+  );
+  const [jar, h] = await Promise.all([cookies(), headers()]);
+  const ip =
+    (process.env.VERCEL === "1" ? h.get("x-vercel-forwarded-for") : null)
+      ?.split(",")[0]
+      ?.trim() || "local";
+  const now = Date.now();
+  await changeIdentity((s) => {
+    prune(s, now);
+    for (const [key, limit] of [
+      [digest("demo-login:" + ip), 8],
+      ["demo-login-total", 80],
+    ] as const) {
+      const bucket = s.rates[key] ?? { count: 0, end: now + 10 * 60_000 };
+      requireThat(
+        bucket.count < limit,
+        "Too many sign-in attempts. Try again in ten minutes.",
+        "ብዙ ጊዜ ለመግባት ሞክረዋል። ከአስር ደቂቃ በኋላ ይሞክሩ።",
+      );
+      bucket.count++;
+      s.rates[key] = bucket;
+    }
+  });
+  requireThat(
+    await matchesDemoCredential(config.credential, email, password),
+    "Check your demo email and password.",
+    "የሙከራ ኢሜይሉንና የይለፍ ቃሉን ያረጋግጡ።",
+  );
+  const oldToken = jar.get(sessionCookie)?.value;
+  const oldChallenge = jar.get(challengeCookie)?.value;
+  const token = randomToken();
+  const ttl = 2 * 3600;
+  await changeIdentity((s) => {
+    let account = Object.values(s.users).find((row) => row.demoAdmin);
+    if (!account) {
+      const language = jar.get(localeCookie)?.value === "am" ? "am" : "en";
+      account = {
+        id: randomUUID(),
+        role: "admin",
+        demoAdmin: true,
+        version: 0,
+        displayName: language === "am" ? "የሙከራ አስተዳዳሪ" : "Demo administrator",
+        language,
+        addresses: [],
+      };
+      s.users[account.id] = account;
+      event(s, account.id, "demo_admin_created", account.id);
+    }
+    requireThat(
+      account.role === "admin",
+      "Administrator access has been removed.",
+      "የአስተዳዳሪነት መብት ተወግዷል።",
+    );
+    if (oldToken) delete s.sessions[digest(oldToken)];
+    if (oldChallenge) delete s.challenges[digest(oldChallenge)];
+    s.sessions[digest(token)] = {
+      user: account.id,
+      version: account.version,
+      twoStep: false,
+      demoCredential: config.fingerprint,
+      expires: now + ttl * 1000,
+    };
+    event(s, account.id, "demo_admin_signed_in", account.id);
+  });
+  jar.delete(challengeCookie);
+  jar.set(sessionCookie, token, { ...cookieOptions, maxAge: ttl });
+}
+
 function prune(s: IdentityState, now: number) {
   for (const [k, v] of Object.entries(s.sessions))
     if (v.expires <= now) delete s.sessions[k];
@@ -149,7 +230,8 @@ export async function beginLink(value: unknown) {
     contact = contactValue(value),
     state = await readIdentity();
   requireThat(
-    !bootstrapPartner(contact) &&
+    !actor.demoAdmin &&
+      !bootstrapPartner(contact) &&
       !accountFor(state, contact) &&
       !actor[contact.includes("@") ? "email" : "phone"],
     "Use an unused contact of the other kind.",

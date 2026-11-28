@@ -4,6 +4,7 @@ import { z } from "zod";
 import { getT } from "@/lib/i18n/server";
 import {
   beginLogin,
+  signInDemoAdmin,
   beginLink,
   finishCode,
   endSession,
@@ -38,6 +39,7 @@ export async function submitIdentity(
       .enum([
         "login",
         "register",
+        "demoAdminLogin",
         "link",
         "check",
         "cancel",
@@ -54,6 +56,10 @@ export async function submitIdentity(
       ])
       .parse(form.get("task"));
     switch (task) {
+      case "demoAdminLogin":
+        await signInDemoAdmin(form.get("email"), form.get("password"));
+        next = "/admin";
+        break;
       case "login":
       case "register":
         await beginLogin(form.get("contact"), task, form.get("displayName"));

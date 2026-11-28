@@ -4,6 +4,8 @@ import { LinkButton, SampleDataBadge } from "@/components/ui";
 import { getT } from "@/lib/i18n/server";
 import { featuredEditorial } from "@/lib/community/editorial";
 import { CraftShelf } from "./craft-shelf";
+import { CraftExhibit } from "@/components/craft-exhibit";
+import { CoverMotion } from "./cover-motion";
 import "./home.css";
 
 export default async function Home() {
@@ -11,27 +13,31 @@ export default async function Home() {
   const editorial = await featuredEditorial(locale);
   return (
     <main className="home-page">
-      <section className="home-hero" aria-labelledby="home-headline">
-        <div className="home-stage">
-          <h1 id="home-headline">
-            <span>{t("Made by", "በእጅ")}</span>{" "}
-            <span>{t("hand.", "የተሠራ።")}</span>
-          </h1>
-          <div className="home-art" aria-hidden="true">
+      <CoverMotion>
+        <div className="home-art" aria-hidden="true">
+          <picture className="cover-photograph">
+            <source
+              media="(max-width: 42rem)"
+              srcSet="/crafts/loom-small.webp"
+            />
             <DocumentImage
-              src="/crafts/basket.webp"
-              width={570}
-              height={593}
+              src="/crafts/loom-cover.webp"
               alt=""
+              width={1440}
+              height={960}
               eager
             />
-          </div>
+          </picture>
         </div>
-        <div className="home-intro">
+        <div className="cover-content">
+          <h1 id="home-headline" className="cover-title">
+            <span>{t("The craft of", "የኢትዮጵያ")}</span>{" "}
+            <span>{t("Ethiopia.", "የእጅ ሥራ።")}</span>
+          </h1>
           <p>
             {t(
-              "Explore Ethiopian craft and meet the makers behind each piece.",
-              "የኢትዮጵያን የእጅ ሥራዎች ይመልከቱ፤ እያንዳንዱን ዕቃ ከሠሩት ባለሙያዎች ጋር ይተዋወቁ።",
+              "Meet the makers behind the weave. Follow each piece from the workshop to its passport.",
+              "ከሸማኔዎቹ ጋር ይተዋወቁ። እያንዳንዱን ዕቃ ከአውደ ሥራው እስከ ፓስፖርቱ ይከታተሉ።",
             )}
           </p>
           <div className="home-actions">
@@ -39,13 +45,29 @@ export default async function Home() {
               {t("Explore the shop", "ገበያውን ይጎብኙ")}{" "}
               <span aria-hidden="true">↗</span>
             </LinkButton>
-            <a className="home-text-link" href="/scan">
-              {t("scan")}
-            </a>
+            <LinkButton variant="secondary" href="/film">
+              <span aria-hidden="true" className="play-glyph" />
+              {t("Watch the film", "ፊልሙን ይመልከቱ")}
+            </LinkButton>
           </div>
         </div>
-      </section>
+      </CoverMotion>
+      <nav
+        className="studio-shortcuts"
+        aria-label={t("Explore Tibeb", "ጥበብን ይመልከቱ")}
+      >
+        <a href="/scan">
+          {t("scan")} <span aria-hidden="true">↗</span>
+        </a>
+        <a href="#pottery">
+          {t("Explore in 3D", "በ3D ይመልከቱ")} <span aria-hidden="true">↓</span>
+        </a>
+        <a href="/demo">
+          {t("Try a passport", "ፓስፖርት ይሞክሩ")} <span aria-hidden="true">↗</span>
+        </a>
+      </nav>
       <CraftShelf locale={locale} />
+      <CraftExhibit locale={locale} />
       <section className="home-feature" aria-labelledby="home-scarf">
         <div className="home-feature-copy">
           <SampleDataBadge locale={locale} />

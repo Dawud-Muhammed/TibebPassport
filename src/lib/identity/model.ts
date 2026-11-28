@@ -46,6 +46,7 @@ export const accountSchema = z.object({
   phone: phoneSchema.optional(),
   role: roleSchema,
   cooperativeId: z.uuid().optional(),
+  demoAdmin: z.literal(true).optional(),
   displayName: z.string().trim().max(80),
   language: z.enum(["en", "am"]),
   calendar: z.enum(["gregory", "ethiopic"]).optional(),
@@ -88,6 +89,10 @@ const session = z.object({
   user: z.uuid(),
   version: z.int(),
   twoStep: z.boolean(),
+  demoCredential: z
+    .string()
+    .regex(/^[a-f0-9]{64}$/)
+    .optional(),
   expires: z.number(),
 });
 const challenge = z.object({

@@ -26,6 +26,7 @@ const secretNames = [
   "PASSPORT_CUSTODY_SECRET",
   "TIBEB_PRIVATE_DATA_KEY",
   "TWILIO_AUTH_TOKEN",
+  "TIBEB_DEMO_ADMIN_CREDENTIAL",
   "RESEND_API_KEY",
   "CRON_SECRET",
 ];
@@ -119,6 +120,13 @@ function configuredSecrets(cwd: string) {
   const keyDir = join(cwd, ".keys");
   if (existsSync(keyDir) && lstatSync(keyDir).isDirectory()) {
     for (const key of readdirSync(keyDir, { withFileTypes: true })) {
+      if (key.isFile() && key.name === "demo-admin.txt") {
+        const note = readFileSync(join(keyDir, key.name), "utf8");
+        const password = /^Password\r?\n([A-Za-z0-9_-]{32})(?:\r?$)/m.exec(
+          note,
+        )?.[1];
+        if (password) add(password);
+      }
       if (key.isFile() && key.name.endsWith(".keypair.json"))
         addWallet(readFileSync(join(keyDir, key.name), "utf8").trim());
     }

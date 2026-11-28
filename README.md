@@ -6,9 +6,15 @@ The Ethiopian Tourist Trading Enterprise (ETTE) asks how to share artisans’ st
 
 **This record proves who vouched for this scarf. It does not prove the physical item cannot be copied.**
 
-![Tibeb Passport home page with the woven basket and honey-coloured craft gallery](docs/screens/home-desktop.webp)
+![Tibeb Passport home page with the weaving-workshop cover and craft collections](docs/screens/home-desktop.webp)
 
 [Phone view of the storefront](docs/screens/home-mobile.webp)
+
+## Today’s demo
+
+In VS Code, run `pnpm admin:setup` and type your email. Open the private `.keys/demo-admin.txt` file for your generated password. Start the site with `pnpm dev`, open `/admin/login` and choose **Open the review desk**. For Vercel, copy the single variable named in that file to Production, then redeploy. This demo administrator uses a password and needs no SMS service. [Admin setup](docs/ADMIN_ACCESS.md)
+
+On the home page, open **Explore in 3D** to turn a clay coffee pot, or **Watch the film** for a short, interactive introduction to a craft passport. The shop, QR scanner, and public passports are open to guests.
 
 ## Birr marketplace trial
 

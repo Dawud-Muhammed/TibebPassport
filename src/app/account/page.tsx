@@ -89,23 +89,25 @@ export default async function AccountPage({
         <Section id="sign-in-details" title={t("Sign-in details", "የመግቢያ መረጃ")}>
           <p>{account.email}</p>
           <p>{account.phone}</p>
-          {(!account.email || !account.phone) && !pending && (
-            <AccountForm
-              task="link"
-              button={t("Send verification code", "የማረጋገጫ ኮድ ላክ")}
-            >
-              <Field
-                name="contact"
-                type={account.email ? "tel" : "email"}
-                label={
-                  account.email
-                    ? t("Add a phone number", "ስልክ ያክሉ")
-                    : t("Add an email address", "ኢሜይል ያክሉ")
-                }
-                maxLength={254}
-              />
-            </AccountForm>
-          )}
+          {!account.demoAdmin &&
+            (!account.email || !account.phone) &&
+            !pending && (
+              <AccountForm
+                task="link"
+                button={t("Send verification code", "የማረጋገጫ ኮድ ላክ")}
+              >
+                <Field
+                  name="contact"
+                  type={account.email ? "tel" : "email"}
+                  label={
+                    account.email
+                      ? t("Add a phone number", "ስልክ ያክሉ")
+                      : t("Add an email address", "ኢሜይል ያክሉ")
+                  }
+                  maxLength={254}
+                />
+              </AccountForm>
+            )}
           <AccountForm task="logout" secondary button={t("Sign out", "ውጣ")} />
         </Section>
       </div>

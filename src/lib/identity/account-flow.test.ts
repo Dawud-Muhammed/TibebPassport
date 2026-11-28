@@ -10,9 +10,11 @@ import {
   finishCode,
   currentAccount,
   endSession,
+  signInDemoAdmin,
   pendingChallenge,
   updateProfile,
 } from "./session";
+import { createDemoCredential } from "./demo-password";
 import { readIdentity } from "./data";
 import {
   addAddress,
@@ -127,6 +129,70 @@ describe("private marketplace identity", () => {
       displayName: "Saba",
     });
   });
+  it("creates a separate password-bound demo admin without sending a code or changing existing buyers", async () => {
+    const email = "wood@example.org";
+    const buyer = await enterAs(email);
+    await endSession();
+    const identity = await createDemoCredential(email);
+    vi.stubEnv("SOLANA_CLUSTER", "devnet");
+    vi.stubEnv("TIBEB_DEMO_ADMIN_CREDENTIAL", identity.credential);
+    vi.stubEnv("TWILIO_VERIFY_SERVICE_SID", "");
+    const provider = vi.mocked(fetch);
+    provider.mockClear();
+    await signInDemoAdmin(email.toUpperCase(), identity.password);
+    const admin = await currentAccount();
+    expect(admin).toMatchObject({ role: "admin", demoAdmin: true });
+    expect(admin?.id).not.toEqual(buyer.id);
+    expect((await readIdentity()).users[buyer.id]?.role).toBe("buyer");
+    expect(await pendingChallenge()).toBeNull();
+    await expect(beginLink("0911 123 456")).rejects.toThrow();
+    expect(provider).not.toHaveBeenCalled();
+    await endSession();
+    expect(await currentAccount()).toBeNull();
+    await signInDemoAdmin(email, identity.password);
+    expect((await currentAccount())?.id).toBe(admin?.id);
+    vi.stubEnv("SOLANA_CLUSTER", "mainnet-beta");
+    expect(await currentAccount()).toBeNull();
+    await expect(signInDemoAdmin(email, identity.password)).rejects.toThrow(
+      /closed/,
+    );
+    vi.stubEnv("SOLANA_CLUSTER", "devnet");
+    vi.stubEnv(
+      "TIBEB_DEMO_ADMIN_CREDENTIAL",
+      (await createDemoCredential(email)).credential,
+    );
+    expect(await currentAccount()).toBeNull();
+    await expect(signInDemoAdmin(email, identity.password)).rejects.toThrow(
+      /Check/,
+    );
+    vi.stubEnv("TIBEB_DEMO_ADMIN_CREDENTIAL", "");
+    await expect(signInDemoAdmin(email, identity.password)).rejects.toThrow(
+      /closed/,
+    );
+  }, 30_000);
+
+  it("closes an invalid demo login and rate-limits failed password attempts", async () => {
+    vi.stubEnv("SOLANA_CLUSTER", "devnet");
+    vi.stubEnv("TIBEB_DEMO_ADMIN_CREDENTIAL", "password");
+    await expect(
+      signInDemoAdmin("maker@example.org", "password"),
+    ).rejects.toThrow(/closed/);
+    const demo = await createDemoCredential("maker@example.org");
+    vi.stubEnv("TIBEB_DEMO_ADMIN_CREDENTIAL", demo.credential);
+    await expect(
+      signInDemoAdmin("someone@example.org", demo.password),
+    ).rejects.toThrow(/Check/);
+    for (let i = 0; i < 7; i++)
+      await expect(signInDemoAdmin(demo.email, "wrong")).rejects.toThrow(
+        /Check/,
+      );
+    await expect(signInDemoAdmin(demo.email, demo.password)).rejects.toThrow(
+      /ten minutes/,
+    );
+    expect(await currentAccount()).toBeNull();
+    expect(Object.keys((await readIdentity()).users)).toHaveLength(0);
+  }, 30_000);
+
   it("returns account visitors only to known pages inside Tibeb", () => {
     const id = "f03f6f37-9c4b-4911-8d3f-d76fc56cfda7";
     for (const path of [

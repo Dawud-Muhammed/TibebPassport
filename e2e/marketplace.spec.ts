@@ -35,12 +35,12 @@ test("keeps a long English or Amharic maker story inside a phone-sized page", as
   }
 });
 
-test("loads the craft illustration and opens saved crafts without signing in", async ({
+test("loads the workshop cover and opens saved crafts without signing in", async ({
   page,
 }) => {
   await page.goto("/");
   const hero = page.locator(".home-art img");
-  await expect(hero).toHaveAttribute("src", "/crafts/basket.webp");
+  await expect(hero).toHaveAttribute("src", "/crafts/loom-cover.webp");
   await expect
     .poll(() => hero.evaluate((el) => (el as HTMLImageElement).naturalWidth))
     .toBeGreaterThan(0);

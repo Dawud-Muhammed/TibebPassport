@@ -46,8 +46,18 @@ const ethiopicShell = localFont({
   declarations: [{ prop: "unicode-range", value: "U+0020,U+1200-139F" }],
 });
 
+const editorial = localFont({
+  src: "./fonts/playfair-italic.woff2",
+  variable: "--font-editorial",
+  weight: "700",
+  style: "italic",
+  display: "swap",
+  preload: false,
+});
+
 export const fontVariables = [
   display.variable,
+  editorial.variable,
   body.variable,
   mono.variable,
   ethiopic.variable,

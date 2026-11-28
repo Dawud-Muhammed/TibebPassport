@@ -1,0 +1,326 @@
+.craft-film {
+  width: min(100%, 67rem);
+  color: #342517;
+}
+.craft-film-poster,
+.craft-film-player {
+  overflow: hidden;
+  border: 1px solid #755637;
+  border-radius: 1rem;
+  background: #332418;
+}
+.craft-film-poster {
+  position: relative;
+}
+.craft-film-cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 36rem;
+  object-fit: cover;
+}
+.craft-film-poster-controls,
+.craft-film-controls {
+  background: #392819;
+  color: #fff3dd;
+  padding: clamp(0.75rem, 2vw, 1.5rem);
+}
+.craft-film-poster-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.3rem;
+}
+.craft-film button {
+  min-height: 48px;
+  max-width: 100%;
+  cursor: pointer;
+}
+.craft-film-poster-controls button,
+.film-play-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  padding: 0.45rem 1.35rem;
+  border-radius: 4rem;
+  background: #f5dfb3;
+  color: #302116;
+  border: 1px solid #f5dfb3;
+  font: inherit;
+  font-weight: 800;
+}
+.craft-film button:focus-visible,
+.craft-film input:focus-visible {
+  outline: 3px solid #e7bb70;
+  outline-offset: 2px;
+}
+.craft-film-screen {
+  aspect-ratio: 960/660;
+  background: #f2e6d2;
+}
+.film-composition {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 46% 54%;
+  align-items: center;
+  color: #342517;
+  background: #f2e6d2;
+  font-family:
+    var(--font-bricolage, system-ui), var(--font-ethiopic, sans-serif),
+    sans-serif;
+  overflow: hidden;
+}
+.film-scene-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  align-self: stretch;
+  background: #ba925c;
+  overflow: hidden;
+}
+.film-loom {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.film-intertitle {
+  padding: 28px 36px;
+}
+.film-intertitle strong {
+  display: block;
+  font-size: 73px;
+  line-height: 1;
+  letter-spacing: -0.055em;
+}
+.film-intertitle p {
+  margin: 28px 0 0;
+  font-size: 37px;
+  line-height: 1.32;
+}
+.film-intertitle:lang(am) strong {
+  font-size: 66px;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+.film-intertitle:lang(am) p {
+  line-height: 1.55;
+}
+.film-hangtag,
+.film-paper {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 10px;
+  width: 68%;
+  min-height: 340px;
+  padding: 30px;
+  background: #fff0d0;
+  color: #342517;
+  border: 2px solid currentColor;
+  box-shadow: 8px 8px 0 #866844;
+}
+.film-hangtag {
+  padding-top: 55px;
+  border-radius: 3rem 3rem 0.4rem 0.4rem;
+}
+.film-hangtag::before {
+  position: absolute;
+  content: "";
+  top: -290px;
+  left: 50%;
+  width: 3px;
+  height: 316px;
+  background: #4d3521;
+}
+.film-hangtag::after {
+  position: absolute;
+  content: "";
+  top: 20px;
+  left: calc(50% - 5px);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #604528;
+}
+.film-hangtag img,
+.film-paper img {
+  width: 95%;
+  height: 165px;
+  object-fit: contain;
+}
+.film-hangtag b {
+  font-size: 54px;
+  letter-spacing: -0.075em;
+  line-height: 1;
+}
+.film-scene-2 .film-scene-art {
+  background: #755434;
+}
+.film-paper {
+  gap: 5px;
+  padding: 20px;
+  min-height: 365px;
+}
+.film-paper b {
+  font-size: 42px;
+  line-height: 1.05;
+  text-align: center;
+}
+.film-paper-rules {
+  border-block: 2px solid #986e34;
+  width: 90%;
+  height: 10px;
+}
+.craft-film-controls {
+  display: grid;
+  gap: 0.8rem;
+}
+.film-transport,
+.film-chapters {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem 0.85rem;
+  flex-wrap: wrap;
+}
+.film-transport {
+  flex-wrap: nowrap;
+}
+.film-transport input {
+  flex: 1;
+  min-width: 48px;
+  height: 48px;
+  accent-color: #efc875;
+}
+.film-transport time {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.film-chapters {
+  border-top: 1px solid #77634c;
+  padding-top: 0.5rem;
+}
+.film-chapters button {
+  padding: 0.4rem 0.95rem;
+  color: #fff3dd;
+  background: transparent;
+  border: 1px solid #978161;
+  border-radius: 2rem;
+  font: inherit;
+  font-weight: 700;
+}
+.film-chapters button[aria-pressed="true"] {
+  color: #352619;
+  background: #f3d69e;
+  border-color: #f3d69e;
+}
+.film-chapters .film-chapter-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-inline-start: auto;
+  padding-block: 0;
+  padding-inline-start: 0.3rem;
+}
+.film-mark {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  display: inline-grid;
+  place-items: center;
+}
+.film-mark canvas,
+.film-mark > span {
+  grid-area: 1 / 1;
+}
+.film-mark canvas {
+  display: block;
+  width: 40px;
+  height: 40px;
+}
+.film-mark canvas[data-loaded="false"] {
+  visibility: hidden;
+}
+.film-failed {
+  padding: 1rem;
+  color: #442c17;
+}
+.craft-film-transcript {
+  margin-block: 1rem;
+  border-block: 1px solid #b79b73;
+}
+.craft-film-transcript summary {
+  cursor: pointer;
+  min-height: 48px;
+  align-content: center;
+  font-weight: 800;
+}
+.craft-film-transcript ol {
+  list-style: decimal;
+  padding-inline-start: 1.5rem;
+  margin: 0 0 1rem;
+}
+.craft-film-transcript li {
+  margin-bottom: 0.45rem;
+}
+@media (max-width: 35rem) {
+  .film-transport {
+    flex-wrap: wrap;
+  }
+  .film-transport input {
+    flex-basis: 11ch;
+  }
+  .film-chapters .film-chapter-button {
+    margin-inline-start: 0;
+  }
+  .film-chapters button,
+  .film-play-toggle {
+    padding-inline: 0.8rem;
+  }
+}
+
+@media (max-width: 35rem) {
+  .film-composition {
+    grid-template-columns: 1fr;
+    grid-template-rows: 39% 61%;
+  }
+  .film-loom {
+    object-position: 50% 44%;
+  }
+  .film-hangtag,
+  .film-paper {
+    width: 178px;
+    min-height: 190px;
+    padding: 16px;
+  }
+  .film-hangtag {
+    padding-top: 32px;
+  }
+  .film-hangtag b,
+  .film-paper b {
+    font-size: 30px;
+  }
+  .film-hangtag img,
+  .film-paper img {
+    height: 90px;
+  }
+  .film-intertitle {
+    padding: 10px 42px;
+  }
+  .film-intertitle strong,
+  .film-intertitle:lang(am) strong {
+    font-size: 68px;
+  }
+  .film-intertitle p {
+    margin-top: 12px;
+    font-size: 48px;
+    line-height: 1.23;
+  }
+  .film-intertitle:lang(am) p {
+    font-size: 46px;
+    line-height: 1.48;
+  }
+}

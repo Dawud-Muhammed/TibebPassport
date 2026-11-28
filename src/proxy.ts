@@ -11,10 +11,15 @@ export function proxy(request: NextRequest) {
   );
   const websocket = new URL(rpc.origin);
   websocket.protocol = rpc.protocol === "https:" ? "wss:" : "ws:";
+  const film = request.nextUrl.pathname.replace(/\/$/, "") === "/film";
+  // Remotion Player 4.0.547 inserts this fixed preview stylesheet on activation.
+  const filmStyle = film
+    ? " 'sha256-gv/jBVmnD9LQSRVG0n8AQ31cGwpFmZCCHvcOF0Z+Em8='"
+    : "";
   const csp = [
     "default-src 'self'",
-    `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${dev ? " 'unsafe-eval'" : ""}`,
-    `style-src 'self' ${dev ? "'unsafe-inline'" : `'nonce-${nonce}'`}`,
+    `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${film ? " 'wasm-unsafe-eval'" : ""}${dev ? " 'unsafe-eval'" : ""}`,
+    `style-src 'self' ${dev ? "'unsafe-inline'" : `'nonce-${nonce}'${filmStyle}`}`,
     "img-src 'self' data: blob:",
     "font-src 'self'",
     `connect-src 'self' ${rpc.origin} ${websocket.origin}`,

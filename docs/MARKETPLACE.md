@@ -16,7 +16,7 @@ The original scarf walkthrough runs on Solana Devnet. In the new marketplace, sh
 
 ## Connect the providers
 
-For a local trial, add these variables to `.env.local`. For a hosted trial, open the linked Vercel project, select **Settings → Environment Variables**, enter the corresponding values for the desired environment, then redeploy. The complete list of variable names is in [.env.example](../.env.example). Follow the [administrator sign-in guide](ADMIN_ACCESS.md) for code delivery and first access. Keep local and hosted trial credentials separate.
+For a local trial, add these variables to `.env.local`. For a hosted trial, open the linked Vercel project, select **Settings → Environment Variables**, enter the corresponding values for the desired environment, then redeploy. The complete list of variable names is in [.env.example](../.env.example). For a demonstration without Twilio, follow the [password-based administrator guide](ADMIN_ACCESS.md). Public customer accounts use the separate code-delivery service. Keep local and hosted trial credentials separate.
 
 | Purpose | What the operator supplies |
 | --- | --- |
@@ -49,7 +49,7 @@ For an actual international shipment, establish the correct customs classificati
 
 ### Visual references
 
-The home page pairs moving type with an original woven-basket cutout. The honey-coloured shelf opens shop categories, and the arrows move between them. These images illustrate craft types. Each listing and passport uses the specific craft image saved with its record. Product cards pair a photograph with its maker, material or category, and price. [Animated storefront reference](https://www.pinterest.com/pin/1145181011536888707/) · [Pinterest shopping design](https://newsroom-archive.pinterest.com/en-gb/pinterest-takes-the-best-of-offline-shopping-and-brings-it-online-2) · [lemlem handwoven collections](https://www.lemlem.com/en-to/collections/hand-woven-collections) · [Artisan marketplace design on Behance](https://www.behance.net/gallery/242569751/CraftifyArtisan-Marketplace-UIUX)
+The home page opens with a weaving-workshop cover. The shelf links to shop categories, the pottery exhibit can be turned by hand or keyboard, and the film follows a scarf’s passport. These images illustrate craft types. Each listing and passport uses the specific craft image saved with its record. Product cards pair a photograph with its maker, material or category, and price. [Animated storefront reference](https://www.pinterest.com/pin/1145181011536888707/) · [Pinterest shopping design](https://newsroom-archive.pinterest.com/en-gb/pinterest-takes-the-best-of-offline-shopping-and-brings-it-online-2) · [lemlem handwoven collections](https://www.lemlem.com/en-to/collections/hand-woven-collections) · [Artisan marketplace design on Behance](https://www.behance.net/gallery/242569751/CraftifyArtisan-Marketplace-UIUX)
 
 ## What the trial still leaves open
 

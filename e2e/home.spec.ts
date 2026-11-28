@@ -34,7 +34,27 @@ test("opens a craft collection with motion turned off", async ({ page }) => {
   ).toBeEnabled();
   await shelf.getByRole("link", { name: "Woodwork" }).click();
   await expect(page).toHaveURL(/\/shop\?category=wood$/);
-  await expect(page.getByRole("combobox", { name: "Category", exact: true })).toHaveValue(
-    "wood",
-  );
+  await expect(
+    page.getByRole("combobox", { name: "Category", exact: true }),
+  ).toHaveValue("wood");
+});
+
+test("moves the loom cover on scroll and respects a change to reduced motion", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const photo = page.locator(".cover-photograph");
+  const translation = () =>
+    photo.evaluate((element) => {
+      const value = getComputedStyle(element).transform;
+      return value === "none" ? 0 : new DOMMatrixReadOnly(value).m42;
+    });
+  await expect
+    .poll(() => photo.evaluate((el) => (el as HTMLElement).style.transform))
+    .not.toBe("");
+  await page.evaluate(() => window.scrollTo(0, 185));
+  await expect.poll(translation).toBeGreaterThan(1);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect.poll(translation).toBe(0);
 });

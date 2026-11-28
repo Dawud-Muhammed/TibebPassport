@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { demoAdminConfig } from "@/lib/identity/demo-config";
+import { signInAvailable } from "@/lib/identity/provider";
 import { currentAccount } from "@/lib/identity/session";
 import { honestClaims, translator, type Locale } from "@/lib/i18n";
 import { LanguageToggle } from "@/lib/i18n/client";
@@ -32,6 +34,8 @@ function WeaveMark() {
 export async function Header({ locale }: { locale: Locale }) {
   const { t } = translator(locale);
   const account = await currentAccount().catch(() => undefined);
+  const guestDemo =
+    account === null && !signInAvailable() && !!demoAdminConfig();
   return (
     <header className="site-header">
       <a className="skip-link" href="#main-content">
@@ -54,15 +58,22 @@ export async function Header({ locale }: { locale: Locale }) {
           <div className="shell-session">
             {account === null ? (
               <>
-                <Link prefetch={false} href="/account/login">
-                  {t("Log in", "ይግቡ")}
+                <Link
+                  prefetch={false}
+                  href={guestDemo ? "/admin/login" : "/account/login"}
+                >
+                  {guestDemo
+                    ? t("Admin login", "የአስተዳዳሪ መግቢያ")
+                    : t("Log in", "ይግቡ")}
                 </Link>
                 <Link
                   prefetch={false}
                   className="shell-register"
-                  href="/account/register"
+                  href={guestDemo ? "/demo" : "/account/register"}
                 >
-                  {t("Register", "ይመዝገቡ")}
+                  {guestDemo
+                    ? t("Try the demo", "ሙከራውን ይጀምሩ")
+                    : t("Register", "ይመዝገቡ")}
                 </Link>
               </>
             ) : (
