@@ -1,0 +1,65 @@
+.holdings-page {
+  max-width: 70rem;
+  gap: 2rem;
+}
+.holdings-page header p {
+  font-size: var(--step-lead);
+  max-width: 45rem;
+}
+.holdings-tools {
+  padding: clamp(1rem, 3vw, 2rem);
+  border: var(--rule);
+  background: var(--paper);
+}
+.holdings-tools > :first-child {
+  justify-self: start;
+}
+.holdings-form {
+  display: grid;
+  gap: 1rem;
+  align-items: end;
+}
+.holdings-form .tp-field {
+  min-width: 0;
+}
+.holdings-form input {
+  width: 100%;
+}
+.holdings-notice {
+  border-inline-start: 4px solid var(--ochre);
+  padding-inline-start: 1rem;
+}
+.holdings-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.holdings-list li {
+  display: grid;
+  grid-template-columns: clamp(4.5rem, 19vw, 10rem) minmax(0, 1fr);
+  gap: 1rem;
+  padding-block: 1.25rem;
+  border-block-start: var(--rule);
+}
+.holdings-list img {
+  aspect-ratio: 1;
+  height: auto;
+  width: 100%;
+  object-fit: cover;
+  border: var(--rule);
+}
+.holdings-list li .stack {
+  gap: 0.35rem;
+  justify-items: start;
+}
+.holdings-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  text-decoration: underline;
+}
+@media (min-width: 40rem) {
+  .holdings-form {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}

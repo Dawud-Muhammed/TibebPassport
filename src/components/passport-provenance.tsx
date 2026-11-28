@@ -4,7 +4,7 @@ import { signatureSchema } from "@/lib/domain/schemas";
 import type { VerificationReport } from "@/lib/domain/types";
 import { getServerEnv } from "@/lib/env";
 import { translator, type Locale } from "@/lib/i18n";
-import { matchesSignedSale } from "@/lib/solana/checkout";
+import { readHistoricalSale } from "@/lib/solana/receipt";
 import { explorerAddress, explorerTx } from "@/lib/solana/explorer";
 import { getUmi } from "@/lib/solana/umi";
 import { getStore } from "@/lib/store";
@@ -50,48 +50,15 @@ async function sales(report: VerificationReport) {
       const tx = await umi.rpc.getTransaction(bs58.decode(entry.signature), {
         commitment: "confirmed",
       });
-      const memo = tx?.message.instructions.at(-1);
-      const buyer = tx?.message.accounts[0];
-      if (!tx || tx.meta.err || !memo || !buyer) continue;
-      const [version, asset, priceText, commissionText, ...extra] =
-        new TextDecoder().decode(memo.data).split("|");
-      const total = Number(priceText),
-        fee = Number(commissionText);
-      if (
-        version !== "tibeb:sale:v1" ||
-        asset !== report.address ||
-        extra.length ||
-        !Number.isSafeInteger(total) ||
-        !Number.isSafeInteger(fee) ||
-        fee < 0 ||
-        total <= 0 ||
-        fee > total
-      )
-        continue;
-      if (
-        matchesSignedSale(
-          umi,
-          tx,
-          {
-            buyer,
-            assetAddress: asset,
-            collectionAddress,
-            cooperativeWallet: issuerWallet,
-            treasuryWallet: treasury,
-            priceLamports: total,
-            commissionLamports: fee,
-            cooperativeLamports: total - fee,
-          },
-          entry.signature,
-        )
-      ) {
-        stored.push({
-          signature: entry.signature,
-          date: tx.response.blockTime
-            ? new Date(Number(tx.response.blockTime) * 1000).toISOString()
-            : "",
-        });
-      }
+      if (!tx) continue;
+      const sale = readHistoricalSale(umi, tx, entry.signature, {
+        assetAddress: report.address,
+        collectionAddress,
+        cooperativeWallet: issuerWallet,
+        treasuryWallet: treasury,
+      });
+      if (sale)
+        stored.push({ signature: sale.signature, date: sale.soldAt ?? "" });
     }
   } catch {
     /* A history endpoint can be unavailable while the current owner is readable. */

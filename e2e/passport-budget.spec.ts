@@ -32,11 +32,16 @@ for (const address of new Set(records)) {
         page.getByText("Made by", { exact: true }).first(),
       ).toBeVisible();
     const inline = await page.locator("script:not([src])").allTextContents();
-    const externalBytes = (
-      await Promise.all(
-        [...scripts.values()].map((response) => response.body()),
-      )
-    ).reduce((sum, bytes) => sum + gzipSync(bytes).length, 0);
+    const bundles = await Promise.all(
+      [...scripts.values()].map((response) => response.body()),
+    );
+    for (const bytes of bundles) {
+      expect(bytes.includes("wallet-standard:app-ready")).toBe(false);
+    }
+    const externalBytes = bundles.reduce(
+      (sum, bytes) => sum + gzipSync(bytes).length,
+      0,
+    );
     const inlineBytes = gzipSync(inline.join("\n")).length;
     const total = externalBytes + inlineBytes;
     console.log(

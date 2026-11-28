@@ -72,3 +72,41 @@ it("identifies historical receipts when owner queries fail and removes transferr
   });
   expect((await ownedPassports(buyer)).passports).toEqual([]);
 });
+
+it("discovers the canonical scarf by its current owner without an owner index or a saved receipt", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "tibeb-owner-"));
+  temp.push(dir);
+  const store = new JsonFileStore(dir);
+  vi.mocked(getStore).mockReturnValue(store);
+  const umi = createUmi("https://api.devnet.solana.com");
+  const wallet = generateSigner(umi).publicKey;
+  const address = generateSigner(umi).publicKey;
+  await store.put("items", sampleItem.id, {
+    ...sampleItem,
+    assetAddress: address,
+  });
+  vi.mocked(getUmi).mockRejectedValue(new Error("Owner lookup unavailable"));
+  const report: VerificationReport = {
+    address,
+    owner: wallet,
+    verdict: "verified",
+    proof: {},
+    checks: [],
+    checkedAt: new Date().toISOString(),
+  };
+  vi.mocked(verifyPassport).mockResolvedValueOnce(report);
+  expect(await ownedPassports(wallet)).toMatchObject({
+    source: "direct",
+    passports: [{ address, ownerConfirmed: true, ownershipSource: "asset" }],
+  });
+  vi.mocked(verifyPassport).mockResolvedValueOnce({
+    ...report,
+    owner: null,
+    verdict: "unavailable",
+  });
+  expect((await ownedPassports(wallet)).passports).toEqual([]);
+  vi.mocked(verifyPassport).mockResolvedValueOnce(report);
+  expect(
+    (await ownedPassports(generateSigner(umi).publicKey)).passports,
+  ).toEqual([]);
+});

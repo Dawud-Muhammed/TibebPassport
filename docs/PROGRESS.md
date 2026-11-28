@@ -31,7 +31,9 @@
 
 - 2026-11-27 · Phase 6 · `e3b6fef` · 90 unit tests and 22 production browser checks passed on desktop/Pixel, including clipboard scan, software QR decoding, proof drawer, 360px layout and real OG PNG. Full staged sample and missing-record pages each met the 170,000-byte gzip JS budget.
 
-- 2026-11-28 · Phase 7 · commit «feat: cooperative console» · The production Playwright report persisted across the interruption: 24 passed, two funded-Devnet cases skipped. pnpm check passed with 98 unit tests. Retry identity, upload compression, QR decoding and physical PDF dimensions passed. Confirmed issuer, buyer and forger balances are still zero on November 28, so live registration remains open.
+- 2026-11-28 · Phase 7 · `5e36c6f` · The production Playwright report persisted across the interruption: 24 passed, two funded-Devnet cases skipped. pnpm check passed with 98 unit tests. Retry identity, upload compression, QR decoding and physical PDF dimensions passed. Confirmed issuer, buyer and forger balances are still zero on November 28, so live registration remains open.
+
+- 2026-11-28 · Phase 8 · commit «feat: shop, purchase and my passports» · pnpm check passed with 117 unit tests. Desktop and Pixel ran 30 browser checks successfully, with four funded/project-gated skips. The full staged passport used 154,163 bytes gzip. Mocked signed-sale and isolated browser receipt checks passed. A separate real mobile run stopped at the unfunded cooperative; no sale signature exists.
 
 ## Transaction links
 

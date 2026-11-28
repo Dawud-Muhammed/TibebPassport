@@ -1,0 +1,55 @@
+.receipt-page {
+  max-width: 62rem;
+}
+.receipt-paper {
+  border: var(--rule);
+  background: var(--paper);
+}
+.receipt-body {
+  padding: clamp(1rem, 4vw, 3rem);
+  gap: 2rem;
+}
+.receipt-body header {
+  justify-items: start;
+}
+.receipt-body dl {
+  margin: 0;
+}
+.receipt-body dt {
+  font-weight: 700;
+}
+.receipt-split > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.65rem;
+  padding-block: 0.6rem;
+}
+.receipt-split dd {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+.receipt-total {
+  border-top: var(--rule);
+  font-weight: 800;
+}
+.receipt-details > div {
+  padding-block: 0.5rem;
+  border-block-start: 1px solid var(--cotton-deep);
+}
+.receipt-details a {
+  min-height: 48px;
+  display: inline-block;
+  max-width: 100%;
+  padding-block: 0.45rem;
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 38rem) {
+  .receipt-details > div {
+    display: grid;
+    grid-template-columns: 10rem minmax(0, 1fr);
+    align-items: baseline;
+    gap: 1rem;
+  }
+}

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { AddressChip, CopyField, ProofDrawer } from "@/components/controls";
 import { TibebBand } from "@/components/tibeb-band";
 import {
@@ -121,7 +122,7 @@ function Specimens({ locale }: { locale: Locale }) {
         <Toast>{t("Draft saved.", "ረቂቁ ተቀምጧል።")}</Toast>
         <Skeleton label={t("Checking the record", "መዝገቡን እያረጋገጠ ነው")} />
         <EmptyState title={t("No passports yet", "እስካሁን ፓስፖርት የለም")}>
-          <a href="/shop">{t("Browse the shop", "ሱቁን ይመልከቱ")}</a>
+          <Link prefetch={false} href="/shop">{t("Browse the shop", "ሱቁን ይመልከቱ")}</Link>
         </EmptyState>
         <ErrorState title={t("Couldn’t reach Solana", "ከሶላና ጋር መገናኘት አልተቻለም")}>
           {t(

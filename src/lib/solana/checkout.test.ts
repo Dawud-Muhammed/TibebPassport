@@ -20,6 +20,7 @@ import {
   prepareSchema,
 } from "./checkout";
 import { saleBuilder } from "./sale-transaction";
+import { findReceipt } from "./receipt";
 import { readPassportOnChain } from "./passport";
 import { verifyPassport } from "./verify";
 import { getUmi } from "./umi";
@@ -247,4 +248,35 @@ it("reports a competing confirmed owner when ownership changes during submission
       ),
     }),
   ).rejects.toMatchObject({ code: "ALREADY_SOLD" });
+});
+
+it("recovers a receipt by signature alone after a further transfer and a change of demo rate", async () => {
+  const { store, input, chain, terms } = await setup();
+  vi.mocked(readPassportOnChain).mockResolvedValue({
+    ...chain,
+    owner: chain.updateAuthority,
+  });
+  vi.stubEnv("DEMO_ETB_PER_SOL", "42");
+  vi.stubEnv("TIBEB_COMMISSION_BPS", "10");
+  expect(await findReceipt(input.signature)).toMatchObject({
+    signature: input.signature,
+    itemId: input.itemId,
+    buyer: input.buyer,
+    priceLamports: terms.priceLamports,
+    commissionLamports: terms.commissionLamports,
+    soldAt: "2023-11-14T22:13:20.000Z",
+    priceEtb: null,
+  });
+  expect(await store.list("receipts")).toEqual([]);
+});
+
+it("does not issue a recovered receipt for a failed transaction or a different treasury", async () => {
+  const { lookup, confirmed, input, umi } = await setup();
+  lookup.mockResolvedValueOnce({
+    ...confirmed,
+    meta: { ...confirmed.meta, err: "failed" },
+  });
+  expect(await findReceipt(input.signature)).toBeNull();
+  vi.stubEnv("TIBEB_TREASURY_PUBKEY", generateSigner(umi).publicKey);
+  expect(await findReceipt(input.signature)).toBeNull();
 });
