@@ -1,7 +1,8 @@
+import { PassportMaker } from "@/components/passport-maker";
 import { Suspense } from "react";
 import Image from "next/image";
 import type { Metadata } from "next";
-import { PassportShare, PassportStory } from "@/components/passport-actions";
+import { PassportShare } from "@/components/passport-actions";
 import { PassportProvenance } from "@/components/passport-provenance";
 import {
   PassportChecks,
@@ -231,24 +232,7 @@ export default async function PassportPage({ params }: Props) {
                 />
               </figure>
             </header>
-            <section className="passport-section passport-maker">
-              <div>
-                <p className="passport-field">{t("Made by", "የሠራው")}</p>
-                <h2>{local(frozen.maker.firstName, locale)}</h2>
-                <p>
-                  {t(
-                    `${frozen.maker.practiceYears} years of practice`,
-                    `${frozen.maker.practiceYears} ዓመት ልምድ`,
-                  )}
-                </p>
-              </div>
-              <div>
-                <PassportStory locale={locale} story={frozen.story} />
-                <p className="passport-consent">
-                  {t("Shared with the maker’s consent", "በሙያተኛው ፈቃድ የተጋራ")}
-                </p>
-              </div>
-            </section>
+            <PassportMaker maker={frozen.maker} story={frozen.story} locale={locale} />
           </>
         ) : (
           <div className="passport-section">

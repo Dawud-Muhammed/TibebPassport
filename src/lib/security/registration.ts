@@ -1,4 +1,5 @@
 import "server-only";
+import type { RegistrationStep } from "../domain/registration-events";
 import { z } from "zod";
 import { sampleCooperative } from "../../../seed/demo";
 import { craftItemSchema, idSchema, makerSchema } from "../domain/schemas";
@@ -31,7 +32,11 @@ export const registrationSchema = z.strictObject({
 });
 export type Registration = z.infer<typeof registrationSchema>;
 
-export async function submitRegistration(request: Request, data: Registration) {
+export async function submitRegistration(
+  request: Request,
+  data: Registration,
+  onProgress?: (step: RegistrationStep) => void,
+) {
   const store = getStore(),
     env = getServerEnv();
   const cooperative = sampleCooperative(walletAddress("coop"));
@@ -116,7 +121,12 @@ export async function submitRegistration(request: Request, data: Registration) {
     listed: false,
     sampleData: true,
   };
-  const proof = await registerPassport({ item, maker, cooperative: issuer });
+  const proof = await registerPassport({
+    item,
+    maker,
+    cooperative: issuer,
+    onProgress,
+  });
   return { id, ...proof };
 }
 

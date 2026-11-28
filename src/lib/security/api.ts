@@ -61,7 +61,7 @@ export async function readJson<T>(
   return schema.parse(input);
 }
 
-function publicError(error: unknown): ApiError {
+export function publicError(error: unknown): ApiError {
   if (error instanceof ApiError) return error;
   if (error instanceof z.ZodError)
     return new ApiError(

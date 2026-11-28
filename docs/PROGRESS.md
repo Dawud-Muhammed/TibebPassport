@@ -29,7 +29,9 @@
 
 - 2026-11-27 · Phase 5 · `dd7d7e2` · 82 unit tests, 10 production browser tests and 19 local HTTP contract checks passed. The chain rejected the unfunded lookalike mint. Issuer failure is verified in tests; a live forged asset is outstanding.
 
-- 2026-11-27 · Phase 6 · commit «feat: passport page and scanner» · 90 unit tests and 22 production browser checks passed on desktop/Pixel, including clipboard scan, software QR decoding, proof drawer, 360px layout and real OG PNG. Full staged sample and missing-record pages each met the 170,000-byte gzip JS budget.
+- 2026-11-27 · Phase 6 · `e3b6fef` · 90 unit tests and 22 production browser checks passed on desktop/Pixel, including clipboard scan, software QR decoding, proof drawer, 360px layout and real OG PNG. Full staged sample and missing-record pages each met the 170,000-byte gzip JS budget.
+
+- 2026-11-28 · Phase 7 · commit «feat: cooperative console» · The production Playwright report persisted across the interruption: 24 passed, two funded-Devnet cases skipped. pnpm check passed with 98 unit tests. Retry identity, upload compression, QR decoding and physical PDF dimensions passed. Confirmed issuer, buyer and forger balances are still zero on November 28, so live registration remains open.
 
 ## Transaction links
 

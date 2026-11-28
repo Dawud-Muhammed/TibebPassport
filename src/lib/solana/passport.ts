@@ -32,7 +32,10 @@ import { explorerAddress, explorerTx } from "./explorer";
 import { loadSecret } from "./keys";
 import { getUmi } from "./umi";
 
+import type { RegistrationStep } from "../domain/registration-events";
+
 type RegisterInput = {
+  onProgress?: (step: RegistrationStep) => void;
   item: CraftItem;
   maker: Maker;
   cooperative: Cooperative;
@@ -145,6 +148,7 @@ export async function registerPassport({
   maker,
   cooperative,
   role = "coop",
+  onProgress,
 }: RegisterInput) {
   const item = craftItemSchema.parse(submitted);
   const env = readServerEnv(process.env);
@@ -175,6 +179,7 @@ export async function registerPassport({
   });
   const digest = hashStoryDocument(unsigned);
   const message = vouchMessage(assetAddress, digest, item.makerId);
+  onProgress?.("signing");
   const vouch = signVouch(message, secret);
   const document = { ...unsigned, tibeb: { ...unsigned.tibeb, vouch } };
   // The first writer freezes the bytes that the chain will commit to.
@@ -207,6 +212,7 @@ export async function registerPassport({
   )
     throw new Error("This item ID already belongs to another registration.");
 
+  onProgress?.("recording");
   let onChainCollection = await readCollection(umi, collection.publicKey);
   let collectionSignature: string | undefined;
   if (!onChainCollection) {
@@ -256,8 +262,9 @@ export async function registerPassport({
     } catch (error) {
       if (!(await readAsset(umi, asset.publicKey))) throw error;
     }
-    onChainAsset = await readAsset(umi, asset.publicKey);
   }
+  onProgress?.("confirming");
+  onChainAsset = await readAsset(umi, asset.publicKey);
   if (
     !onChainAsset ||
     onChainAsset.updateAuthority.type !== "Collection" ||

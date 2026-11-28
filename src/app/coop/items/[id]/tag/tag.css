@@ -1,0 +1,53 @@
+.tag-screen {
+  justify-items: start;
+}
+.tag-screen h1,
+.tag-screen p {
+  margin: 0;
+}
+.hang-tag-paper {
+  width: min(100%, 16rem);
+  line-height: 0;
+  box-shadow: var(--shadow);
+}
+.hang-tag-paper img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+@page tibeb-tag {
+  size: 50mm 90mm;
+  margin: 0;
+}
+@media print {
+  body:has(.hang-tag-paper) {
+    page: tibeb-tag;
+    background: white;
+    margin: 0;
+    padding: 0;
+  }
+  body:has(.hang-tag-paper)
+    *:not(:has(.hang-tag-paper), .hang-tag-paper, .hang-tag-paper *) {
+    display: none !important;
+  }
+  body:has(.hang-tag-paper) *:has(.hang-tag-paper) {
+    display: block !important;
+    width: 50mm !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+  }
+  .hang-tag-paper,
+  .hang-tag-paper img {
+    width: 50mm !important;
+    height: 90mm !important;
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    print-color-adjust: exact;
+  }
+}

@@ -1,0 +1,83 @@
+.registration-page {
+  max-width: 72rem;
+}
+.registration-page h1 {
+  margin: 0.65rem 0 1.5rem;
+  color: var(--indigo);
+}
+.registration-workspace {
+  display: grid;
+  gap: 1.65rem;
+}
+.registration-form {
+  padding: clamp(1.2rem, 3vw, 2.5rem);
+  border: var(--rule);
+  background: var(--paper);
+  max-width: 52rem;
+  box-shadow: var(--shadow);
+}
+.registration-form h2 {
+  font-size: clamp(1.65rem, 4vw, 2.4rem);
+}
+.registration-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.register-checkbox {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+.register-checkbox input {
+  width: 1.35rem;
+  height: 1.35rem;
+  flex: none;
+  accent-color: var(--indigo);
+}
+.register-count {
+  justify-self: end;
+  font-family: var(--font-jetbrains), monospace;
+  font-size: 0.85rem;
+}
+.register-preview {
+  border: var(--rule);
+  background: var(--cotton);
+}
+.registration-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  border-bottom: var(--rule);
+  padding-block: 0.5rem 1rem;
+}
+.registration-summary dt {
+  font-weight: 700;
+}
+.registration-summary dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.vouch-quote {
+  font-size: var(--step-lead);
+  font-weight: 700;
+}
+.registration-error {
+  border-inline-start: 3px solid var(--madder);
+  padding: 0.5rem 0.8rem;
+}
+@media (max-width: 34rem) {
+  .registration-pair,
+  .registration-summary {
+    grid-template-columns: 1fr;
+  }
+  .registration-workspace .tp-stepper {
+    gap: 0.4rem;
+  }
+  .registration-form {
+    padding: 1rem;
+  }
+}
+
+.registration-photo img { width:auto; max-width:100%; height:auto; max-height:12rem; object-fit:contain; }
